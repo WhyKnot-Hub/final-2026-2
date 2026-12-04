@@ -2,59 +2,100 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="기말 2026-2">
 <meta name="theme-color" content="#F2F4F6">
 <title>2026-2 기말시험</title>
 <script>
-(function(){try{var t=localStorage.getItem('hub-final:theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+(function(){try{var t=JSON.parse(localStorage.getItem('hub-final:theme'));if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
- --bg:#F2F4F6;--card:#FFFFFF;--sub:#F9FAFB;--t1:#191F28;--t2:#4E5968;--t3:#8B95A1;--line:#E5E8EB;
- --ac:#1B64DA;--acbg:#E8F3FF;--ok:#14A36B;--okbg:#E6F7EF;--red:#F04452;--redbg:#FFEEEE;--warn:#B87500;--warnbg:#FFF6DC;
+ --bg:#F2F4F6;--card:#FFFFFF;--sub:#F2F4F6;--sub2:#F9FAFB;--t1:#191F28;--t2:#4E5968;--t3:#8B95A1;--line:#E5E8EB;
+ --ac:#1B64DA;--acbg:#E8F0FD;--ok:#16A660;--okbg:#E6F7EE;--red:#F04452;--redbg:#FFEBEE;--warn:#B87500;--warnbg:#FFF4D6;--pf:#6B4EE6;--pfbg:#F0ECFE;
  --c-teal:#0BA5A5;--c-blue:#3182F6;--c-amber:#D99A00;--c-violet:#7B61FF;--c-green:#1FA75A;--c-orange:#F27A1A;--c-gray:#8B95A1;--c-pink:#E5508C;
  color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
- --bg:#101215;--card:#1C1F24;--sub:#24282E;--t1:#F2F4F6;--t2:#B0B8C1;--t3:#6B7684;--line:#2C3036;
- --ac:#4C8DF6;--acbg:#1A2B45;--ok:#3CCB8A;--okbg:#15332A;--red:#FF6B76;--redbg:#3A1C20;--warn:#F0B429;--warnbg:#3A2F12;color-scheme:dark}}
+ --bg:#101013;--card:#1B1C21;--sub:#24262D;--sub2:#202228;--t1:#F2F4F6;--t2:#C2C9D2;--t3:#8E97A3;--line:#2C2F37;
+ --ac:#4C8DF6;--acbg:#1B2A44;--ok:#3DD68C;--okbg:#12301F;--red:#FF6B6B;--redbg:#3A1C20;--warn:#F5B13D;--warnbg:#33290F;--pf:#A792FF;--pfbg:#272045;color-scheme:dark}}
 :root[data-theme="dark"]{
- --bg:#101215;--card:#1C1F24;--sub:#24282E;--t1:#F2F4F6;--t2:#B0B8C1;--t3:#6B7684;--line:#2C3036;
- --ac:#4C8DF6;--acbg:#1A2B45;--ok:#3CCB8A;--okbg:#15332A;--red:#FF6B76;--redbg:#3A1C20;--warn:#F0B429;--warnbg:#3A2F12;color-scheme:dark}
+ --bg:#101013;--card:#1B1C21;--sub:#24262D;--sub2:#202228;--t1:#F2F4F6;--t2:#C2C9D2;--t3:#8E97A3;--line:#2C2F37;
+ --ac:#4C8DF6;--acbg:#1B2A44;--ok:#3DD68C;--okbg:#12301F;--red:#FF6B6B;--redbg:#3A1C20;--warn:#F5B13D;--warnbg:#33290F;--pf:#A792FF;--pfbg:#272045;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--t1);font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-0.01em;line-height:1.5}
+body{background:var(--bg);color:var(--t1);font-family:Pretendard,"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-0.012em;line-height:1.55;word-break:keep-all;transition:background .25s,color .25s}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.wrap{max-width:1040px;margin:0 auto;padding:36px 24px 72px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:8px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1040px;margin:0 auto;padding:36px 24px 120px}
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .eyebrow{font-size:14px;font-weight:600;color:var(--ac);margin-bottom:6px}
-h1{font-size:30px;font-weight:700;line-height:1.3}
-h2{font-size:20px;font-weight:700}
-.seg{display:inline-flex;background:var(--sub);border-radius:12px;padding:3px}
-.seg button{font-size:14px;font-weight:600;color:var(--t2);padding:7px 14px;border-radius:9px}
-.seg button[aria-pressed="true"]{background:var(--card);color:var(--t1);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h1{font-size:30px;font-weight:800;line-height:1.3;letter-spacing:-0.035em}
+h2{font-size:20px;font-weight:700;letter-spacing:-0.02em}
+.seg{display:inline-flex;background:var(--card);border-radius:14px;padding:4px}
+.seg button{font-size:14px;font-weight:600;color:var(--t3);padding:7px 14px;border-radius:10px}
+.seg button[aria-pressed="true"]{background:var(--sub);color:var(--t1)}
 .card{background:var(--card);border-radius:20px;padding:22px 24px}
 .mt{margin-top:16px}.mt24{margin-top:24px}
 .quote{margin-top:24px;display:flex;gap:14px;align-items:flex-start}
-.quote .q{flex:1;font-size:18px;font-weight:600;line-height:1.5}
+.quote .q{flex:1;font-size:18px;font-weight:700;line-height:1.5}
 .quote .q small{display:block;font-size:13px;font-weight:500;color:var(--t3);margin-top:6px}
-.quote .re{flex:none;font-size:13px;font-weight:600;color:var(--ac);background:var(--acbg);border-radius:10px;padding:7px 12px}
+.pill-btn{flex:none;font-size:13px;font-weight:600;color:var(--ac);background:var(--acbg);border-radius:10px;padding:7px 12px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
 .stat .k{font-size:14px;color:var(--t2);font-weight:500}
-.stat .v{font-size:26px;font-weight:700;margin-top:4px;line-height:1.2}
+.stat .v{font-size:26px;font-weight:800;margin-top:4px;line-height:1.2;letter-spacing:-0.03em}
 .stat .s{font-size:13px;color:var(--t3);margin-top:4px}
-.bar{height:8px;background:var(--sub);border-radius:4px;overflow:hidden;margin-top:10px}
-.bar i{display:block;height:100%;background:var(--ac);border-radius:4px;transition:width .3s}
+.bar{height:6px;background:var(--sub);border-radius:3px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:3px;transition:width .3s}
 .alert{margin-top:16px;display:flex;align-items:center;gap:12px;background:var(--warnbg);color:var(--warn);border-radius:16px;padding:14px 18px;font-size:15px;font-weight:600}
 .alert button{margin-left:auto;background:var(--card);color:var(--t1);border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600;flex:none}
 .alert[hidden]{display:none}
 .sec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:36px 4px 12px}
 .sec-h .meta{font-size:14px;color:var(--t3)}
 .linkbtn{font-size:14px;font-weight:600;color:var(--ac)}
+
+/* 타이머 */
+.timer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:start}
+.tm-phase{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.tm-phase i{width:8px;height:8px;border-radius:4px;background:var(--t3)}
+.tm-phase.study i{background:var(--ac)}.tm-phase.break i{background:var(--ok)}.tm-phase.ready i{background:var(--warn)}
+.tm-big{font-size:56px;font-weight:800;letter-spacing:-0.05em;line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
+.tm-sub{font-size:14px;color:var(--t2);margin-top:4px}
+.tm-bar{height:6px;background:var(--sub);border-radius:3px;overflow:hidden;margin-top:14px}
+.tm-bar i{display:block;height:100%;width:0;background:var(--ac);transition:width 1s linear}
+.tm-bar.break i{background:var(--ok)}
+.tm-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.btn{font-size:15px;font-weight:700;border-radius:12px;padding:0 18px;height:46px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .1s}
+.btn:active{transform:scale(.985)}
+.btn.pri{background:var(--ac);color:#fff}
+.btn.sec{background:var(--sub);color:var(--t1)}
+.btn.dan{background:var(--redbg);color:var(--red)}
+.btn.sm{height:36px;font-size:14px;padding:0 14px;border-radius:10px}
+.btn[hidden]{display:none}
+.lbl{font-size:13px;font-weight:700;color:var(--t3);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chipb{font-size:13px;font-weight:600;border-radius:999px;padding:6px 12px;background:var(--sub2);color:var(--t2);display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line)}
+.chipb i{width:8px;height:8px;border-radius:4px}
+.chipb[aria-pressed="true"]{background:var(--t1);color:var(--card);border-color:var(--t1)}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.stepper{background:var(--sub2);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:8px}
+.stepper .k{font-size:13px;font-weight:600;color:var(--t2);flex:1}
+.stepper .v{font-size:20px;font-weight:800;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.stepper .v small{font-size:13px;font-weight:600;color:var(--t3);margin-left:2px}
+.stepper button{width:34px;height:34px;border-radius:10px;background:var(--card);font-size:20px;font-weight:600;color:var(--t1);display:flex;align-items:center;justify-content:center}
+.stepper button:disabled{opacity:.35}
+.presets{margin-top:10px}
+.mini{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);background:var(--t1);color:var(--card);border-radius:999px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:8;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.mini.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.mini i{width:8px;height:8px;border-radius:4px}
+.mini .t{font-variant-numeric:tabular-nums}
+.mini button{background:rgba(127,127,127,.25);color:inherit;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+
+/* 일자 */
 .days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .days::-webkit-scrollbar{display:none}
 .day{flex:1 0 56px;background:var(--card);border-radius:16px;padding:10px 0 9px;text-align:center;position:relative}
@@ -69,9 +110,10 @@ h2{font-size:20px;font-weight:700}
 .plan .ph{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .plan .ph .t{font-size:19px;font-weight:700}
 .plan .ph .m{font-size:14px;color:var(--t2)}
+.plan .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .exams{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .exb{font-size:14px;font-weight:600;color:var(--red);background:var(--redbg);border-radius:10px;padding:6px 10px}
-.items{margin-top:12px}
+.items{margin-top:8px}
 .it{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
 .it:first-child{border-top:0}
 .ck{flex:none;width:26px;height:26px;border-radius:13px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;margin-top:1px;transition:.15s}
@@ -82,51 +124,65 @@ h2{font-size:20px;font-weight:700}
 .it .h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
 .chip i{width:8px;height:8px;border-radius:4px;display:inline-block}
-.slot{font-size:12px;font-weight:600;color:var(--t2);background:var(--sub);border-radius:6px;padding:2px 7px}
-.wait{font-size:12px;font-weight:600;color:var(--warn);background:var(--warnbg);border-radius:6px;padding:2px 7px}
+.tag{font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;color:var(--t2);background:var(--sub)}
+.tag.mv{color:var(--pf);background:var(--pfbg)}
+.tag.mv button{color:inherit;font-weight:700;margin-left:4px;text-decoration:underline}
 .it .tx{font-size:16px;margin-top:3px;color:var(--t1)}
+.it .goal{font-size:13px;color:var(--t2);margin-top:4px}
+.it .goal b{color:var(--ac);font-weight:700}
 .it.on .tx{color:var(--t3);text-decoration:line-through;text-decoration-color:var(--t3)}
-.it .min{flex:none;font-size:14px;color:var(--t3);font-weight:600;margin-top:3px;min-width:44px;text-align:right}
-.it .go{flex:none;font-size:22px;color:var(--t3);line-height:1;margin-top:1px;padding:0 2px}
+.it .rt{flex:none;text-align:right;min-width:58px}
+.it .min{font-size:14px;color:var(--t3);font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
+.it .act{font-size:12px;font-weight:700;color:var(--ac);margin-top:2px;font-variant-numeric:tabular-nums}
+.it .ib{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--t3)}
+.it .ib:hover{background:var(--sub2)}
+.it .ib svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.it .ib.play{color:var(--ac)}
 .empty{font-size:15px;color:var(--t3);padding:16px 0 4px}
+
+/* 과목 카드 */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ex-card{display:flex;align-items:center;gap:16px}
-.ex-card .dot{width:10px;height:48px;border-radius:5px;flex:none}
+.ex-card{display:flex;align-items:flex-start;gap:16px}
+.ex-card .dot{width:10px;height:48px;border-radius:5px;flex:none;margin-top:2px}
 .ex-card .bd{flex:1;min-width:0}
 .ex-card .nm{font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ex-card .cr{font-size:12px;font-weight:600;color:var(--t2);background:var(--sub);border-radius:6px;padding:2px 7px}
 .ex-card .mj{color:var(--ac);background:var(--acbg)}
 .ex-card .meta{font-size:14px;color:var(--t2);margin-top:3px}
 .ex-card .meta .chg{color:var(--red);font-weight:600}
-.ex-card .bar{margin-top:8px;height:6px}
+.ex-card .bar{margin-top:10px}
 .ex-card .pg{font-size:12px;color:var(--t3);margin-top:4px}
+.ex-card .qs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ex-card .qs span{font-size:12px;font-weight:600;border-radius:6px;padding:3px 8px;background:var(--sub2);color:var(--t2);font-variant-numeric:tabular-nums}
+.ex-card .qs .good{color:var(--ok);background:var(--okbg)}
+.ex-card .qs .mid{color:var(--warn);background:var(--warnbg)}
+.ex-card .qs .bad{color:var(--red);background:var(--redbg)}
 .ex-card .dd{flex:none;text-align:right}
 .ex-card .dd b{display:block;font-size:17px;font-weight:700}
 .ex-card .dd span{font-size:12px;color:var(--t3)}
 .ex-card.past{opacity:.55}
-.prep{font-size:12px;font-weight:600;color:var(--warn);background:var(--warnbg);border-radius:6px;padding:2px 7px}
+
 details.card summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:700}
 details.card summary::-webkit-details-marker{display:none}
 details.card summary::after{content:'›';font-size:22px;color:var(--t3);transform:rotate(90deg);transition:.2s}
 details[open].card summary::after{transform:rotate(-90deg)}
 .tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
-.tbl th{text-align:left;color:var(--t3);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th{text-align:left;color:var(--t3);font-weight:700;font-size:13px;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
 .tbl td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tscroll{overflow-x:auto}
 .note{font-size:14px;color:var(--t2);margin-top:12px;line-height:1.6}
 .note li{margin-left:18px}
 .bk .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.btn{font-size:15px;font-weight:700;border-radius:12px;padding:12px 18px}
-.btn.pri{background:var(--ac);color:#fff}
-.btn.sec{background:var(--sub);color:var(--t1)}
 .bk .info{font-size:14px;color:var(--t2);margin-top:10px}
 .bk .groups{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .bk .groups span{font-size:12px;font-weight:600;color:var(--t2);background:var(--sub);border-radius:6px;padding:3px 8px}
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--t1);color:var(--bg);font-size:15px;font-weight:600;padding:12px 18px;border-radius:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast{position:fixed;left:50%;top:24px;transform:translateX(-50%) translateY(-16px);background:var(--t1);color:var(--card);font-size:15px;font-weight:600;padding:12px 18px;border-radius:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .foot{margin-top:40px;font-size:13px;color:var(--t3);line-height:1.7;padding:0 4px}
-@media (max-width:760px){.stats{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}h1{font-size:26px}.wrap{padding:28px 16px 64px}}
+@media (max-width:860px){.timer{grid-template-columns:1fr}}
+@media (max-width:760px){.stats{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}h1{font-size:26px}.wrap{padding:28px 16px 120px}.steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -138,14 +194,40 @@ details[open].card summary::after{transform:rotate(-90deg)}
   </div>
  </div>
 
- <div class="card quote"><div class="q" id="quote"></div><button class="re" id="quoteNext">다른 문구</button></div>
+ <div class="card quote"><div class="q" id="quote"></div><button class="pill-btn" id="quoteNext">다른 문구</button></div>
 
  <div class="alert" id="bkAlert" hidden><span id="bkAlertTx"></span><button id="bkAlertBtn">지금 백업</button></div>
 
  <div class="stats">
   <div class="card stat"><div class="k">다음 시험</div><div class="v" id="nxV"></div><div class="s" id="nxS"></div></div>
-  <div class="card stat"><div class="k" id="tdK">오늘 진도</div><div class="v" id="tdV"></div><div class="bar"><i id="tdB"></i></div></div>
-  <div class="card stat"><div class="k">전체 진도</div><div class="v" id="allV"></div><div class="bar"><i id="allB"></i></div></div>
+  <div class="card stat"><div class="k" id="tdK">오늘 진도</div><div class="v num" id="tdV"></div><div class="bar"><i id="tdB"></i></div><div class="s" id="tdS"></div></div>
+  <div class="card stat"><div class="k">전체 진도</div><div class="v num" id="allV"></div><div class="bar"><i id="allB"></i></div><div class="s" id="allS"></div></div>
+ </div>
+
+ <div class="sec-h"><h2>공부 타이머</h2><span class="meta" id="tmToday"></span></div>
+ <div class="card timer" id="timerCard">
+  <div>
+   <div class="tm-phase" id="tmPhase"><i></i><span></span></div>
+   <div class="tm-big" id="tmBig">50:00</div>
+   <div class="tm-sub" id="tmSub"></div>
+   <div class="tm-bar" id="tmBarW"><i id="tmBar"></i></div>
+   <div class="tm-btns">
+    <button class="btn pri" id="tmStart">공부 시작</button>
+    <button class="btn sec" id="tmPause" hidden>일시정지</button>
+    <button class="btn pri" id="tmResume" hidden>계속</button>
+    <button class="btn sec" id="tmSkip" hidden>휴식 건너뛰기</button>
+    <button class="btn dan" id="tmStop" hidden>끝내기</button>
+   </div>
+  </div>
+  <div>
+   <div class="lbl">과목</div>
+   <div class="chips" id="tmSubj"></div>
+   <div class="steps">
+    <div class="stepper"><span class="k">공부</span><button data-step="s:-5" aria-label="공부 시간 5분 줄이기">−</button><span class="v" id="tmS"></span><button data-step="s:5" aria-label="공부 시간 5분 늘리기">+</button></div>
+    <div class="stepper"><span class="k">쉬기</span><button data-step="b:-5" aria-label="쉬는 시간 5분 줄이기">−</button><span class="v" id="tmB"></span><button data-step="b:5" aria-label="쉬는 시간 5분 늘리기">+</button></div>
+   </div>
+   <div class="chips presets" id="tmPre"></div>
+  </div>
  </div>
 
  <div class="sec-h"><h2>일자별 공부 계획</h2><button class="linkbtn" id="todayBtn">오늘로</button></div>
@@ -153,28 +235,31 @@ details[open].card summary::after{transform:rotate(-90deg)}
  <div class="card plan">
   <div class="ph"><div class="t" id="dayT"></div><div class="m" id="dayM"></div></div>
   <div class="exams" id="dayEx"></div>
+  <div class="tools" id="dayTools"></div>
   <div class="items" id="items"></div>
  </div>
 
- <div class="sec-h"><h2>시험 시간표 · 과목별 진도</h2><span class="meta">과목을 누르면 학습자료로 이동</span></div>
+ <div class="sec-h"><h2>시험 시간표 · 과목별 진도</h2><span class="meta">퀴즈 기록은 각 자료에서 자동으로 읽음</span></div>
  <div class="grid2" id="exams"></div>
 
  <details class="card mt24" id="alloc">
   <summary>시간 배분 기준</summary>
   <div class="tscroll"><table class="tbl" id="allocT"></table></div>
   <ul class="note">
-   <li>전공 3학점(조선학개론·해상충돌)에 가장 많은 시간 배정</li>
-   <li>미적분·물리는 2학점이지만 계산·서술형이라 난이도를 반영해 전공 3학점과 비슷하게 배정</li>
-   <li>항해계기학은 전공이지만 객관식·기본 위주 출제 예고 → 짧게 자주</li>
-   <li>1학점(일반영어·영어회화)은 매일 20~40분씩 나눠서</li>
-   <li>시험 순서대로 마감: 월 과목은 토·일에 마무리, 수~금 과목은 시험 주간 저녁에 마무리</li>
-   <li>하루가 밀리면 다음 날 1학점 과목부터 줄이고 전공은 유지</li>
+   <li>전공(조선·지문·해충·계기) 합계가 교양·기초보다 많게 배정</li>
+   <li>해상충돌: 전공 3학점 + 범위 가장 넓음 → 가장 많이</li>
+   <li>조선학개론: 객관식·용어표 중심이라 자료 채팅 계획(약 11시간) 그대로. 12/12~13 남는 시간은 같은 날 시험인 지문항해학 손글씨로</li>
+   <li>지문항해학: 2학점이지만 손으로 쓰는 서술형 → 쓰기 연습 시간 확보</li>
+   <li>미적분·물리: 2학점이지만 계산·서술형이라 난이도 반영</li>
+   <li>항해계기학: 전공이지만 객관식·기본 위주 예고 → 짧게 자주</li>
+   <li>1학점(일반영어·영어회화): 매일 15~40분씩 나눠서</li>
+   <li>하루가 밀리면 '남은 할 일 다음 날로'. 시험이 지난 과목은 옮기지 않음</li>
   </ul>
  </details>
 
  <div class="card bk mt24" id="backup">
   <h2>학습 기록 백업</h2>
-  <div class="note" style="margin-top:6px">과목 자료의 개념 체크·퀴즈 진도·오답노트와 이 화면의 진도 체크가 모두 이 아이패드 사파리에 저장됨. 사파리가 기록을 지울 수 있으니 파일로 내려받아 두기.</div>
+  <div class="note" style="margin-top:6px">과목 자료의 개념 체크·퀴즈 기록·오답노트와 이 화면의 진도·타이머 기록이 모두 이 아이패드 사파리에 저장됨. 사파리가 기록을 지울 수 있으니 파일로 내려받아 두기.</div>
   <div class="row">
    <button class="btn pri" id="bkDown">전체 기록 내려받기</button>
    <button class="btn sec" id="bkUp">백업 파일로 복원</button>
@@ -184,9 +269,10 @@ details[open].card summary::after{transform:rotate(-90deg)}
   <div class="groups" id="bkGroups"></div>
  </div>
 
- <div class="foot">1교시 = 09:00 · 시험 주간 12/14~18 · 보강 주 12/7~11<br>계획 시간은 집중 공부 시간 기준. 쉬는 시간·이동 시간 제외</div>
+ <div class="foot">1교시 = 09:00 · 시험 주간 12/14~18 · 보강 주 12/7~11<br>계획 시간은 집중 공부 시간 기준. 실제 시간은 공부 타이머로 쌓임</div>
 </div>
-<div class="toast" id="toast"></div>
+<div class="mini" id="mini"><i id="miniDot"></i><span class="t" id="miniT"></span><button id="miniBtn">일시정지</button></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 (function(){
@@ -194,45 +280,49 @@ const LS={get(k,d){try{const v=localStorage.getItem('hub-final:'+k);return v==nu
  set(k,v){try{localStorage.setItem('hub-final:'+k,JSON.stringify(v))}catch(e){}}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rj=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
 
 /* ── 과목 ── */
 const S={
- ship:{n:'조선학개론',cr:3,mj:1,c:'teal',f:'shipbuilding',d:'2026-12-14',t:'15:00',p:'6교시',r:'6302',ready:false,lv:'상',fm:'자료 제작 중 · 범위 넓음',pre:['조선']},
- terr:{n:'지문항해학',cr:2,mj:1,c:'blue',f:'terrestrial',d:'2026-12-14',t:'16:00',p:'7교시',r:'6204',ready:true,lv:'중상',fm:'손글씨 서술 · 족보 위주',pre:['jmh_']},
- eng:{n:'일반영어Ⅱ',cr:1,mj:0,c:'amber',f:'english',d:'2026-12-15',t:'10:00',p:'2교시',r:'2107',ready:true,lv:'중',fm:'교재 예문 2지선다 · LC Part 3',pre:['gefin_']},
- colreg:{n:'해상충돌예방규칙',cr:3,mj:1,c:'violet',f:'colreg',d:'2026-12-15',t:'11:00',p:'3교시',r:'6302',ready:true,lv:'중',fm:'5지선다 35문항 · 범위 넓음',pre:['colreg-final:']},
- calc:{n:'미적분학1',cr:2,mj:0,c:'green',f:'calculus',d:'2026-12-16',t:'09:00',p:'1교시',r:'6302',chg:true,ready:true,lv:'상',fm:'기출 8문항 변형 · 풀이 서술',pre:['calc_final']},
- inst:{n:'항해계기학',cr:2,mj:1,c:'orange',f:'instruments',d:'2026-12-16',t:'10:00',p:'2교시',r:'6204',ready:true,lv:'하',fm:'객관식 · 기본 위주 예고',pre:['hgk_']},
- conv:{n:'영어회화Ⅱ',cr:1,mj:0,c:'gray',f:'conversation',d:'2026-12-17',t:'12:00',p:'4·5교시',r:'8201 · D반',ready:true,lv:'중',fm:'대본 발표 + 꼬리질문 면접',pre:['ec2f_']},
- phys:{n:'물리학',cr:2,mj:0,c:'pink',f:'physics',d:'2026-12-18',t:'10:00',p:'2교시',r:'6203',ready:true,lv:'중상',fm:'계산 · 연습문제 숫자 변형',pre:['phys-final']}
+ ship:{n:'조선학개론',cr:3,mj:1,c:'teal',f:'shipbuilding',d:'2026-12-14',t:'15:00',p:'6교시',r:'6302',lv:'중',fm:'4지선다 · 용어표 위주',pre:['jsg_']},
+ terr:{n:'지문항해학',cr:2,mj:1,c:'blue',f:'terrestrial',d:'2026-12-14',t:'16:00',p:'7교시',r:'6204',lv:'중상',fm:'손글씨 서술 · 족보 위주',pre:['jmh_']},
+ eng:{n:'일반영어Ⅱ',cr:1,mj:0,c:'amber',f:'english',d:'2026-12-15',t:'10:00',p:'2교시',r:'2107',lv:'중',fm:'교재 예문 2지선다 · LC Part 3',pre:['gefin_']},
+ colreg:{n:'해상충돌예방규칙',cr:3,mj:1,c:'violet',f:'colreg',d:'2026-12-15',t:'11:00',p:'3교시',r:'6302',lv:'중',fm:'5지선다 35문항 · 범위 넓음',pre:['colreg-final:']},
+ calc:{n:'미적분학1',cr:2,mj:0,c:'green',f:'calculus',d:'2026-12-16',t:'09:00',p:'1교시',r:'6302',chg:true,lv:'상',fm:'기출 8문항 변형 · 풀이 서술',pre:['calc_final']},
+ inst:{n:'항해계기학',cr:2,mj:1,c:'orange',f:'instruments',d:'2026-12-16',t:'10:00',p:'2교시',r:'6204',lv:'하',fm:'객관식 · 기본 위주 예고',pre:['hgk_']},
+ conv:{n:'영어회화Ⅱ',cr:1,mj:0,c:'gray',f:'conversation',d:'2026-12-17',t:'12:00',p:'4·5교시',r:'8201 · D반',lv:'중',fm:'대본 발표 + 꼬리질문 면접',pre:['ec2f_']},
+ phys:{n:'물리학',cr:2,mj:0,c:'pink',f:'physics',d:'2026-12-18',t:'10:00',p:'2교시',r:'6203',lv:'중상',fm:'계산 · 연습문제 숫자 변형',pre:['phys-final']}
 };
 const ORDER=['ship','terr','eng','colreg','calc','inst','conv','phys'];
 
-/* ── 통합 계획: [과목, 분, 할 일, 시간대] ── */
+/* ── 통합 계획: [과목, 분, 할 일, 시간대, 통과 기준] ── */
 const P={
 '2026-12-04':[
+ ['ship',30,'시험 직전 1장 훑기 → 퀴즈 사다리 10문항으로 지금 수준 확인',null,'기록만 남기면 됨'],
  ['colreg',50,'진단: 실전 탭 모의고사 35문항 → 오답 확인'],
- ['inst',30,'빠른 복습 선속 9장 · 퀴즈 사다리 10문항'],
+ ['inst',25,'빠른 복습 선속 9장 · 퀴즈 사다리 10문항'],
  ['eng',30,'RC U9·U10 개념 → 예문 2지선다'],
  ['conv',20,'대본 1~3문단 듣고 따라 읽기(뜻 켜기)']],
 '2026-12-05':[
+ ['ship',90,'저항 R1–R12: 핵심 → 객관식 포인트 · 계산 탭 Fn·대응속도·저항계수',null,"퀴즈 범위 '저항' 15문항 90%"],
  ['terr',90,'S 10개 암기 1차: 5줄판 읽기 → 가리고 종이에 쓰기 · 퀴즈 S 10'],
- ['colreg',90,'Part C 앞(R20~R25): 개념서 → 사다리 1~4단계'],
- ['calc',90,'레슨 1~5: 미분 복습 → eˣ·ln x 미분 → 적분 정의·적분표 → 정적분'],
- ['phys',60,'① 뉴턴: 카드 9개 · 과제 1~6 직접 풀기'],
- ['inst',40,'빠른 복습 수심 9장 + 전자해도 13장 · 시뮬 2회'],
+ ['colreg',75,'Part C 앞(R20~R25): 개념서 → 사다리 1~4단계'],
+ ['calc',75,'레슨 1~5: 미분 복습 → eˣ·ln x 미분 → 적분 정의·적분표 → 정적분'],
+ ['phys',50,'① 뉴턴: 카드 9개 · 과제 1~6 직접 풀기'],
+ ['inst',30,'빠른 복습 수심 9장 + 전자해도 13장 · 시뮬 2회'],
  ['eng',40,'RC U11 전치사·접속사 + U12 부사절'],
  ['conv',20,'4~6문단 따라 읽기 · 타이머 1회']],
 '2026-12-06':[
+ ['ship',90,'추진 P1–P11 · 계산 탭 마력↔W·동력·효율',null,"'추진' 15문항 90%"],
  ['terr',90,'A 14개 1차 · 애니메이션 1~5 · 퀴즈 S+A 20'],
- ['colreg',90,'Part C 뒤(R26~R31·부속서 II·요약표): 개념서·애니메이션 → 사다리 1~4단계'],
- ['calc',90,'레슨 6~11 · 기초 확인 퀴즈 34문항(85% 넘기면 통과)'],
- ['phys',60,'② 원운동: 카드 9개 · 과제 1~3'],
+ ['colreg',75,'Part C 뒤(R26~R31·부속서 II·요약표): 개념서·애니메이션 → 사다리 1~4단계'],
+ ['calc',75,'레슨 6~11 · 기초 확인 퀴즈 34문항',null,'85% 넘기면 통과'],
+ ['phys',50,'② 원운동: 카드 9개 · 과제 1~3'],
  ['inst',30,'빠른 복습 중간 압축 15장 · 시뮬 2회'],
  ['eng',40,'RC U13 관계대명사 + U14 명사절'],
  ['conv',20,'암기 2단계(첫 글자) 전체 2회 · 예상질문 여행 6개']],
 '2026-12-07':[
- ['ship',60,'개념서 1회독 시작(앞 절반)',null,1],
+ ['ship',90,'운동 M1–M6 · 조종 C1–C7 · 애니메이션 6자유도·선회시험',null,"'운동'·'조종' 각 10문항 90%"],
  ['terr',30,'수업 · S 답안 떠올리기 10'],
  ['colreg',60,'Part C 사다리 5~8단계(단답·3지·고쳐쓰기·5지)'],
  ['calc',60,'1(a) 리만합 변형 3개 · 1(b) 증명 백지 1회차'],
@@ -241,16 +331,16 @@ const P={
  ['eng',30,'RC U15 비교·도치 · 예문 113개 1회전 마감'],
  ['conv',15,'1~3문단 3단계(키워드) · 예상질문 보드게임·강아지']],
 '2026-12-08':[
- ['ship',90,'개념서 1회독 마무리 · 애니메이션',null,1],
+ ['ship',60,'4장 S1–S5(격벽·하중·응력·연성/취성/인성·항복) · 교재 정의 문장 그대로 외우기',null,"'4장 구조' 10문항"],
  ['terr',60,'ver8 새 내용 · B 2·3장(12개) 짧은판 · 오답노트'],
  ['colreg',60,'Part D 음향 신호: 기적 소리 듣기 → 8단계 전부'],
  ['calc',60,'2(a)·2(b) 회전체: 변형 문제 식 세우기까지'],
  ['phys',40,'③ 에너지 뒤(E6~E10) · LMS 16·23·26·29'],
- ['inst',30,'ver3 빠른 복습 \'모름·헷갈림\'·\'강조\' 카드 · 시뮬 2회'],
+ ['inst',30,"ver3 빠른 복습 '모름·헷갈림'·'강조' 카드 · 시뮬 2회"],
  ['eng',30,'LC Part 3 U7·U8: 스크립트 읽고 풀기'],
  ['conv',15,'전체 3단계 · 타이머 2회(1:30~2:30)']],
 '2026-12-09':[
- ['ship',90,'퀴즈 사다리 1회전 → 오답노트',null,1],
+ ['ship',60,'S6–S9(좌굴·피로·취성파괴·기진력) + 5장 X1–X3',null,"'4장' 15문항 90% · '5장' 10문항"],
  ['terr',50,'수업 · B 나머지 11개 · 애니메이션 6~8'],
  ['colreg',60,'Part E·F + 부속서 I~IV → 8단계 전부'],
  ['calc',60,'3(a)·3(b) 변형 · 1(b) 백지 2회차'],
@@ -259,7 +349,7 @@ const P={
  ['eng',25,'LC U9·U10 + Part 3 빈출 표현'],
  ['conv',15,'3단계 · 예상질문 학교·기타']],
 '2026-12-10':[
- ['ship',90,'2회독: 강조·출제 표시 카드 위주 · 퀴즈 오답',null,1],
+ ['ship',60,"전체 범위 사다리 25문항 × 2회 · '개념으로' 뜬 카드만 다시",null,'전체 85% 이상'],
  ['terr',75,'ver9 새 내용 · S+A 24개 손글씨'],
  ['colreg',60,'원문 탭: 빈칸(조동사·이상/초과) · 원문 OX · (가)(나) · 〈보기〉'],
  ['calc',60,'4(a)·4(b) · 쌍곡선 애니메이션 · 퀴즈 단답'],
@@ -268,37 +358,39 @@ const P={
  ['eng',30,'Part 3 ACTUAL TEST · 섞어풀기 20'],
  ['conv',20,'4단계(흐름만) 첫 시도 · 녹음해서 들어 보기']],
 '2026-12-11':[
- ['ship',90,'퀴즈 전체 · 오답노트 비우기',null,1],
+ ['ship',60,'실전 모의고사 1회 → 틀린 카드 복습 → 계산 탭 전 유형 1번씩',null,'모의고사 80% 이상'],
  ['terr',60,'C 9개 짧은판 · 퀴즈 전체 사다리 30 · 오답 비우기'],
  ['colreg',60,'모의고사 2회차 → 오답노트 정리'],
  ['calc',75,'원본 8문항 시간 재고 모의시험 → 자기 채점'],
  ['phys',50,'⑤ 회전운동(보강 반영본) · 전 단원 법칙 고르기 퀴즈'],
- ['inst',25,'\'강조\' 카드 보기 함정 · 시뮬 2회(누적 10회 완료)'],
+ ['inst',25,"'강조' 카드 보기 함정 · 시뮬 2회(누적 10회 완료)"],
  ['eng',25,'2회전: 틀린 예문 + 문제 오답'],
  ['conv',20,'4단계 전체 · 예상질문 전체 1회']],
 '2026-12-12':[
- ['ship',150,'전 범위 최종 회독 · 오답노트 · 목차맵',null,1],
- ['terr',60,'모의시험: S 10개 손글씨 40분 → 5줄판으로 채점 → 틀린 키워드'],
- ['colreg',60,'틀린 문제만 · 교수님 풀이 36문항'],
- ['calc',40,'적분표 가리기 · 1(b) 백지 3회차'],
+ ['ship',60,"모의고사 2회 + 오답노트 비우기 · '6 서술 떠올리기'로 족보·예상 9개",null,'모의고사 90% · 오답노트 0'],
+ ['terr',90,'모의시험: S 10개 손글씨 40분 → 5줄판으로 채점 → 틀린 키워드 다시 · A 키워드'],
+ ['colreg',75,'틀린 문제만 · 교수님 풀이 36문항 · 등화→선박 · 용어'],
+ ['calc',60,'적분표 가리기 · 1(b) 백지 3회차 · 2회 이상 틀린 오답'],
  ['phys',60,'실전 1회차: 연습문제 새 숫자로 시간 재고 풀기'],
  ['inst',30,'빠른 복습 46장 1회독'],
  ['eng',40,'3회전: 2번 이상 틀린 것 · 판정 흐름표 6개 → 일반영어 마무리'],
  ['conv',20,'모의면접: 대본 → 꼬리질문 3개 연속']],
 '2026-12-13':[
- ['ship',150,'오답 0개 만들기 · 목차맵 가리고 말하기 · 강조 카드',null,1],
- ['terr',60,'S 10개 최종 손글씨 · A 외울 키워드 · 오답 0'],
- ['colreg',60,'전 범위 고쳐쓰기 · 5지선다 · 틀린 원문 빈칸'],
- ['calc',30,'목차맵 가리고 말하기 · 약점 10문항'],
+ ['ship',40,'모의고사 1회 + 시험 직전 1장 가리기 모드 2회',null,'모의고사 90% · 가린 값 전부 떠올림'],
+ ['terr',90,'S 10개 최종 손글씨 · A 외울 키워드 · 오답 0'],
+ ['colreg',75,'전 범위 고쳐쓰기 · 5지선다 · 틀린 원문 빈칸'],
+ ['calc',40,'목차맵 가리고 말하기 · 약점 10문항'],
  ['phys',30,'오답노트 · 결과식 손으로 쓰기'],
  ['inst',15,'오답노트 비우기'],
- ['eng',10,'틀린 예문만'],
+ ['eng',15,'틀린 예문만'],
  ['conv',15,'4단계 1회 · 타이머 1회']],
 '2026-12-14':[
- ['ship',60,'목차맵 · 오답노트 마지막','오전'],
- ['terr',30,'S 외울 키워드 + 함정 · 쉬는 시간에 S 키워드 10분','오전'],
+ ['ship',20,'시험 직전 1장 가리기 1회','오전'],
+ ['terr',40,'S 외울 키워드 + 함정','오전'],
+ ['ship',10,'숫자 27개만 마지막으로 훑기','14:30'],
+ ['terr',10,'조선 끝나고 S 키워드만','쉬는 시간'],
  ['colreg',90,'모의고사 3회차(목표 30개 이상) → 오답 0 → 목차맵','시험 후'],
- ['eng',50,'예문 113개 빠르게 1회 · 교수님 강조 · 단어 \'모름\'','시험 후'],
+ ['eng',50,"예문 113개 빠르게 1회 · 교수님 강조 · 단어 '모름'",'시험 후'],
  ['calc',40,'헷갈림·틀림 문제 끝까지 계산','시험 후'],
  ['inst',15,'공식 모음 + 헷갈리는 짝 표','시험 후'],
  ['conv',10,'흐름만 1회','밤']],
@@ -306,12 +398,12 @@ const P={
  ['eng',40,'08:30~ 오답노트 남은 것 · 판정 흐름표','아침'],
  ['colreg',20,'목차맵 · 최소 힌트만 · 10:40까지 6302','쉬는 시간'],
  ['calc',90,'오답만 · 1(b) 최종 · 원본 8문항 빠르게 1회','시험 후'],
- ['inst',30,'빠른 복습 \'모름·헷갈림\' · 오답노트 마지막','시험 후'],
+ ['inst',30,"빠른 복습 '모름·헷갈림' · 오답노트 마지막",'시험 후'],
  ['phys',20,'결과식 훑기','시험 후'],
  ['conv',10,'타이머 1회 · 발음 표 · 23시 전 취침','밤']],
 '2026-12-16':[
  ['calc',30,'출제 신호 6개 · 적분표 · 답안 체크(연속 조건·구간·+C)','아침'],
- ['inst',10,'공식 모음 · \'강조\' 카드 한 줄 요약','쉬는 시간'],
+ ['inst',10,"공식 모음 · '강조' 카드 한 줄 요약",'쉬는 시간'],
  ['conv',60,'흐름 2회 · 타이머 3회 · 버벅인 질문 전부 · 모의면접','시험 후'],
  ['phys',100,'실전 2회차 → 오답노트','시험 후']],
 '2026-12-17':[
@@ -325,8 +417,12 @@ const WD=['일','월','화','수','목','금','토'];
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const md=s=>{const d=pd(s);return (d.getMonth()+1)+'/'+d.getDate()+'('+WD[d.getDay()]+')'};
-const id=(d,i)=>d+'#'+i;
-let done=LS.get('done',{});
+const ITEM={};DATES.forEach(d=>P[d].forEach((x,i)=>ITEM[d+'#'+i]={id:d+'#'+i,o:d,s:x[0],m:x[1],tx:x[2],slot:x[3],goal:x[4]}));
+let done=LS.get('done',{}),moved=LS.get('moved',{}),log=LS.get('log',{});
+const todayS=()=>ymd(new Date());
+const dateOf=id=>moved[id]||ITEM[id].o;
+function itemsOf(d){const a=[],b=[];Object.values(ITEM).forEach(it=>{if(dateOf(it.id)===d)(it.o===d?a:b).push(it)});
+ a.sort((x,y)=>+x.id.split('#')[1]-+y.id.split('#')[1]);b.sort((x,y)=>(x.o+x.id).localeCompare(y.o+y.id));return a.concat(b)}
 
 /* ── 문구 ── */
 const Q=[
@@ -345,7 +441,7 @@ const Q=[
 ['GM이 작으면 잘 넘어간다.','멘탈 GM 키우는 법 = 잠 7시간'],
 ['트림이 한쪽으로 쏠리면 속력이 안 난다.','과목 배분도 균형이 속력'],
 ['흘수 6m 배는 수심 5m를 못 지난다.','기초 없이 심화도 못 지난다'],
-['레이더 플로팅은 일정 간격으로.','50분 공부, 10분 플로팅'],
+['레이더 플로팅은 일정 간격으로.','타이머로 공부, 타이머로 휴식'],
 ['안개 속에서는 안전한 속력으로.','모르는 단원은 천천히, 확실하게 — 제6조'],
 ['Full Ahead 전에 기관 예열.','첫 10분은 어제 오답부터'],
 ['만재흘수선 넘기면 출항 불가.','오늘 분량은 오늘 하역 완료'],
@@ -366,131 +462,204 @@ const Q=[
 ['닻 내릴 때까지가 항해다.','답안지 내기 전까지 검토'],
 ['마스트등은 6해리 밖에서도 보인다.','오늘 목표도 멀리서 보이게 크게'],
 ['흔들리는 건 배다.','롤링 와도 진도는 직진'],
-['ETA는 SOG로 계산한다.','계획표 말고 체크한 양이 진짜 속력'],
-['해기사 면허 1급의 시작점.','1학년 2학기 기말'],
+['ETA는 SOG로 계산한다.','계획표 말고 실제 공부 시간이 진짜 속력'],
+['미룬 항로는 다음 당직이 떠안는다.','미루기 버튼은 아껴서'],
 ['Fair winds and following seas.','순풍은 시험 끝난 다음 주부터']
 ];
-function showQuote(force){
- const last=LS.get('q',-1);let i;
- do{i=Math.floor(Math.random()*Q.length)}while(Q.length>1&&i===last);
- LS.set('q',i);$('#quote').innerHTML=esc(Q[i][0])+'<small>'+esc(Q[i][1])+'</small>';
-}
+function showQuote(){const last=LS.get('q',-1);let i;do{i=Math.floor(Math.random()*Q.length)}while(Q.length>1&&i===last);
+ LS.set('q',i);$('#quote').innerHTML=esc(Q[i][0])+'<small>'+esc(Q[i][1])+'</small>'}
 
 /* ── 테마 ── */
-function applyTheme(t){
- const r=document.documentElement;
+let theme=LS.get('theme','system');
+function applyTheme(t){const r=document.documentElement;
  if(t==='light'||t==='dark')r.setAttribute('data-theme',t);else r.removeAttribute('data-theme');
  document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===t)));
  const dark=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
- document.querySelector('meta[name="theme-color"]').setAttribute('content',dark?'#101215':'#F2F4F6');
-}
-let theme=LS.get('theme','system');
+ document.querySelector('meta[name="theme-color"]').setAttribute('content',dark?'#101013':'#F2F4F6')}
 document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{theme=b.dataset.th;LS.set('theme',theme);applyTheme(theme)});
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>applyTheme(theme))}catch(e){}
 
-/* ── 진도 계산 ── */
-const dayMin=d=>P[d].reduce((a,x)=>a+x[1],0);
-const dayDone=d=>P[d].reduce((a,x,i)=>a+(done[id(d,i)]?x[1]:0),0);
-function subjMin(k){let t=0,dn=0;DATES.forEach(d=>P[d].forEach((x,i)=>{if(x[0]===k){t+=x[1];if(done[id(d,i)])dn+=x[1]}}));return[t,dn]}
+/* ── 계산 도우미 ── */
+const dayMin=d=>itemsOf(d).reduce((a,x)=>a+x.m,0);
+const dayDone=d=>itemsOf(d).reduce((a,x)=>a+(done[x.id]?x.m:0),0);
+function subjMin(k){let t=0,dn=0;Object.values(ITEM).forEach(x=>{if(x.s===k){t+=x.m;if(done[x.id])dn+=x.m}});return[t,dn]}
+const actMin=(d,k)=>Math.floor(((log[d]||{})[k]||0)/60);
+const actDay=d=>Math.floor(Object.values(log[d]||{}).reduce((a,v)=>a+v,0)/60);
+const actSubj=k=>Math.floor(Object.values(log).reduce((a,o)=>a+(o[k]||0),0)/60);
 const fmtH=m=>m>=60?(Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':'')):m+'분';
 const pct=(a,b)=>b?Math.round(a/b*100):0;
+function dLabel(d){const n=Math.round((pd(d)-pd(todayS()))/864e5);return n===0?'D-day':n>0?'D-'+n:'D+'+(-n)}
+function nextExam(){const t=todayS();return ORDER.map(k=>Object.assign({k},S[k])).filter(s=>s.d>=t).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t))[0]}
+const clampSel=d=>DATES.includes(d)?d:(d<DATES[0]?DATES[0]:DATES[DATES.length-1]);
+let sel=clampSel(todayS());
 
-const now=new Date();const todayS=ymd(now);
-let sel=DATES.includes(todayS)?todayS:(todayS<DATES[0]?DATES[0]:DATES[DATES.length-1]);
+/* ── 과목 자료 기록 읽기 ── */
+function lastAcc(list){const n=list.length;if(!n)return null;return{n,acc:Math.round(list.filter(Boolean).length/n*100)}}
+function subjStats(k){try{
+ if(k==='colreg'){const at=rj('colreg-final:attempts',[]),last={};at.forEach(a=>last[a.q]=a.ok);const r=lastAcc(Object.values(last));if(!r)return null;
+  const w=Object.keys(rj('colreg-final:wrong',{})).length,h=rj('colreg-final:examHist',[]),e=h.length?h[h.length-1]:null;
+  return Object.assign(r,{wrong:w,extra:e?('최근 실전 '+e.ok+'/'+e.n):''})}
+ if(k==='calc'){const s=rj('calc_final_v1',{}),q=s.q||{},self=s.self||{};const r=lastAcc(Object.values(q).map(x=>!!x.last));if(!r&&!Object.keys(self).length)return null;
+  const ids=new Set();Object.keys(q).forEach(id=>{const x=q[id];if(x.w>0&&!(x.last&&x.c>=x.w+1))ids.add(id)});Object.keys(self).forEach(id=>{if(self[id]==='x'||self[id]==='m')ids.add(id)});
+  return Object.assign(r||{n:0,acc:null},{wrong:ids.size})}
+ if(k==='phys'){const q=(rj('phys-final-v1',{}).qs)||{};const v=Object.values(q).filter(x=>x.last);const r=lastAcc(v.map(x=>x.last==='ok'));if(!r)return null;
+  return Object.assign(r,{wrong:Object.values(q).filter(x=>x.w>=2&&!x.cleared).length})}
+ if(k==='eng'){const s=rj('gefin_v1',{}),all=Object.values(s.q||{}).concat(Object.values(s.d||{}));const r=lastAcc(all.map(x=>!!x.ok));if(!r)return null;
+  return Object.assign(r,{wrong:all.filter(x=>!x.ok).length})}
+ if(k==='conv'){const qa=rj('ec2f_qa',{}),runs=rj('ec2f_runs',[]);const c={ok:0,m:0,u:0};Object.values(qa).forEach(v=>{if(c[v]!=null)c[v]++});
+  if(!runs.length&&!(c.ok+c.m+c.u))return null;return{conv:true,c,runs:runs.length}}
+ const p=S[k].pre[0],rec=rj(p+'rec',{}),cs=rj(p+'cs',{});const r=lastAcc(Object.values(rec).filter(x=>x.last).map(x=>x.last==='ok'));
+ const learned=Object.values(cs).filter(v=>v==='ok').length;if(!r&&!learned)return null;
+ return Object.assign(r||{n:0,acc:null},{wrong:Object.values(rec).filter(x=>x.w>=2&&x.last==='x').length,extra:learned?(k==='inst'?'앎 ':'외움 ')+learned+'장':''});
+}catch(e){return null}}
+function statHtml(k){const st=subjStats(k);
+ if(!st)return '<span>아직 기록 없음</span>';
+ if(st.conv)return `<span class="good">매끄러움 ${st.c.ok}</span><span class="mid">버벅임 ${st.c.m}</span><span class="bad">못함 ${st.c.u}</span><span>타이머 연습 ${st.runs}회</span>`;
+ const cls=st.acc==null?'':st.acc>=85?'good':st.acc>=70?'mid':'bad';
+ return (st.n?`<span>퀴즈 ${st.n}문항</span><span class="${cls}">정답률 ${st.acc}%</span>`:'')+`<span class="${st.wrong?'bad':'good'}">오답 ${st.wrong}</span>`+(st.extra?`<span>${esc(st.extra)}</span>`:'');}
 
-function renderDays(){
- $('#days').innerHTML=DATES.map(d=>{
-  const dt=pd(d),p=pct(dayDone(d),dayMin(d)),ex=ORDER.some(k=>S[k].d===d);
-  return `<button class="day${p===100?' done':''}" role="tab" aria-selected="${d===sel}" data-d="${d}">${ex?'<span class="ex"></span>':''}<div class="dw">${d===todayS?'오늘':WD[dt.getDay()]}</div><div class="dd">${dt.getMonth()+1}/${dt.getDate()}</div><div class="dp">${p}%</div></button>`}).join('');
+/* ── 렌더 ── */
+const IC={play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg>',go:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'};
+function renderDays(){const t=todayS();
+ $('#days').innerHTML=DATES.map(d=>{const dt=pd(d),p=pct(dayDone(d),dayMin(d)),ex=ORDER.some(k=>S[k].d===d);
+  return `<button class="day${p===100&&dayMin(d)?' done':''}" role="tab" aria-selected="${d===sel}" data-d="${d}">${ex?'<span class="ex"></span>':''}<div class="dw">${d===t?'오늘':WD[dt.getDay()]}</div><div class="dd">${dt.getMonth()+1}/${dt.getDate()}</div><div class="dp">${p}%</div></button>`}).join('');
  $('#days').querySelectorAll('.day').forEach(b=>b.onclick=()=>{sel=b.dataset.d;renderAll()});
- const s=$('#days').querySelector('[aria-selected="true"]');if(s)s.scrollIntoView({block:'nearest',inline:'center'});
-}
-function dLabel(d){const n=Math.round((pd(d)-pd(todayS))/864e5);return n===0?'D-day':n>0?'D-'+n:'D+'+(-n)}
-function renderDay(){
- const items=P[sel],tm=dayMin(sel),dm=dayDone(sel);
- $('#dayT').textContent=md(sel)+(sel===todayS?' · 오늘':'');
- $('#dayM').textContent='계획 '+fmtH(tm)+' · 완료 '+fmtH(dm)+' ('+pct(dm,tm)+'%)';
+ const s=$('#days').querySelector('[aria-selected="true"]');if(s&&s.scrollIntoView)s.scrollIntoView({block:'nearest',inline:'center'})}
+function renderDay(){const items=itemsOf(sel),tm=dayMin(sel),dm=dayDone(sel),am=actDay(sel);
+ $('#dayT').textContent=md(sel)+(sel===todayS()?' · 오늘':'');
+ $('#dayM').textContent='계획 '+fmtH(tm)+' · 완료 '+fmtH(dm)+' ('+pct(dm,tm)+'%)'+(am?' · 실제 '+fmtH(am):'');
  const ex=ORDER.filter(k=>S[k].d===sel);
- $('#dayEx').innerHTML=ex.map(k=>`<span class="exb">시험 ${S[k].t} ${esc(S[k].n)} · ${esc(S[k].r)}</span>`).join('');
- $('#dayEx').style.display=ex.length?'flex':'none';
- $('#items').innerHTML=items.map((x,i)=>{const s=S[x[0]],k=id(sel,i);
-  const wait=x[4]&&!s.ready?'<span class="wait">자료 대기</span>':'';
-  return `<div class="it${done[k]?' on':''}" data-k="${k}"><button class="ck" aria-label="완료 표시" aria-pressed="${!!done[k]}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-  <div class="b"><div class="h"><span class="chip"><i style="background:var(--c-${s.c})"></i>${esc(s.n)}</span>${x[3]?`<span class="slot">${esc(x[3])}</span>`:''}${wait}</div><div class="tx">${esc(x[2])}</div></div>
-  <span class="min">${x[1]}분</span><a class="go" href="${s.f}/" aria-label="${esc(s.n)} 자료 열기">›</a></div>`}).join('')||'<div class="empty">계획 없음</div>';
- $('#items').querySelectorAll('.it').forEach(el=>el.querySelector('.ck').onclick=()=>{const k=el.dataset.k;if(done[k])delete done[k];else done[k]=1;LS.set('done',done);renderAll()});
+ $('#dayEx').innerHTML=ex.map(k=>`<span class="exb">시험 ${S[k].t} ${esc(S[k].n)} · ${esc(S[k].r)}</span>`).join('');$('#dayEx').style.display=ex.length?'flex':'none';
+ const left=items.filter(x=>!done[x.id]).length,ni=DATES.indexOf(sel)+1;
+ $('#dayTools').innerHTML=(left&&ni<DATES.length)?`<button class="btn sec sm" id="defer">남은 할 일 ${left}개 다음 날로</button>`:'';
+ $('#dayTools').style.display=$('#dayTools').innerHTML?'flex':'none';
+ const seen={};
+ $('#items').innerHTML=items.map(x=>{const s=S[x.s],on=!!done[x.id];const a=!seen[x.s]?actMin(sel,x.s):0;seen[x.s]=1;
+  const mv=x.o!==sel?`<span class="tag mv">${md(x.o)}에서 옮김<button data-undo="${x.id}">되돌리기</button></span>`:'';
+  return `<div class="it${on?' on':''}" data-k="${x.id}"><button class="ck" aria-label="완료 표시" aria-pressed="${on}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div class="b"><div class="h"><span class="chip"><i style="background:var(--c-${s.c})"></i>${esc(s.n)}</span>${x.slot?`<span class="tag">${esc(x.slot)}</span>`:''}${mv}</div><div class="tx">${esc(x.tx)}</div>${x.goal?`<div class="goal"><b>통과 기준</b> ${esc(x.goal)}</div>`:''}</div>
+  <div class="rt"><div class="min">${x.m}분</div>${a?`<div class="act">실제 ${a}분</div>`:''}</div>
+  <button class="ib play" data-play="${x.s}" aria-label="${esc(s.n)} 타이머 시작">${IC.play}</button><a class="ib" href="${s.f}/" aria-label="${esc(s.n)} 자료 열기">${IC.go}</a></div>`}).join('')||'<div class="empty">계획 없음</div>';
 }
-function nextExam(from){const t=from||todayS;return ORDER.map(k=>Object.assign({k},S[k])).filter(s=>s.d>=t).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t))[0]}
-function renderStats(){
- const nx=nextExam();
+function renderStats(){const nx=nextExam(),t=todayS();
  if(nx){$('#nxV').textContent=dLabel(nx.d)+' · '+nx.n;$('#nxS').textContent=md(nx.d)+' '+nx.t+' · '+nx.r}else{$('#nxV').textContent='시험 끝';$('#nxS').textContent='수고했어요'}
- const tdS=DATES.includes(todayS)?todayS:sel;
- $('#tdK').textContent=(tdS===todayS?'오늘':md(tdS))+' 진도';
- const a=dayDone(tdS),b=dayMin(tdS);$('#tdV').textContent=pct(a,b)+'%';$('#tdB').style.width=pct(a,b)+'%';
- let T=0,D=0;DATES.forEach(d=>{T+=dayMin(d);D+=dayDone(d)});
- $('#allV').textContent=pct(D,T)+'%';$('#allB').style.width=pct(D,T)+'%';
-}
-function renderExams(){
+ const td=clampSel(t);$('#tdK').textContent=(td===t?'오늘':md(td))+' 진도';
+ const a=dayDone(td),b=dayMin(td);$('#tdV').textContent=pct(a,b)+'%';$('#tdB').style.width=pct(a,b)+'%';$('#tdS').textContent='실제 공부 '+fmtH(actDay(t));
+ let T=0,D=0;DATES.forEach(d=>{T+=dayMin(d);D+=dayDone(d)});$('#allV').textContent=pct(D,T)+'%';$('#allB').style.width=pct(D,T)+'%';
+ const tot=Math.floor(Object.values(log).reduce((x,o)=>x+Object.values(o).reduce((y,v)=>y+v,0),0)/60);$('#allS').textContent='누적 실제 공부 '+fmtH(tot);
+ $('#tmToday').textContent='오늘 실제 공부 '+fmtH(actDay(t));}
+function renderExams(){const t=todayS();
  const list=ORDER.slice().sort((a,b)=>(S[a].d+S[a].t).localeCompare(S[b].d+S[b].t));
- $('#exams').innerHTML=list.map(k=>{const s=S[k],[t,dn]=subjMin(k),p=pct(dn,t),past=s.d<todayS;
+ $('#exams').innerHTML=list.map(k=>{const s=S[k],[tt,dn]=subjMin(k),p=pct(dn,tt),past=s.d<t,act=actSubj(k);
   return `<a class="card ex-card${past?' past':''}" href="${s.f}/"><span class="dot" style="background:var(--c-${s.c})"></span>
-  <div class="bd"><div class="nm">${esc(s.n)}<span class="cr${s.mj?' mj':''}">${s.mj?'전공':'교양·기초'} ${s.cr}학점</span>${s.ready?'':'<span class="prep">자료 준비 중</span>'}</div>
+  <div class="bd"><div class="nm">${esc(s.n)}<span class="cr${s.mj?' mj':''}">${s.mj?'전공':'교양·기초'} ${s.cr}학점</span></div>
   <div class="meta">${md(s.d)} ${s.p} · ${s.t} · ${s.chg?`<span class="chg">${esc(s.r)} (변경)</span>`:esc(s.r)}</div>
-  <div class="bar"><i style="width:${p}%;background:var(--c-${s.c})"></i></div><div class="pg">계획 ${fmtH(t)} 중 ${fmtH(dn)} 완료 · ${p}%</div></div>
-  <div class="dd"><b>${dLabel(s.d)}</b><span>${s.t}</span></div></a>`}).join('');
-}
-function renderAlloc(){
- let tot=0;ORDER.forEach(k=>tot+=subjMin(k)[0]);
+  <div class="bar"><i style="width:${p}%;background:var(--c-${s.c})"></i></div><div class="pg">계획 ${fmtH(tt)} 중 ${fmtH(dn)} 완료 · ${p}%${act?' · 실제 '+fmtH(act):''}</div>
+  <div class="qs">${statHtml(k)}</div></div>
+  <div class="dd"><b>${dLabel(s.d)}</b><span>${s.t}</span></div></a>`}).join('')}
+function renderAlloc(){let tot=0;ORDER.forEach(k=>tot+=subjMin(k)[0]);
  const rows=ORDER.slice().sort((a,b)=>subjMin(b)[0]-subjMin(a)[0]).map(k=>{const s=S[k],t=subjMin(k)[0];
   return `<tr><td><span class="chip"><i style="background:var(--c-${s.c})"></i>${esc(s.n)}</span></td><td>${s.mj?'전공':'교양·기초'}</td><td class="n">${s.cr}</td><td>${s.lv}</td><td>${esc(s.fm)}</td><td class="n"><b>${fmtH(t)}</b></td><td class="n">${pct(t,tot)}%</td></tr>`}).join('');
- $('#allocT').innerHTML='<tr><th>과목</th><th>구분</th><th>학점</th><th>예상 난이도</th><th>시험 형식·분량</th><th>배정</th><th>비중</th></tr>'+rows+`<tr><td colspan="5"><b>합계</b> · 12/4~12/18</td><td class="n"><b>${fmtH(tot)}</b></td><td></td></tr>`;
-}
+ let mj=0;ORDER.forEach(k=>{if(S[k].mj)mj+=subjMin(k)[0]});
+ $('#allocT').innerHTML='<tr><th>과목</th><th>구분</th><th>학점</th><th>예상 난이도</th><th>시험 형식·분량</th><th>배정</th><th>비중</th></tr>'+rows+`<tr><td colspan="5"><b>합계</b> · 전공 ${fmtH(mj)} · 교양·기초 ${fmtH(tot-mj)}</td><td class="n"><b>${fmtH(tot)}</b></td><td></td></tr>`}
+
+/* 계획 조작 */
+$('#items').addEventListener('click',e=>{
+ const u=e.target.closest('[data-undo]');if(u){delete moved[u.dataset.undo];LS.set('moved',moved);renderAll();toast('원래 날짜로 되돌렸어요');return}
+ const pl=e.target.closest('[data-play]');if(pl){startStudy(pl.dataset.play);document.getElementById('timerCard').scrollIntoView({behavior:'smooth',block:'center'});return}
+ const ck=e.target.closest('.ck');if(ck){const k=ck.closest('.it').dataset.k;if(done[k])delete done[k];else done[k]=1;LS.set('done',done);renderAll()}
+});
+$('#dayTools').addEventListener('click',e=>{if(!e.target.closest('#defer'))return;
+ const nd=DATES[DATES.indexOf(sel)+1];if(!nd)return;let n=0,kept=0;
+ itemsOf(sel).filter(x=>!done[x.id]).forEach(x=>{if(S[x.s].d<nd){kept++;return}if(x.o===nd)delete moved[x.id];else moved[x.id]=nd;n++});
+ LS.set('moved',moved);renderAll();toast(n+'개를 '+md(nd)+'로 옮겼어요 · '+md(nd)+' 계획 '+fmtH(dayMin(nd))+(kept?' · 시험 지난 과목 '+kept+'개는 남김':''))});
+
+/* ── 타이머 ── */
+let T=Object.assign({subj:null,sMin:50,bMin:10,phase:'idle',running:false,end:0,left:0,seg:0,total:0},LS.get('timer',{}));
+const saveT=()=>LS.set('timer',T);
+function credit(sec,when){if(!T.subj||sec<=0)return;const d=ymd(new Date(when||Date.now()));log[d]=log[d]||{};log[d][T.subj]=(log[d][T.subj]||0)+Math.round(sec);LS.set('log',log)}
+let actx=null;function unlockAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}}
+function beep(n){try{if(!actx)return;for(let i=0;i<(n||3);i++){const o=actx.createOscillator(),g=actx.createGain(),t0=actx.currentTime+i*.32;o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.3,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+.25);o.start(t0);o.stop(t0+.27)}}catch(e){}}
+function defaultSubj(){const d=clampSel(todayS());const x=itemsOf(d).find(i=>!done[i.id]);return x?x.s:'ship'}
+function startStudy(k){unlockAudio();const now=Date.now();
+ if(T.running&&T.phase==='study')credit((now-T.seg)/1000,now);
+ if(k)T.subj=k;if(!T.subj)T.subj=defaultSubj();
+ T.phase='study';T.running=true;T.total=T.sMin*60000;T.end=now+T.total;T.seg=now;saveT();tick(true);toast(S[T.subj].n+' 공부 '+T.sMin+'분 시작')}
+function pause(){if(!T.running)return;const now=Date.now();if(T.phase==='study')credit((now-T.seg)/1000,now);T.left=Math.max(0,T.end-now);T.running=false;saveT();tick(true)}
+function resume(){if(T.running||!(T.phase==='study'||T.phase==='break'))return;unlockAudio();const now=Date.now();T.end=now+T.left;T.seg=now;T.running=true;saveT();tick(true)}
+function stop(){const now=Date.now();if(T.running&&T.phase==='study')credit((now-T.seg)/1000,now);T.phase='idle';T.running=false;saveT();tick(true);renderAll()}
+function skipBreak(){T.phase='ready';T.running=false;saveT();tick(true)}
+function advance(){if(!T.running)return false;const now=Date.now();let changed=false;
+ if(T.phase==='study'&&now>=T.end){credit((T.end-T.seg)/1000,T.end);changed=true;
+  if(T.bMin>0){T.phase='break';T.total=T.bMin*60000;T.end=T.end+T.total;beep(3);toast('공부 끝 · '+T.bMin+'분 쉬기')}
+  else{T.phase='ready';T.running=false;beep(3);toast('공부 시간 끝')}}
+ if(T.phase==='break'&&T.running&&now>=T.end){T.phase='ready';T.running=false;changed=true;beep(2);toast('쉬는 시간 끝 · 다시 시작')}
+ if(changed){saveT();renderAll()}return changed}
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0')};
+let cardVisible=true;
+function tick(force){advance();const now=Date.now();
+ const rem=T.running?T.end-now:(T.phase==='study'||T.phase==='break')?T.left:(T.sMin*60000);
+ const tot=(T.phase==='study'||T.phase==='break')?T.total:T.sMin*60000;
+ const labels={idle:'대기',study:'공부 중',break:'쉬는 중',ready:'쉬는 시간 끝'};
+ const ph=$('#tmPhase');ph.className='tm-phase '+T.phase;ph.querySelector('span').textContent=labels[T.phase]+((T.phase==='study'||T.phase==='break')&&!T.running?' · 일시정지':'')+(T.subj&&T.phase!=='idle'?' · '+S[T.subj].n:'');
+ $('#tmBig').textContent=T.phase==='ready'?'00:00':mmss(rem);
+ const subj=T.subj||defaultSubj();
+ $('#tmSub').textContent=T.phase==='idle'?(S[subj].n+' · 공부 '+T.sMin+'분 → 쉬기 '+T.bMin+'분'):T.phase==='ready'?'다음 공부 '+T.sMin+'분을 시작할 수 있어요':('끝나는 시각 '+new Date(T.running?T.end:now+T.left).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}));
+ $('#tmBarW').className='tm-bar'+(T.phase==='break'?' break':'');$('#tmBar').style.width=(T.phase==='idle'?0:T.phase==='ready'?100:Math.min(100,(1-rem/tot)*100))+'%';
+ const act=T.phase==='study'||T.phase==='break';
+ $('#tmStart').hidden=act;$('#tmStart').textContent=T.phase==='ready'?'다음 공부 시작':'공부 시작';
+ $('#tmPause').hidden=!(act&&T.running);$('#tmResume').hidden=!(act&&!T.running);$('#tmSkip').hidden=!(T.phase==='break');$('#tmStop').hidden=!(act||T.phase==='ready');
+ if(force){$('#tmS').innerHTML=T.sMin+'<small>분</small>';$('#tmB').innerHTML=T.bMin+'<small>분</small>';
+  document.querySelectorAll('[data-step]').forEach(b=>{const[w,v]=b.dataset.step.split(':');const cur=w==='s'?T.sMin:T.bMin;b.disabled=act||(+v<0?(w==='s'?cur<=5:cur<=0):(cur>=(w==='s'?180:60)))});
+  $('#tmSubj').innerHTML=ORDER.map(k=>`<button class="chipb" data-subj="${k}" aria-pressed="${k===subj}"><i style="background:var(--c-${S[k].c})"></i>${esc(S[k].n)}</button>`).join('');
+  $('#tmPre').innerHTML=[[25,5],[50,10],[90,15]].map(([a,b])=>`<button class="chipb" data-pre="${a}:${b}" aria-pressed="${T.sMin===a&&T.bMin===b}" ${act?'disabled':''}>${a}분 · ${b}분</button>`).join('');}
+ const mini=$('#mini');const showMini=act&&!cardVisible;mini.classList.toggle('show',showMini);
+ if(act){$('#miniDot').style.background=T.phase==='break'?'var(--ok)':'var(--c-'+S[T.subj].c+')';$('#miniT').textContent=(T.phase==='break'?'쉬기 ':S[T.subj].n+' ')+mmss(rem);$('#miniBtn').textContent=T.running?'일시정지':'계속'}
+ document.title=act&&T.running?(mmss(rem)+' · '+(T.phase==='break'?'쉬는 중':S[T.subj].n)):'2026-2 기말시험';}
+$('#tmStart').onclick=()=>startStudy();$('#tmPause').onclick=pause;$('#tmResume').onclick=resume;$('#tmStop').onclick=stop;$('#tmSkip').onclick=skipBreak;
+$('#miniBtn').onclick=()=>T.running?pause():resume();
+$('#tmSubj').addEventListener('click',e=>{const b=e.target.closest('[data-subj]');if(!b)return;
+ if((T.phase==='study'||T.phase==='break')&&T.running&&T.phase==='study'){const now=Date.now();credit((now-T.seg)/1000,now);T.seg=now}
+ T.subj=b.dataset.subj;saveT();tick(true);renderAll()});
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const[w,v]=b.dataset.step.split(':');if(w==='s')T.sMin=Math.min(180,Math.max(5,T.sMin+ +v));else T.bMin=Math.min(60,Math.max(0,T.bMin+ +v));saveT();tick(true)});
+$('#tmPre').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b||b.disabled)return;const[a,c]=b.dataset.pre.split(':').map(Number);T.sMin=a;T.bMin=c;saveT();tick(true)});
+try{new IntersectionObserver(es=>{cardVisible=es[0].isIntersecting;tick(false)}).observe(document.getElementById('timerCard'))}catch(e){}
+setInterval(()=>tick(false),1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick(true);renderAll()}});
 
 /* ── 백업 ── */
-const GROUPS=[['허브 진도','hub-final:'],...ORDER.map(k=>[S[k].n,S[k].pre[0]])];
+const GROUPS=[['허브(진도·타이머)','hub-final:'],...ORDER.map(k=>[S[k].n,S[k].pre[0]])];
 function allKeys(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o[k]=localStorage.getItem(k)}return o}
 function groupOf(k){for(const[n,p]of GROUPS)if(k.indexOf(p)===0)return n;return '기타'}
-function renderBackup(){
- let data={};try{data=allKeys()}catch(e){}
+function renderBackup(){let data={};try{data=allKeys()}catch(e){}
  const keys=Object.keys(data),bytes=keys.reduce((a,k)=>a+k.length+(data[k]||'').length,0)*2;
- const cnt={};keys.forEach(k=>{const g=groupOf(k);cnt[g]=(cnt[g]||0)+1});
- const last=LS.get('lastBackup',null);
- $('#bkInfo').textContent='저장된 항목 '+keys.length+'개 · 약 '+(bytes/1024).toFixed(0)+' KB · 마지막 백업 '+(last?new Date(last).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'없음');
+ const cnt={};keys.forEach(k=>{const g=groupOf(k);cnt[g]=(cnt[g]||0)+1});const last=LS.get('lastBackup',null);
+ $('#bkInfo').textContent='저장된 항목 '+keys.length+'개 · 약 '+Math.max(1,Math.round(bytes/1024))+' KB · 마지막 백업 '+(last?new Date(last).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'없음');
  $('#bkGroups').innerHTML=Object.keys(cnt).map(g=>`<span>${esc(g)} ${cnt[g]}</span>`).join('');
- const stale=!last||(Date.now()-last)>2*864e5;
- const hasData=keys.some(k=>k.indexOf('hub-final:')!==0);
- $('#bkAlert').hidden=!(stale&&(hasData||Object.keys(done).length));
- $('#bkAlertTx').textContent=last?'마지막 백업 후 2일이 지났어요. 기록 파일을 내려받아 두세요.':'아직 백업한 적이 없어요. 기록 파일을 내려받아 두세요.';
-}
-function download(){
- const data=allKeys();const d=new Date();
+ const stale=!last||(Date.now()-last)>2*864e5,hasData=keys.some(k=>k.indexOf('hub-final:')!==0)||Object.keys(done).length||Object.keys(log).length;
+ $('#bkAlert').hidden=!(stale&&hasData);
+ $('#bkAlertTx').textContent=last?'마지막 백업 후 2일이 지났어요. 기록 파일을 내려받아 두세요.':'아직 백업한 적이 없어요. 기록 파일을 내려받아 두세요.'}
+function download(){const data=allKeys(),d=new Date();
  const stamp=ymd(d).replace(/-/g,'')+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0');
  const blob=new Blob([JSON.stringify({app:'final-2026-2',exportedAt:d.toISOString(),origin:location.origin,count:Object.keys(data).length,data},null,1)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='기말2026-2_학습기록_'+stamp+'.json';
  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
- LS.set('lastBackup',Date.now());renderBackup();toast('기록 파일을 내려받았어요');
-}
-function restore(file){
- const r=new FileReader();
- r.onload=()=>{try{
-  const j=JSON.parse(r.result);if(!j||j.app!=='final-2026-2'||typeof j.data!=='object')throw 0;
-  const n=Object.keys(j.data).length;
+ LS.set('lastBackup',Date.now());renderBackup();toast('기록 파일을 내려받았어요')}
+function restore(file){const r=new FileReader();
+ r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||j.app!=='final-2026-2'||typeof j.data!=='object')throw 0;const n=Object.keys(j.data).length;
   if(!confirm(n+'개 항목을 복원합니다.\n같은 이름의 지금 기록은 백업 파일 내용으로 바뀝니다.\n('+new Date(j.exportedAt).toLocaleString('ko-KR')+' 백업)'))return;
   Object.keys(j.data).forEach(k=>{try{localStorage.setItem(k,j.data[k])}catch(e){}});
-  done=LS.get('done',{});renderAll();toast(n+'개 항목을 복원했어요');
- }catch(e){toast('백업 파일을 읽지 못했어요')}};
- r.readAsText(file);
-}
-$('#bkDown').onclick=download;$('#bkAlertBtn').onclick=download;
-$('#bkUp').onclick=()=>$('#bkFile').click();
+  done=LS.get('done',{});moved=LS.get('moved',{});log=LS.get('log',{});T=Object.assign(T,LS.get('timer',{}));renderAll();tick(true);toast(n+'개 항목을 복원했어요')}catch(e){toast('백업 파일을 읽지 못했어요')}};
+ r.readAsText(file)}
+$('#bkDown').onclick=download;$('#bkAlertBtn').onclick=download;$('#bkUp').onclick=()=>$('#bkFile').click();
 $('#bkFile').onchange=e=>{const f=e.target.files[0];if(f)restore(f);e.target.value=''};
 
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
-
-$('#quoteNext').onclick=()=>showQuote(true);
-$('#todayBtn').onclick=()=>{sel=DATES.includes(todayS)?todayS:(todayS<DATES[0]?DATES[0]:DATES[DATES.length-1]);renderAll()};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+$('#quoteNext').onclick=showQuote;
+$('#todayBtn').onclick=()=>{sel=clampSel(todayS());renderAll()};
+window.addEventListener('storage',()=>renderExams());
 function renderAll(){renderDays();renderDay();renderStats();renderExams();renderBackup()}
-applyTheme(theme);showQuote();renderAlloc();renderAll();
+applyTheme(theme);showQuote();renderAlloc();renderAll();tick(true);
 })();
 </script>
 </body>
