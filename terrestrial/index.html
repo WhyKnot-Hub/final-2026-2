@@ -386,6 +386,32 @@ details.more[open]>summary svg{transform:rotate(90deg)}
 .nans{margin-top:8px}
 .nans>summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ac)}
 .nans>div{margin-top:6px}
+
+/* ===== ver8 ===== */
+.fig{margin:0 0 18px;padding:14px;border-radius:14px;background:var(--soft2)}
+.fig svg{display:block;width:100%;height:auto;font-family:var(--font);overflow:visible}
+.fig figcaption{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:14.5px;line-height:1.55;color:var(--fg2)}
+.fig figcaption>svg{color:var(--m);margin-top:3px;flex:none;width:16px}
+.fig figcaption>span{flex:1}
+.fig figcaption .btn{flex:none;margin-top:-6px}
+.fig .tx{fill:var(--fg2);font-size:12px}.fig .tb{fill:var(--fg);font-size:13px;font-weight:700}.fig .ts{fill:var(--fg3);font-size:11px}
+.fig .txa{fill:var(--ac);font-size:12px;font-weight:700}
+.fig .c-ac{fill:var(--ac)}.fig .c-u{fill:var(--u)}.fig .c-ok{fill:var(--ok)}.fig .c-m{fill:var(--m)}.fig .c-pf{fill:var(--pf)}
+.fig .ln{stroke:var(--fg2);stroke-width:1.6;fill:none}.fig .ln2{stroke:var(--fg3);stroke-width:1.1;fill:none}.fig .ln3{stroke:var(--fg);stroke-width:3.5;fill:none;stroke-linecap:round}
+.fig .dash{stroke-dasharray:5 5}
+.fig .ac{stroke:var(--ac);stroke-width:2.4;fill:none}.fig .u{stroke:var(--u);stroke-width:2.2;fill:none}.fig .ok{stroke:var(--ok);stroke-width:2.2;fill:none}.fig .okt{stroke:var(--ok);stroke-width:1.4;fill:none}
+.fig .m{stroke:var(--m);stroke-width:2.4;fill:none}.fig .pf{stroke:var(--pf);stroke-width:2;fill:none}
+.fig .lnh{fill:var(--fg2)}.fig .ln2h{fill:var(--fg3)}.fig .ach{fill:var(--ac)}.fig .uh{fill:var(--u)}.fig .okh{fill:var(--ok)}.fig .mh{fill:var(--m)}.fig .pfh{fill:var(--pf)}
+.fig .acf{fill:var(--ac)}.fig .uf{fill:var(--u)}.fig .okf{fill:var(--ok)}.fig .mf{fill:var(--m)}.fig .pff{fill:var(--pf)}.fig .fgf{fill:var(--fg2)}.fig .fgf2{fill:var(--fg3)}
+.fig .acs{fill:var(--ac-soft)}.fig .us{fill:var(--u-soft)}.fig .oks{fill:var(--ok-soft)}.fig .ms{fill:var(--m-soft)}.fig .pfs{fill:var(--pf-soft)}
+.fig .soft{fill:var(--soft)}.fig .soft2{fill:var(--card)}.fig .offb{fill:var(--soft);stroke:var(--line)}
+.fig .bx{fill:var(--card);stroke:var(--line);stroke-width:1.2}.fig .edge{stroke:var(--fg3);stroke-width:.8}
+.fig .kf{fill:#2A2F3A;stroke:var(--fg3);stroke-width:.8}
+.fig .fog{fill:var(--fg3);opacity:.12}.fig .mud{fill:#8B6B4A;opacity:.35}.fig .sand{fill:#E8C873;opacity:.4}
+.fig .soft.ln,.fig .soft2.ln,.fig .acs.ln,.fig .oks.ln,.fig .pfs.ln{stroke:var(--fg2)}
+.fig .soft.ln2,.fig .soft2.ln2,.fig .acs.ln2,.fig .oks.ln2,.fig .pfs.ln2{stroke:var(--fg3)}
+.cho{font-size:40px;font-weight:800;letter-spacing:.12em;line-height:1.2;margin:6px 0 6px;color:var(--ac);font-variant-numeric:tabular-nums}
+.cho-en{font-size:17px;font-weight:700;color:var(--fg2);margin:0 0 4px}
 </style>
 </head>
 <body>
@@ -1701,6 +1727,402 @@ const QW=[
  ['7-03',['대권거리는','코사인 법칙으로 구하고','D(°)에','1852를 곱하면 해리가 된다.'],3,'60을 곱하면 해리가 된다.']
 ];
 
+/* ===== ver8: 개념서 그림 ===== */
+const FIG={};
+(()=>{
+const t=(x,y,s,c='tx',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
+const l=(x1,y1,x2,y2,c='ln')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
+const r=(x,y,w,h,c='ln',rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
+const ci=(x,y,rr,c='ln')=>`<circle cx="${x}" cy="${y}" r="${rr}" class="${c}"/>`;
+const p=(d,c='ln')=>`<path d="${d}" class="${c}"/>`;
+const ar=(x1,y1,x2,y2,c='ln',h=7)=>{const a=Math.atan2(y2-y1,x2-x1),b=.45;return l(x1,y1,x2,y2,c)+`<path d="M${x2} ${y2} L${x2-h*Math.cos(a-b)} ${y2-h*Math.sin(a-b)} L${x2-h*Math.cos(a+b)} ${y2-h*Math.sin(a+b)}Z" class="${c.split(' ')[0]}h"/>`};
+const svg=(h,body,w=640)=>`<svg viewBox="0 0 ${w} ${h}" role="img">${body}</svg>`;
+const IR='#E5484D',IG='#2BA35F',IY='#F2C94C',IK='#2A2F3A',IB='#3A7BEA';
+const fillr=(x,y,w,h,col,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${col}" class="edge"/>`;
+const box=(x,y,w,h,s,sub,c='bx')=>r(x,y,w,h,c,10)+t(x+w/2,y+(sub?h/2-3:h/2+4),s,'tb')+(sub?t(x+w/2,y+h/2+14,sub,'ts'):'');
+
+/* 등질 타임라인 */
+function rhythmRows(keys,note){let h='',y=18;keys.forEach(k=>{const R=RHY.find(x=>x[0]===k),P=R[3].reduce((s,x)=>s+x[1],0),W=400;let x=170;
+  h+=t(10,y+16,R[2],'tb','start')+t(10,y+31,R[1],'ts','start');
+  R[3].forEach(([c,d])=>{const w=d/P*W;h+=c?`<rect x="${x}" y="${y+4}" width="${Math.max(w-1.5,1)}" height="22" rx="4" fill="${c==='R'?IR:'#F5B13D'}"/>`:r(x,y+4,Math.max(w-1.5,1),22,'offb',4);x+=w});
+  h+=t(586,y+20,note[k]||'','ts','start');y+=44});return h}
+FIG['2-11']={h:svg(250,rhythmRows(['F','Oc','Iso','Fl','Fl(2)'],{Oc:'켜짐 > 꺼짐',Iso:'켜짐 = 꺼짐',Fl:'꺼짐 > 켜짐','Fl(2)':'2회 묶음'})+t(370,244,'막대 하나 = 한 주기 · 주황 = 켜짐 · 회색 = 꺼짐','ts')),
+ cap:'리듬 특성 = 한 주기 안에서 켜짐 · 꺼짐이 어떻게 나뉘는지. 여기에 등색을 더하면 등질.'};
+FIG['2-12']={h:svg(250,rhythmRows(['Q','VQ','LFl','Mo(A)','Al'],{Q:'1분 50~79회',VQ:'80~159회',LFl:'섬광 2초↑','Mo(A)':'· − (A)',Al:'홍 · 백 교대'})+t(370,244,'Q · VQ = 방위표지 · LFl 10s · Mo(A) = 안전수역 · Al = 색 교대','ts')),
+ cap:'빠르기(Q · VQ)와 모양(LFl · Mo · Al)으로 구분. 애니메이션 1번에서 실제 깜빡임 확인.'};
+
+/* 점장위도 */
+(()=>{const top=30,bot=220,maxL=70,yE=L=>bot-L/maxL*(bot-top),yM=L=>bot-Mlat(L)/Mlat(maxL)*(bot-top);let h='';
+ h+=t(150,18,'지구 표면 — 위도 간격 같음','tb')+t(470,18,'점장도 — 위로 갈수록 늘어남','tb');
+ for(let L=0;L<=70;L+=10){h+=l(50,yE(L),250,yE(L),L?'ln2':'ln')+t(44,yE(L)+4,L+'°','ts','end');h+=l(370,yM(L),570,yM(L),L?'ln2':'ln')+t(364,yM(L)+4,L+'°','ts','end')}
+ for(let i=0;i<=4;i++)h+=l(370+i*50,top,370+i*50,bot,'ln2');
+ h+=ar(590,bot,590,yM(34),'ac')+t(596,(bot+yM(34))/2,'M','txa','start')+t(596,(bot+yM(34))/2+15,'2158.5','ts','start');
+ h+=l(370,yM(34),590,yM(34),'ac dash')+r(370,bot+6,50,10,'acs',2)+t(395,bot+32,'단위 = 적도의 경도 1′','txa');
+ h+=ar(255,yE(34),365,yM(34),'ln2 dash')+t(310,yE(34)-10,'같은 34°','ts');
+ FIG['3-03']={h:svg(260,h),cap:'점장위도 = 적도에서 위도 L까지 "늘어난" 길이를 경도 1′ 몇 개로 재는지. 34°는 경도 1′ 2158.5개 길이.'}})();
+
+/* 점장도법 */
+FIG['3-02']={h:svg(260,
+ ci(150,130,80,'soft2 ln')+l(70,130,230,130,'ln2 dash')+r(60,30,180,200,'ac',2)+t(150,22,'원통이 적도에서 접함','txa')+
+ [30,55].map(a=>{const rr=a*Math.PI/180,x=150+80*Math.cos(rr),y=130-80*Math.sin(rr),Y=130-90*Math.tan(rr);return l(150,130,240,Y,'u')+ci(x,y,3,'uf')+ci(240,Y,3,'uf')}).join('')+ci(150,130,3,'fgf')+t(150,148,'빛(지구 중심)','ts')+
+ t(255,90,'고위도일수록','ts','start')+t(255,106,'크게 올라감','ts','start')+
+ (()=>{let h='';const ys=[230,205,178,146,104,40];ys.forEach(y=>h+=l(420,y,620,y,'ln2'));for(let i=0;i<=4;i++)h+=l(420+i*50,40,420+i*50,230,'ln2');
+  h+=l(430,225,610,60,'ok')+t(520,250,'직선 = 항정선 (모든 자오선과 같은 각)','ts');
+  [470,520,570].forEach(x=>{const y=225-(x-430)*(165/180);h+=p(`M${x} ${y} m0 -14 a14 14 0 0 1 9 4`,'okt')});return h})()+t(520,22,'점장도: 경선 · 위선 직교','tb')),
+ cap:'자오선을 평행하게 편 만큼 위도 간격도 늘림 → 각이 보존되어 항정선이 직선. 대신 고위도 면적이 커짐.'};
+
+/* 도법 3종 */
+FIG['3-01']={h:svg(230,
+ ci(100,120,55,'soft2 ln')+r(45,50,110,140,'ac',2)+t(100,215,'원통 → 점장도','tb')+
+ ci(320,135,55,'soft2 ln')+l(240,80,400,80,'ac')+ci(320,80,3,'acf')+t(320,215,'평면(방위) → 대권도','tb')+
+ ci(540,140,55,'soft2 ln')+p('M470 175 L540 40 L610 175','ac')+t(540,215,'원뿔 → 원뿔도법','tb')+
+ t(320,22,'투영면 모양이 도법을 정함 · 정각 · 정거 · 정적을 동시에 만족하는 도법은 없음','ts')),
+ cap:'둥근 지구를 원통 · 평면 · 원뿔에 비춰 옮김. 어느 면을 쓰느냐에 따라 지켜지는 성질과 왜곡이 달라짐.'};
+
+/* 대권도법 */
+FIG['3-06']={h:svg(250,
+ ci(220,150,85,'soft2 ln')+l(80,65,360,65,'ac')+ci(220,65,3,'acf')+t(372,62,'접평면','txa','start')+
+ ci(220,150,3,'fgf')+t(220,170,'지구 중심 (시점)','ts')+
+ (()=>{const pts=[[-50,30],[60,40]].map(([dx,dy])=>{const a=Math.atan2(-(85-dy),dx);return a});let h='';
+  const A=[150,95],B=[290,108];h+=p(`M${A[0]} ${A[1]} Q220 62 ${B[0]} ${B[1]}`,'u');
+  [[A,105],[B,330]].forEach(([q,X])=>{h+=l(220,150,X,65,'ln2 dash')+ci(q[0],q[1],3,'uf')+ci(X,65,3,'uf')});
+  h+=l(105,65,330,65,'u')+t(220,48,'대권 → 평면에서 직선','c-u tb');return h})()+
+ t(500,110,'모든 대권이 직선','tb')+t(500,130,'접점에서 멀수록 일그러짐','ts')+t(500,150,'최단거리 항로 계획용','ts')),
+ cap:'지구 중심에서 비추면 대권(중심을 지나는 원)이 접평면에 직선으로 찍힘 → 대권도의 직선 = 최단거리.'};
+
+/* 작도 */
+(()=>{let h='';const xs=[60,180,300,420,540];const sp=[14.50,14.68,14.86,15.06],k=3.6;let y=230;const ys=[y];sp.forEach(s=>{y-=s*k;ys.push(y)});
+ ys.forEach((yy,i)=>h+=l(50,yy,560,yy,i?'ln':'ln')+t(44,yy+4,(34+i)+'°','ts','end'));xs.forEach(x=>h+=l(x,ys[4]-6,x,236,'ln2'));
+ sp.forEach((s,i)=>h+=ar(585,ys[i],585,ys[i+1]+3,'ac',5)+t(592,(ys[i]+ys[i+1])/2+4,s.toFixed(2)+'cm','txa','start'));
+ h+=ar(60,248,180,248,'ok',5)+t(120,262,'경도 1° = 12cm (일정)','c-ok ts');
+ FIG['3-04']={h:svg(270,h),cap:'경도 간격은 그대로, 위도 간격만 점장변위 × 0.2cm로 조금씩 넓어짐 (14.50 → 15.06cm).'}})();
+
+/* 해도 분류 */
+FIG['3-08']={h:svg(262,
+ r(20,20,600,212,'soft ln2',12)+t(32,40,'총도 1/400만↓ · 항해계획','tb','start')+
+ r(150,55,450,165,'soft2 ln2',10)+t(162,75,'항양도 1/100만↓ · 장거리','tb','start')+
+ r(290,90,300,120,'acs ln2',10)+t(302,110,'항해도 1/30만↓','tb','start')+
+ r(400,125,180,78,'oks ln2',10)+t(412,145,'해안도 1/3만↓ · 연안','tb','start')+
+ r(470,160,100,36,'pfs ln2',8)+t(520,182,'항박도 1/3만↑','tb')+
+ t(90,252,'← 넓고 대략 (소축척)','ts')+t(540,252,'좁고 자세 (대축척) →','ts')),
+ cap:'안쪽으로 갈수록 구역은 좁고 자세함 = 분모가 작은 대축척. 대양 → 연안 → 입항 순으로 바꿔 씀.'};
+
+/* 기준면 */
+(()=>{const y=v=>190-v*15;let h='';
+ h+=p(`M0 ${y(-4)} L640 ${y(-4)} L640 260 L0 260Z`,'soft')+p(`M450 ${y(6)} L640 ${y(6)} L640 260 L450 260Z`,'soft')+t(545,y(-4)+14,'해저 · 육지','ts');
+ [[4,'약최고고조면','c-pf'],[2,'평균해면','c-ok'],[0,'기본수준면 (약최저저조면)','c-u']].forEach(([v,s,c])=>h+=l(0,y(v),640,y(v),'ln2 dash')+t(8,y(v)-5,s,'tb '+c,'start'));
+ h+=ar(120,y(0),120,y(-4)+2,'u',6)+t(128,y(-2),'해도 수심','c-u tb','start');
+ h+=r(560,y(10),14,y(6)-y(10),'fgf2')+ci(567,y(10.5),6,'mf')+ar(600,y(2),600,y(10)+2,'ok',6)+t(596,y(10.7),'등대 높이','c-ok tb','end');
+ h+=r(250,y(9),150,8,'fgf2')+ar(325,y(4),325,y(9)+10,'pf',6)+t(333,y(6.6),'교량 아래 높이','c-pf tb','start');
+ h+=p(`M200 ${y(-4)} L215 ${y(1.4)} L232 ${y(-4)}Z`,'fgf2')+ar(250,y(0),250,y(1.4),'u',5)+t(255,y(1.2),'간출 높이','c-u ts','start');
+ FIG['3-11']={h:svg(270,h),cap:'수심 · 간출 = 가장 낮은 물(기본수준면)부터 · 등대 = 평균해면부터 · 교량 · 안선 = 가장 높은 물부터 → 모두 안전 쪽.'}})();
+
+/* 소개정 · 항행통보 흐름 */
+function flow(hi){const st=[['변화 발생','암초 · 표지 · 공사'],['항행통보','주 1회 · 인터넷'],['연필 정정','먼저 연필로'],['붉은 잉크','해도도식 기호로'],['난외 기록','왼쪽 아래 항수']];let h='';
+ st.forEach(([a,b],i)=>{const x=10+i*126;h+=box(x,40,112,56,a,b,i===hi||(hi===9&&i>=2)?'acs ln2':'bx');if(i<4)h+=ar(x+113,68,x+125,68,'ln',5)});
+ h+=r(380,120,240,110,'soft2 ln',6)+t(500,180,'해도','ts')+r(388,200,90,22,'us',4)+t(433,215,'(11)100 · (12)57','c-u ts')+ar(433,196,433,140,'ln2 dash',5)+t(440,150,'소개정 기록','ts','start');
+ h+=t(20,140,'발행기관 개보: 개판 · 재판 · 보도','ts','start')+t(20,160,'사용자 개보: 소개정 (수기 · 보정도)','txa','start')+t(20,180,'(T) 일시 · (P) 예고 = 연필만, 소개정 난 X','ts','start');return h}
+FIG['3-15']={h:svg(240,flow(9)),cap:'항행통보를 받으면 사용자가 직접: 연필 → 붉은 잉크 → 해도 왼쪽 아래에 통보 항수 기록.'};
+FIG['3-14']={h:svg(240,flow(1)),cap:'항행통보 = 변화를 알리는 "알림". 그걸 보고 해도를 고치는 "행위"가 소개정.'};
+
+/* SBM */
+FIG['S-L']={h:svg(260,
+ p('M0 90 Q40 84 80 90 T160 90 T240 90 T320 90 T400 90 T480 90 T560 90 T640 90','ac')+p('M0 240 L640 240','ln')+p('M0 240 L640 240 L640 260 L0 260Z','soft')+
+ p('M60 64 L250 64 L268 92 L60 104 Z','soft2 ln')+t(150,84,'유조선 (VLCC)','tb')+
+ l(268,78,330,86,'u')+t(298,70,'계류줄','c-u ts')+ci(340,88,11,'mf')+t(340,62,'부이 1개','tb')+
+ p('M332 98 Q300 170 260 238','ln2')+p('M348 98 Q380 170 420 238','ln2')+t(300,180,'앵커 체인','ts','end')+
+ p('M340 100 Q330 150 360 236','okt')+r(352,230,24,10,'okf',2)+t(392,226,'해저 매니폴드','ts','start')+p('M376 236 L620 236','ok')+t(560,226,'해저 파이프라인 → 육상','c-ok ts')+
+ p('M268 96 Q300 112 334 96','ok dash')+t(300,124,'호스','c-ok ts')+
+ p('M380 40 A60 30 0 0 1 300 34','pf')+t(410,36,'바람 · 조류 따라 부이 주위를 돎','c-pf ts','start')),
+ cap:'먼바다 부이 "한 점"에 선수를 매고, 부이 밑 해저 파이프로 원유를 보냄 → 부두에 못 들어오는 초대형 유조선용.'};
+
+/* 앵커 체인 단위 */
+(()=>{const st=[['1인치','2.54cm'],['1피트','30.48cm'],['1야드','91.44cm'],['1패덤','1.83m'],['1섀클','27.43m'],['6섀클','약 165m']],mul=['× 12','× 3','× 2','× 15','× 6'];let h='';
+ st.forEach(([a,b],i)=>{const x=8+i*105;h+=box(x,40,92,56,a,b,i===4?'acs ln2':'bx');if(i<5){h+=ar(x+93,68,x+104,68,'ln',5)+t(x+98,30,mul[i],'txa')}});
+ h+=p('M30 200 Q200 230 400 150','ln')+[0,1,2,3,4,5].map(i=>{const tt=i/5,x=(1-tt)**2*30+2*(1-tt)*tt*200+tt*tt*400,y=(1-tt)**2*200+2*(1-tt)*tt*230+tt*tt*150;return ci(x,y,5,i===1?'uf':'ln')}).join('')+
+ t(110,248,'체인 이음매(섀클)마다 표시 → "원 섀클 · 투 섀클 내라"','ts','start')+t(470,150,'1섀클 = 15패덤 = 30야드','tb','start')+t(470,170,'패덤 = 양팔 벌린 길이 (6피트)','ts','start');
+ FIG['J-01']={h:svg(260,h),cap:'2.54 → ×12 → ×3 → ×2 → ×15. 숫자 다섯 개만 외우면 섀클까지 자동으로 나옴.'}})();
+
+/* 몰바이데 vs 점장도 */
+(()=>{let h='';const cx=160,cy=130,a=130,b=65;h+=`<ellipse cx="${cx}" cy="${cy}" rx="${a}" ry="${b}" class="soft2 ln"/>`;
+ [-.6,-.3,.3,.6].forEach(f=>{const yy=cy-f*b;const w=a*Math.sqrt(1-f*f);h+=l(cx-w,yy,cx+w,yy,'ln2')});
+ [.33,.66].forEach(f=>h+=`<ellipse cx="${cx}" cy="${cy}" rx="${a*f}" ry="${b}" class="ln2"/>`)+'';h+=l(cx,cy-b,cx,cy+b,'ln2');
+ h+=t(cx,40,'몰바이데 — 면적 정확','tb')+t(cx,222,'가장자리 모양 · 방위 찌그러짐','ts');
+ const x0=380,w=220;const ys=[195,180,160,132,92,40];h+=r(x0,40,w,155,'soft2 ln');ys.forEach(y=>h+=l(x0,y,x0+w,y,'ln2'));for(let i=1;i<4;i++)h+=l(x0+i*55,40,x0+i*55,195,'ln2');
+ h+=t(x0+w/2,30,'점장도 — 각 정확','tb')+t(x0+w/2,222,'고위도 면적 확대 · 항해용','ts');
+ FIG['J-03']={h:svg(235,h),cap:'몰바이데는 면적을 지키고 모양을 포기, 점장도는 각을 지키고 면적을 포기 → 정반대.'}})();
+
+/* 시계 제한 */
+FIG['J-04']={h:svg(270,
+ r(0,0,400,250,'fog')+p('M200 160 l-14 30 h28z','acf')+ci(200,175,70,'ac dash')+t(200,264,'레이더 · 레이콘 적극 활용','txa')+
+ r(30,40,10,40,'fgf2')+ci(35,36,6,'mf')+l(42,36,80,40,'m')+t(36,100,'등광 짧아짐','ts')+
+ [14,24,34].map(rr=>p(`M${330+rr*.7} ${60-rr*.7} A${rr} ${rr} 0 0 1 ${330+rr*.7} ${60+rr*.7}`,'u')).join('')+ci(326,60,5,'uf')+t(330,100,'무신호 = 방위 · 거리 단정 X','c-u ts')+
+ ['선장 보고 · 최후 선위 기록','경계원 배치 · 수동조타','투묘 준비 · 수밀문 폐쇄','선교 정숙 (소리 듣기)','안전한 속력 · 기관 대기','불안하면 투묘 · 외해로'].map((s,i)=>ci(424,40+i*30,4,'acf')+t(436,44+i*30,s,'tx','start')).join('')),
+ cap:'안 보이고 안 들려도 "멀다"고 단정 X. 준비 → 경계 → 속력 → 위치 확인 → 불안하면 투묘.'};
+
+/* 정횡 */
+FIG['J-05']={h:svg(260,'<g transform="translate(40,0)">'+
+ ci(140,130,95,'ln2')+p('M140 70 Q160 100 158 175 L122 175 Q120 100 140 70Z','soft2 ln')+
+ l(140,30,140,230,'ln2 dash')+l(40,130,240,130,'ac')+
+ t(140,24,'000° Ahead','tb')+t(140,250,'180° Astern','tb')+t(246,120,'090°','txa','start')+t(246,136,'우현 정횡','txa','start')+t(34,120,'270°','txa','end')+t(34,136,'좌현 정횡','txa','end')+
+ t(210,70,'Forward of','ts')+t(210,84,'the beam','ts')+t(210,190,'Abaft','ts')+t(210,204,'the beam','ts')+'</g>'+
+ l(350,200,620,200,'ln')+ar(560,200,620,200,'ln',7)+t(600,190,'자선 침로','ts')+ci(470,90,7,'uf')+t(480,80,'물표','c-u tb','start')+
+ l(470,97,470,200,'u dash')+t(478,150,'정횡거리 = 가장 가까움','c-u ts','start')+ci(470,200,5,'acf')+t(470,218,'정횡 순간','txa')),
+ cap:'정횡 = 선수 기준 090° · 270°(상대방위). 물표가 정횡일 때 그 물표에 가장 가까움.'};
+
+/* 대양 */
+FIG['J-06']={h:svg(230,
+ r(20,30,280,170,'acs',16)+p('M80 150 Q70 70 160 70 Q250 70 240 140 Q230 180 160 180 Q100 180 90 160','ac')+ar(95,166,85,152,'ac',8)+ar(232,96,240,112,'ac',8)+
+ t(160,128,'고유 순환 (시계 방향)','txa')+t(160,52,'Ocean = 북태평양 등 5대양','tb')+t(160,220,'쿠로시오 5kn↑ — 타면 빨라짐','ts')+
+ p('M360 60 Q420 30 500 55 Q600 40 610 110 Q620 190 520 190 Q430 200 380 170 Q340 130 360 60Z','soft ln2')+
+ [[430,100,450,108],[520,130,505,140],[470,160,488,152],[560,90,548,104]].map(([a,b,c,d])=>ar(a,b,c,d,'ln2',5)).join('')+t(485,52-10,'Sea = 지중해 · 북극해 등','tb')+t(485,220,'자체 순환 없음 → 대양이 아님','ts')),
+ cap:'기준은 크기가 아니라 "고유 순환"이 있느냐. 교수님 5대양 = 북 · 남태평양 · 북 · 남대서양 · 인도양.'};
+
+/* 모멘트 */
+FIG['J-07']={h:svg(220,
+ p('M120 160 L140 120 L160 160Z','soft2 ln')+l(60,118,460,118,'ln')+r(60,112,400,12,'soft2 ln',4)+ar(400,40,400,108,'u',8)+t(410,60,'힘 F','c-u tb','start')+
+ l(140,140,400,140,'ac dash')+ar(270,140,400,140,'ac',5)+ar(270,140,140,140,'ac',5)+t(270,158,'수직거리 d','txa')+
+ p('M200 70 A70 50 0 0 1 300 74','pf')+ar(296,72,304,78,'pf',6)+t(250,58,'회전','c-pf ts')+t(540,110,'M = F × d','tb')+t(540,130,'단위 N·m','ts')),
+ cap:'(추정 답안) 같은 힘도 축에서 멀리 걸수록 더 크게 돌림. 족보 맥락 확인 필요.'};
+
+/* 광달거리 */
+(()=>{const Re=420,cx=320,cy=617,pt=(th,rr)=>[cx+rr*Math.sin(th),cy-rr*Math.cos(th)],H=60,hh=8,k=1.2,t1=Math.acos(Re/(Re+H*k)),t2=Math.acos(Re/(Re+hh*k));
+ const [ax,ay]=pt(-t1,Re),[bx,by]=pt(-t1,Re+H*k),[c2x,c2y]=pt(t2,Re),[dx,dy]=pt(t2,Re+hh*k),[tx,ty]=pt(0,Re);
+ let h=`<circle cx="${cx}" cy="${cy}" r="${Re}" class="soft"/>`+l(ax,ay,bx,by,'ln3')+ci(bx,by,6,'mf')+l(c2x,c2y,dx,dy,'ac')+ci(dx,dy,4,'acf')+l(bx,by,dx,dy,'m dash')+ci(tx,ty,4,'uf');
+ h+=t(bx,by-12,'등대 H','tb')+t(dx,dy-12,'눈 h','tb')+t(tx,ty+18,'수평선(접점)','c-u ts')+t((bx+tx)/2,by-30,'2.03√H','txa')+t((tx+dx)/2,by-30,'2.03√h','txa');
+ h+=t(320,250,'R = 2.03(√H + √h) 해리 · 해도 숫자는 명목적 광달거리','tb');
+ FIG['2-08']={h:`<svg viewBox="0 140 640 125" role="img">${h}</svg>`,cap:'지구가 둥글어 등대 쪽 거리 + 내 쪽 거리를 더한 만큼만 보임. 해도에 적힌 값은 시정 10해리 기준(명목적).'}})();
+
+/* IALA A/B */
+const can=(x,y,col)=>fillr(x-11,y-26,22,30,col,3);
+const cone=(x,y,col)=>`<path d="M${x-12} ${y+4} L${x} ${y-28} L${x+12} ${y+4}Z" fill="${col}" class="edge"/>`;
+FIG['2-13']={h:svg(230,
+ [['지역 A','유럽 · 호주 · 아프리카 · 동남아',IR,IG,90],['지역 B','한국 · 일본 · 필리핀 · 미주',IG,IR,410]].map(([n,c,lc,rc,x])=>r(x-70,30,280,160,'soft2 ln2',14)+t(x+70,54,n,'tb')+t(x+70,72,c,'ts')+
+  l(x+70,84,x+70,180,'ln2 dash')+can(x+20,140,lc)+cone(x+120,140,rc)+t(x+20,165,'좌현 원통','ts')+t(x+120,165,'우현 원뿔','ts')+ar(x+70,182,x+70,96,'ac',6)).join('')+
+ t(320,215,'입항 방향(↑) 기준 · 모양은 같고 색만 반대 · 다른 표지는 A · B 공통','ts')),
+ cap:'1980년 측방표지 빨강 위치만 합의 실패 → A(좌 빨강) · B(우 빨강). 우리나라 = B.'};
+
+/* 측방표지 */
+FIG['2-14']={h:svg(260,
+ r(0,0,180,260,'soft')+r(460,0,180,260,'soft')+t(320,20,'항구 ↑','tb')+t(320,252,'바다 (입항)','tb')+
+ [[200,1],[120,3]].map(([y,n])=>can(230,y,IG)+t(230,y+24,n,'ts')+cone(410,y,IR)+t(410,y+24,n+1,'ts')).join('')+
+ p('M320 206 l-10 20 h20z','acf')+ar(320,202,320,150,'ac',7)+
+ fillr(510,140,26,34,IG,3)+fillr(510,151,26,10,IR)+t(523,195,'우선항로','tb')+t(523,211,'Fl(2+1)','ts')+
+ t(120,120,'좌현 녹 원통','tb')+t(120,136,'홀수','ts')+t(560,80,'우현 홍 원뿔','tb')+t(560,96,'짝수','ts')),
+ cap:'지역 B: 들어갈 때 빨강이 오른쪽(Red Right Returning). 번호 빨강 짝수 · 녹색 홀수.'};
+
+/* 방위표지 */
+FIG['2-15']={h:svg(330,
+ [[320,30,320,300],[120,165,520,165]].map(([a,b,c,d])=>l(a,b,c,d,'ln2 dash')).join('')+ci(320,165,26,'us')+p('M308 153 L332 177 M332 153 L308 177','u')+t(320,206,'위험물','c-u tb')+
+ `<g transform="translate(0,0)">${buoy(320,110,'N')}${buoy(460,205,'E')}${buoy(320,310,'S')}${buoy(180,205,'W')}</g>`.replace(/fill="#1F2430"/g,'fill="#1F2430" class="edge"')+
+ t(380,40,'북 · Q 연속','tb','start')+t(500,150,'동 · Q(3)','tb','start')+t(380,300,'남 · Q(6)+LFl','tb','start')+t(140,150,'서 · Q(9)','tb','end')+
+ t(560,250,'이름 쪽으로 통과','txa')+t(560,268,'동 = 밑면끼리(열림)','ts')+t(560,284,'서 = 꼭짓점끼리(닫힘)','ts')),
+ cap:'표지 이름 = 안전한 쪽. 두표 화살표 방향 = 이름(북 ▲▲ · 남 ▼▼). 등화 3 · 6 · 9 = 시계 문자판.'};
+
+/* 고립장애 · 안전수역 · 특수 · 신위험물 */
+(()=>{const pil=(x,bands,vert)=>{let h='';const w=28,H=60,y=150;if(vert){const n=bands.length,bw=w/n;bands.forEach((c,i)=>h+=fillr(x-w/2+i*bw,y-H,bw+.3,H,c))}else{const n=bands.length,bh=H/n;bands.forEach((c,i)=>h+=fillr(x-w/2,y-H+i*bh,w,bh+.3,c))}return h+l(x,y-H,x,y-H-26,'ln')};
+ let h='';
+ h+=pil(90,[IK,IR,IK])+ci(90,58,7,'kf')+ci(90,74,7,'kf');
+ h+=pil(250,[IR,'#FFFFFF',IR,'#FFFFFF'],true)+`<circle cx="250" cy="66" r="9" fill="${IR}" class="edge"/>`;
+ h+=pil(410,[IY])+`<path d="M402 58 L418 74 M418 58 L402 74" stroke="${IY}" stroke-width="4" stroke-linecap="round"/>`;
+ h+=pil(570,[IB,IY,IB,IY],true)+`<path d="M570 56 V80 M558 68 H582" stroke="${IY}" stroke-width="4" stroke-linecap="round"/>`;
+ [['고립장애','흑홍 띠 · 흑구 2','Fl(2) 백',90],['안전수역','홍백 세로 · 적구 1','Iso · Oc · LFl10s · Mo(A)',250],['특수','황색 · 황 X','황색등',410],['새 위험물','청황 세로 · 황 십자','청 · 황 교대',570]].forEach(([a,b,c,x])=>h+=t(x,178,a,'tb')+t(x,196,b,'ts')+t(x,212,c,'ts'));
+ h+=t(320,236,'고립장애 = 위험물 "바로 위" · 방위표지 = 위험물 "옆"','txa');
+ FIG['2-16']={h:svg(245,h),cap:'색만 봐도 구분: 흑홍 = 고립장애 · 홍백 = 안전 · 황 = 특수 · 청황 = 새 위험.'}})();
+
+/* 부유표지 */
+FIG['2-02']={h:svg(250,
+ p('M0 60 Q40 54 80 60 T160 60 T240 60 T320 60 T400 60 T480 60 T560 60 T640 60','ac')+p('M0 230 L640 230 L640 250 L0 250Z','soft')+l(0,230,640,230,'ln')+
+ r(280,225,40,10,'fgf2',2)+t(300,248,'침추 (해도 위치)','ts')+
+ [[230,0.5],[300,1],[370,0.5]].map(([x,o])=>`<g opacity="${o}">`+p(`M300 226 Q${(300+x)/2} 200 ${x} 64`,'ln')+fillr(x-10,40,20,24,IR,3)+'</g>').join('')+
+ p('M230 34 Q300 22 370 34','u dash')+t(300,14,'선회반경만큼 움직임','c-u ts')+
+ ar(470,60,470,226,'ln2',6)+ar(470,226,470,64,'ln2',6)+t(480,140,'수심','ts','start')+t(150,150,'연결고리 = 수심 × 1.5~2.5','tb','end')),
+ cap:'해도에 찍힌 위치는 침추(명목상) 위치. 실제 부표는 체인 길이만큼 돌아다님 → 고정 물표와 함께 사용.'};
+
+/* 명호 · 암호 · 분호 */
+(()=>{const cx=170,cy=150,R=120,arc=(a1,a2,cl)=>{const f=a=>[cx+R*Math.cos(a*Math.PI/180),cy-R*Math.sin(a*Math.PI/180)];const [x1,y1]=f(a1),[x2,y2]=f(a2);return `<path d="M${cx} ${cy} L${x1} ${y1} A${R} ${R} 0 ${a2-a1>180?1:0} 0 ${x2} ${y2}Z" class="${cl}"/>`};
+ let h=arc(-60,150,'ms')+arc(150,240,'soft')+arc(20,50,'us')+ci(cx,cy,7,'mf')+t(cx,cy+24,'등대','tb');
+ h+=t(cx+70,cy-90,'명호 (백색)','tb')+t(cx-90,cy+60,'암호 (가림)','ts')+t(cx+138,cy-60,'분호 (홍)','c-u tb','start');
+ h+=p(`M${cx+90} ${cy-48} l8 -6 l6 8 z`,'fgf2')+t(cx+112,cy-36,'암초','ts','start');
+ h+=t(470,90,'명호 = 비추는 범위','tb','start')+t(470,110,'암호 = 섬 등에 가려짐','tb','start')+t(470,130,'분호 = 명호 안 위험구역만 홍색','c-u tb','start')+t(470,160,'방위는 배에서 등대를 본 방향','ts','start');
+ FIG['2-10']={h:svg(280,h),cap:'홍색이 보이면 분호 안 = 위험구역 위에 있다는 뜻. 경계는 가까울수록 흐릿.'}})();
+
+/* 도등 · 지향등 */
+FIG['2-17']={h:svg(250,
+ t(150,20,'도등 (두 등)','tb')+l(150,40,150,230,'ac dash')+r(143,46,14,30,'fgf2')+ci(150,44,6,'mf')+r(143,96,14,14,'fgf2')+ci(150,94,6,'mf')+t(168,48,'뒤 등 (높음)','ts','start')+t(168,98,'앞 등 (낮음)','ts','start')+
+ p('M150 200 l-10 20 h20z','acf')+t(150,244,'두 등이 겹쳐 보이면 항로 위','txa')+p('M240 200 l-10 20 h20z','soft2 ln')+t(240,190,'어긋나 보임','ts')+
+ t(480,20,'지향등 (한 등의 색)','tb')+ci(480,50,7,'mf')+
+ `<path d="M480 50 L380 230 L450 230Z" fill="${IG}" opacity=".35"/><path d="M480 50 L450 230 L510 230Z" class="soft2 ln2"/><path d="M480 50 L510 230 L580 230Z" fill="${IR}" opacity=".35"/>`+
+ t(422,200,'녹','tb')+t(480,200,'백','tb')+t(538,200,'홍','tb')+t(480,248,'녹 = 좌현 측 · 백 = 안전 · 홍 = 우현 측','ts')),
+ cap:'도등은 두 등의 "겹침", 지향등은 한 등의 "색"으로 항로 중앙을 알림 (교재 기준 녹 = 좌현 측 · 홍 = 우현 측).'};
+
+/* 항정선 기본 삼각형 */
+const tri=(x0,y0,dx,dy,lab)=>{let h=p(`M${x0} ${y0} L${x0} ${y0-dy} L${x0+dx} ${y0-dy}Z`,'soft2 ln')+p(`M${x0} ${y0} L${x0+dx} ${y0-dy}`,'ac');h+=r(x0,y0-dy,10,10,'ln2');
+ h+=p(`M${x0} ${y0-30} A30 30 0 0 1 ${x0+30*Math.sin(Math.atan2(dx,dy))} ${y0-30*Math.cos(Math.atan2(dx,dy))}`,'pf');return h};
+FIG['6-01']={h:svg(250,
+ tri(120,220,200,170)+t(108,140,'l (변위)','tb','end')+t(220,40,'p (동서거)','tb')+t(238,140,'D (항정)','c-ac tb','start')+t(134,178,'C','c-pf tb','start')+ar(70,220,70,160,'ln2',6)+t(70,150,'N','ts')+
+ t(470,90,'l = D cos C','tb')+t(470,115,'p = D sin C','tb')+t(430,144,'tan C =','tb','start')+`<g transform="translate(505,140)">${t(0,-8,'p','tb')}${l(-8,-4,8,-4,'ln')}${t(0,10,'l','tb')}</g>`+t(470,180,'두 요소를 알면 나머지를 구함','ts')),
+ cap:'항정선 한 구간 = 직각삼각형. 세로 l(남북) · 가로 p(동서) · 빗변 D · 북쪽과의 각 C.'};
+
+/* 거등권 */
+FIG['6-03']={h:svg(250,
+ ci(170,130,100,'soft2 ln')+l(70,130,270,130,'ln2 dash')+t(280,134,'적도 반지름 R','ts','start')+
+ (()=>{const L=50*Math.PI/180,y=130-100*Math.sin(L),w=100*Math.cos(L);return `<ellipse cx="170" cy="${y}" rx="${w}" ry="12" class="ac"/>`+l(170,y,170+w,y,'ac')+t(170+w+8,y+4,'R cos L','txa','start')+l(170,130,170+w,y,'ln2')+p(`M200 130 A30 30 0 0 0 ${170+30*Math.cos(L)} ${130-30*Math.sin(L)}`,'pf')+t(205,122,'L','c-pf ts','start')})()+
+ t(470,100,'p = DLo × cos L','tb')+t(470,125,'DLo = p × sec L','tb')+t(470,160,'고위도일수록 같은 동서거에','ts')+t(470,176,'변경이 커짐','ts')),
+ cap:'위도 L의 거등권은 반지름이 cos L배로 작아짐 → 동서거 = 변경 × cos L.'};
+
+/* 중분위도 */
+FIG['6-04']={h:svg(250,
+ p('M90 220 L210 40 M550 220 L430 40','ln2')+l(90,220,550,220,'ln')+l(210,40,430,40,'ln')+l(150,130,490,130,'u dash')+
+ t(560,224,'L₁','tb','start')+t(440,44,'L₂','tb','start')+t(500,134,'Lm = 중분위도','c-u tb','start')+ar(150,145,490,145,'u',6)+ar(490,145,150,145,'u',6)+t(320,162,'동서거 p ≈ 중분위도에서 잰 길이','c-u ts')+
+ t(320,20,'자오선이 위로 모이므로 위도마다 동서 길이가 다름','ts')+t(320,244,'조건: 중분위도 60°↓ · 600해리↓ · 적도 같은 쪽','ts')),
+ cap:'두 위도 사이 "중간 위도"에서 잰 동서 길이를 동서거로 씀 → 삼각함수 한 번으로 계산.'};
+
+/* 점장위도항법 */
+FIG['6-05']={h:svg(260,
+ p('M80 230 L80 40 L330 40Z','acs ln')+p('M80 230 L330 40','ac')+t(66,140,'m (점장변위)','tb','end')+t(205,30,'DLo (변경)','tb')+p('M80 200 A30 30 0 0 1 104 212','pf')+t(96,192,'C','c-pf tb','start')+
+ p('M420 230 L420 150 L525 150Z','oks ln')+p('M420 230 L525 150','ok')+t(408,194,'l (변위)','tb','end')+t(472,140,'p','tb')+t(480,200,'D','c-ok tb','start')+
+ t(200,254,'침로 구하는 삼각형 (점장도)','ts')+t(470,254,'거리 구하는 삼각형 (실제)','ts')+
+ `<g transform="translate(560,80)">${t(0,0,'tan C =','tb','end')}<g transform="translate(26,-4)">${t(0,-6,'DLo','tb')}${l(-16,-2,16,-2,'ln')}${t(0,12,'m','tb')}</g></g>`+t(560,120,'D = l sec C','tb')),
+ cap:'같은 침로 C의 닮은 삼각형 두 개: 침로는 DLo와 m으로, 거리는 실제 변위 l로 → "D = m sec C"는 틀림.'};
+
+/* 대권 vs 항정선 */
+FIG['7-01']={h:svg(240,
+ r(20,20,600,190,'soft2 ln2',10)+[60,110,160].map(y=>l(20,y,620,y,'ln2')).join('')+
+ ci(70,170,6,'fgf')+ci(570,175,6,'fgf')+l(70,170,570,175,'m')+p('M70 170 Q320 20 570 175','ac')+ci(320,96,4,'pff')+t(320,84,'정점','c-pf ts')+
+ t(320,196,'항정선: 점장도에서 직선 · 침로 일정 · 더 김','c-m ts')+t(470,90,'대권: 극 쪽으로 볼록 · 최단','txa')+t(320,232,'유리: 고위도 · 동서 방향 · 먼 거리','ts')),
+ cap:'점장도에선 대권이 휘어져 길어 보이지만 실제로는 대권이 최단. 대신 침로를 계속 바꿔야 함.'};
+
+/* 대권 용어 */
+FIG['7-02']={h:svg(250,
+ p('M60 200 Q320 0 580 200','ac')+[0.25,0.5,0.75].map((tt,i)=>{const x=(1-tt)**2*60+2*(1-tt)*tt*320+tt*tt*580,y=(1-tt)**2*200+2*(1-tt)*tt*0+tt*tt*200;return ci(x,y,5,i===1?'pff':'acf')+(i!==1?t(x,y+20,'변침점','txa'):'')}).join('')+
+ p('M60 200 L190 112 L320 100 L450 112 L580 200','ln2 dash')+t(320,88,'정점 (최고위도)','c-pf tb')+
+ l(60,200,60,120,'ln2')+t(60,112,'N','ts')+p('M60 160 A40 40 0 0 1 84 168','u')+t(92,158,'출발침로','c-u ts','start')+
+ t(320,236,'점선 = 변침점 사이 항정선 (경도 5° · 10° 간격)','ts')),
+ cap:'대권 위에 변침점을 찍고 그 사이는 항정선으로 감. 출발침로 = 출발점에서 자오선과 대권 접선 사이 각.'};
+
+/* 창조류 · 낙조류 · 해류 */
+FIG['S-H']={h:svg(170,
+ ar(40,60,200,60,'ln',10)+p('M60 60 l-10 -10 M74 60 l-10 -10 M88 60 l-10 -10','ln')+t(120,96,'창조류 (꼬리 있음)','tb')+t(120,114,'밀물 때 최강','ts')+
+ ar(250,60,410,60,'ln',10)+t(330,96,'낙조류 (꼬리 없음)','tb')+t(330,114,'썰물 때 최강','ts')+
+ p('M460 60 q10 -12 20 0 t20 0 t20 0 t20 0 t20 0 t20 0','ln')+ar(580,60,600,60,'ln',10)+t(530,96,'해류 (물결)','tb')+t(530,114,'한 방향 계속','ts')+
+ t(320,150,'방향 = 흘러가는 쪽 · 숫자 = 대조기평균유속(노트)','txa')),
+ cap:'화살표 꼬리 유무 · 물결 모양만 기억. 바람(불어오는 쪽)과 반대 기준이니 주의.'};
+
+/* 저질 · 파주력 */
+FIG['S-J']={h:svg(240,
+ l(0,40,640,40,'ac')+r(0,170,260,70,'mud')+r(260,170,200,70,'sand')+r(460,150,180,90,'fgf2')+
+ t(130,210,'M 머드','tb')+t(360,210,'S 모래','tb')+t(550,200,'R 암반','c-u tb')+t(550,218,'투묘 금지','c-u ts')+
+ p('M560 40 L560 0','ln')+p('M120 40 Q130 150 210 168 L300 170','ln3')+p('M290 160 l10 10 l-10 10 M300 170 l-14 0','ln3')+
+ t(225,150,'바닥에 누운 체인 마찰 = 파주력','txa','start')+t(120,30,'선박','ts')+t(470,120,'머드 > 모래 > 암반','tb')),
+ cap:'앵커 갈고리보다 "바닥에 누운 체인"이 배를 잡음 → 체인이 잘 묻히는 머드가 최고.'};
+
+/* 암초 */
+FIG['S-K']={h:svg(240,
+ l(0,70,640,70,'pf dash')+t(8,64,'약최고고조면','c-pf ts','start')+l(0,150,640,150,'u dash')+t(8,144,'기본수준면','c-u ts','start')+r(0,200,640,40,'soft')+
+ p('M80 200 L110 40 L140 200Z','fgf2')+t(110,226,'노출암','tb')+t(110,30,'항상 보임','ts')+
+ p('M230 200 L260 110 L290 200Z','fgf2')+t(260,226,'간출암','tb')+t(260,100,'조석 따라','ts')+
+ p('M380 200 L410 148 L440 200Z','fgf2')+t(410,226,'세암','tb')+t(410,138,'수면과 거의 같음','ts')+
+ p('M530 200 L560 170 L590 200Z','fgf2')+t(560,226,'암암','tb')+t(560,162,'항상 잠김','ts')),
+ cap:'수면 위 → 아래: 노출암 · 간출암 · 세암 · 암암. 간출 높이는 기본수준면 기준.'};
+})();
+
+/* ===== ver8: 초성 퀴즈 용어 ===== */
+const TERMS=[
+['2-01','항로표지','Aids to Navigation','선박 밖에 설치해 위치 · 위험을 알려 주는 인공 시설'],
+['2-02','부유표지','Floating aid','침추나 닻에 연결되어 떠 있는 표지 — 선회반경만큼 움직임'],
+['2-03','입표','Beacon','암초 · 얕은 곳에 세운 소형 고정표지'],
+['2-03','도표','Leading mark','높이가 다른 두 표지를 일직선으로 맞춰 항로 중심을 알림'],
+['2-03','교량표','Bridge mark','교량 아래 항로의 끝과 중앙을 표시'],
+['2-04','등부표','Light buoy','등광을 내는 부표'],
+['2-04','등주','Staff light','기둥 모양 · 항내 · 주로 부동등'],
+['2-05','무신호','Fog signal','시계 불량 때 음향으로 알리는 표지'],
+['2-05','안개탐지기','Fog detector','적외선 반사량으로 시정을 재 음파표지를 자동 작동'],
+['2-06','레이콘','Racon','레이더 전파에 응답해 화면에 모르스 부호를 띄움'],
+['2-06','레이더 반사기','Radar reflector','전파를 증폭 없이 되돌려 영상을 강하게 함'],
+['2-08','광달거리','Visibility range','등화를 인식할 수 있는 최대 거리'],
+['2-08','명목적 광달거리','Nominal range','시정 10해리일 때의 광학적 값 — 해도 기재값'],
+['2-08','지리적 광달거리','Geographical range','지구 곡률 · 안고 · 물표 높이로 정해지는 거리'],
+['2-09','등고','Height of light','평균해면에서 등화 중심까지의 높이'],
+['2-10','명호','Illuminated arc','등광이 해면을 비추는 부분'],
+['2-10','암호','Unilluminated arc','등광이 가려진 부분'],
+['2-10','분호','Sector','비추는 범위 안 위험구역만 유색등으로'],
+['2-11','등질','Characters of lights','리듬 특성 + 등색'],
+['2-12','부동등','Fixed light (F)','꺼지지 않고 계속 켜진 등'],
+['2-12','명암등','Occulting light (Oc)','켜진 시간이 꺼진 시간보다 긴 등'],
+['2-12','등명암등','Isophase light (Iso)','켜짐과 꺼짐 시간이 같은 등'],
+['2-12','섬광등','Flashing light (Fl)','꺼진 시간이 켜진 시간보다 긴 등'],
+['2-12','급섬광등','Quick light (Q)','1분에 50~79회'],
+['2-12','호광등','Alternating light (Al)','색이 다른 빛을 꺼지지 않고 교대로'],
+['2-13','해상부표식','Maritime Buoyage System','부표 · 입표 형태 · 색 · 등화를 통일한 IALA 규정'],
+['2-14','측방표지','Lateral marks','관습적 방향 기준 항로의 좌현 · 우현 측 표시'],
+['2-14','관습적 방향','Conventional direction','바다에서 항구로 들어가는 방향'],
+['2-14','우선항로표지','Preferred channel mark','분기점에서 주 항로 쪽 표시 · Fl(2+1)'],
+['2-15','방위표지','Cardinal marks','위험물 기준 안전한 방위 쪽에 설치'],
+['2-16','고립장애표지','Isolated danger mark','사방이 가항수역인 장애물 바로 위 · Fl(2)'],
+['2-16','안전수역표지','Safe water mark','주변 모두 가항수역 · 홍백 세로줄'],
+['2-16','특수표지','Special mark','황색 · 특정 구역이나 시설'],
+['2-17','지향등','Direction light','한 등의 색 구간으로 진로를 알림'],
+['3-01','도법','Map projection','지구 표면을 평면에 나타내는 방법'],
+['3-02','점장도법','Mercator projection','원통을 적도에 접해 투영 · 항정선이 직선'],
+['3-03','점장위도','Meridional parts','적도~위도 L까지 늘어난 자오선 길이, 단위 경도 1′'],
+['3-03','점장변위','Meridional difference','두 위도의 점장위도 차'],
+['3-04','점장구계','Projection interval','점장하는 위도 간격'],
+['3-04','위치기입도','Plotting sheet','경도를 비워 둔 대양 항해용 점장도'],
+['3-06','대권도법','Gnomonic projection','지구 중심 시점 · 접평면 투영 · 대권이 직선'],
+['3-07','항박도','Harbour plan','1/3만 이상 · 평면도법 · 항만 구역'],
+['3-08','총도','General chart','1/400만 이하 · 항해계획용'],
+['3-08','항양도','Sailing chart','1/100만 이하 · 장거리 항해'],
+['3-08','해안도','Coast chart','1/3만 이하 · 연안 항해'],
+['3-09','전자해도','Electronic Navigational Chart','S-57 표준 공인 디지털 해도'],
+['3-10','축척','Natural scale','실제 거리와 해도 거리의 비'],
+['3-11','기본수준면','Chart datum','수심의 기준 = 약최저저조면'],
+['3-11','약최고고조면','Approx. highest high water','안선 · 교량 높이의 기준'],
+['3-11','평균해면','Mean sea level','등대 · 물표 높이의 기준'],
+['3-12','해도도식','Chart symbols and abbreviations','해도 기호 · 약어 규정 · INT 1'],
+['3-14','항행통보','Notice to mariners','해도 · 항로표지 변경을 알리는 통보 · 주 1회'],
+['3-15','소개정','Small correction','통보를 보고 사용자가 해도를 직접 고침'],
+['3-15','개판','New edition','발행기관이 원판을 새로 만든 판'],
+['6-01','항정선','Rhumb line','모든 자오선과 같은 각으로 만나는 선'],
+['6-01','변위','Difference of latitude','두 지점의 위도 차'],
+['6-01','변경','Difference of longitude','두 지점의 경도 차'],
+['6-01','동서거','Departure','동서 방향 거리를 해리로'],
+['6-02','평면항법','Plane sailing','좁은 구역을 평면 직각삼각형으로'],
+['6-03','거등권항법','Parallel sailing','같은 위도를 정동 · 정서로'],
+['6-04','중분위도항법','Middle latitude sailing','두 위도 평균에서 잰 동서 길이를 동서거로 가정'],
+['6-04','중분위도','Middle latitude','두 위도의 평균'],
+['6-05','점장위도항법','Mercator sailing','변경과 점장변위로 침로를 구하는 오차 없는 항법'],
+['7-01','대권항법','Great circle sailing','두 점 최단거리 항법'],
+['7-02','정점','Vertex','대권에서 위도가 가장 높은 점'],
+['7-02','변침점','Succession points','그 사이를 항정선으로 가도록 대권 위에 찍는 점'],
+['7-02','출발침로','Initial course','출발지에서 대권 접선과 자오선이 이루는 각'],
+['7-04','집성대권','Composite great circle','제한위도를 넘지 않게 대권 + 거등권 + 대권'],
+['7-04','제한위도','Limiting latitude','집성대권에서 넘지 않을 최고 위도'],
+['S-B','나침도','Compass rose','바깥 진방위 · 안쪽 자침방위 · 편차 표시'],
+['S-B','편차','Variation','진북과 자북의 차이'],
+['S-C','안선','Coastline','약최고고조면 기준의 수륙 경계'],
+['S-H','창조류','Flood current','밀물 때 최강 · 꼬리 있는 화살표'],
+['S-H','낙조류','Ebb current','썰물 때 최강 · 꼬리 없는 화살표'],
+['S-J','파주력','Holding power','체인이 바닥에 묻혀 마찰로 버티는 힘'],
+['S-J','저질','Nature of the seabed','해저 바닥 재질 · M 머드가 가장 좋음'],
+['S-K','간출암','Drying rock','조석에 따라 드러났다 잠기는 바위'],
+['S-K','세암','Rock awash','수면과 거의 같은 높이로 파도에 씻기는 바위'],
+['S-K','암암','Sunken rock','저조 때도 드러나지 않는 바위'],
+['S-L','단일계류시설','Single Buoy Mooring','부이 한 점에 유조선을 매고 해저 파이프로 하역'],
+['S-M','통항분리방식','Traffic separation scheme','방향별로 통항로를 나눈 항로'],
+['S-M','추천항로','Recommended track','점선 · 각도로 권고하는 항로'],
+['J-01','섀클','Shackle','15패덤 · 약 27.5m의 체인 길이 단위'],
+['J-01','패덤','Fathom','6피트 · 양팔 벌린 길이'],
+['J-03','정적도법','Equal-area projection','면적이 정확한 도법 · 예: Mollweide'],
+['J-04','제한된 시계','Restricted visibility','안개 · 눈 · 비 · 황사로 시계가 막힌 상태'],
+['J-05','정횡','Abeam','상대방위 090° · 270°'],
+['J-05','상대방위','Relative bearing','선수를 000°로 시계방향으로 잰 방위'],
+['J-06','대양','Ocean','고유의 해수 순환을 가진 큰 바다'],
+['J-07','모멘트','Moment','힘 × 회전축까지 수직거리 (추정)']
+];
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const chosung=s=>[...s].map(ch=>{const c=ch.charCodeAt(0)-0xAC00;return c>=0&&c<=11171?CHO[Math.floor(c/588)]:ch}).join('');
+
 </script>
 <script>
 (()=>{
@@ -1773,7 +2195,7 @@ window.addEventListener('hashchange',()=>{parse();render()});
 function renderChrome(){
  const nav=TAB.map(t=>`<button data-tab="${t.k}" ${ST.tab===t.k?'aria-current="page"':''}>${ic(t.i)}${t.t}${t.k==='w'&&noteItems().length?`<span class="badge">${noteItems().length}</span>`:''}</button>`).join('');
  const toc=GROUPS.map(g=>`<div class="gh">${esc(g.t)}</div>`+C.filter(c=>c.g===g.k).map(c=>`<button data-go="${c.id}" ${ST.id===c.id?'aria-current="true"':''}><span class="tid">${c.id}</span><span class="tn">${esc(c.t)}</span><span class="rkm rk-${RANK[c.id]}">${RANK[c.id]}</span>${CS[c.id]?`<i class="csd cs-${CS[c.id]}" aria-label="${CSW[CS[c.id]][0]}"></i>`:''}</button>`).join('')).join('');
- $('#side').innerHTML=`<div class="brand"><div class="logo">${ic('map')}</div><div><b>지문항해학 기말</b><span>2장 ~ 현재 진도 · ver7</span></div></div>
+ $('#side').innerHTML=`<div class="brand"><div class="logo">${ic('map')}</div><div><b>지문항해학 기말</b><span>2장 ~ 현재 진도 · ver9</span></div></div>
   <nav class="nav" aria-label="주 메뉴">${nav}</nav>
   <div class="sec">개념 목차</div><div class="toc">${toc}</div><div class="grow"></div>${themeSeg()}`;
  $('#top').innerHTML=`<div class="brand"><div class="logo">${ic('map')}</div></div><div class="seg" role="tablist">${TAB.map(t=>`<button data-tab="${t.k}" aria-pressed="${ST.tab===t.k}">${t.t}</button>`).join('')}</div><button class="themebtn" id="tcyc" aria-label="테마 바꾸기">${ic('sys')}</button>`;
@@ -1792,7 +2214,7 @@ function passF(c){const f=ST.filter;if(f==='all')return true;if(RORD.includes(f)
 const pgTxt=c=>/^\d/.test(c.p)?'p.'+c.p:c.p;
 function rowHtml(c){
  const a=PREF.en?enPrompt(c):c.t,b=PREF.en?c.t:c.en;
- return `<button class="row" data-go="${c.id}"><span class="rid">${c.id}</span><span class="rb"><span class="rn">${esc(a)} ${rankTag(c.id)}${c.tags.filter(t=>t!=='족보').map(tagHtml).join('')}</span><span class="rm">${esc(b)} · ${esc(pgTxt(c))}</span></span>${csTag(c.id)}<span class="chev">${ic('chev')}</span></button>`;
+ return `<button class="row" data-go="${c.id}"><span class="rid">${c.id}</span><span class="rb"><span class="rn">${esc(a)} ${rankTag(c.id)}${c.tags.filter(t=>t!=='족보').map(tagHtml).join('')}</span><span class="rm">${esc(b)} · ${esc(pgTxt(c))}${FIG[c.id]?' · 그림':''}</span></span>${csTag(c.id)}<span class="chev">${ic('chev')}</span></button>`;
 }
 function groupsHtml(){
  if(PREF.group==='rank')return RORD.map(r=>{const cs=studyOrder().filter(c=>RANK[c.id]===r&&passF(c));if(!cs.length)return '';
@@ -1805,7 +2227,7 @@ function listView(){
  const nx=nextCard();
  const rrows=RORD.map(r=>{const cs=C.filter(c=>RANK[c.id]===r),o=cs.filter(c=>CS[c.id]==='ok').length;
   return `<div class="rrow"><div class="rrt">${rankTag(cs[0].id)}<span class="meta">${esc(RANKS[r].d)}</span></div><div class="rrb"><div class="bar thin"><i style="flex:${o||0.0001};background:var(--ok)"></i><i style="flex:${cs.length-o};background:var(--line)"></i></div><span class="rrn">${o} / ${cs.length}</span></div></div>`}).join('');
- return `<div class="phead"><div class="eyebrow">개념서 · 2장 ~ 12/2 진도</div><h1>개념 ${n}개</h1><p>S → A → B → C 순서로. 카드마다 시험용 5줄판 · 외울 키워드 · 학습 상태 체크.</p></div>
+ return `<div class="phead"><div class="eyebrow">개념서 · 2장 ~ 12/2 진도</div><h1>개념 ${n}개</h1><p>S → A → B → C 순서로. 카드마다 시험용 5줄판 · 외울 키워드 · 학습 상태 체크 · 그림 ${Object.keys(FIG).length}장.</p></div>
  <div class="grid two">
   <section class="card full"><div class="chead"><h3>학습 경로</h3>${nx?`<button class="btn pri sm" data-go="${nx.id}">이어서 공부 · ${nx.id} ${esc(nx.t)}${ic('chev','s')}</button>`:`<span class="tag t-ok">${ic('check')}전부 외움</span>`}</div>
    <div class="rrows">${rrows}</div>
@@ -1833,8 +2255,10 @@ function ansBody(c,A){
  const kw=A.kw.map(([t,x])=>`<div class="kwi"><span class="ty ty-${t}">${TY[t]}</span><span>${x}</span></div>`).join('');
  const leg=['def','cls','why','vs','use'].map(t=>`<span><span class="ty ty-${t}">${TY[t]}</span></span>`).join('');
  const ex=EXAM[c.id],exn=strip(ex).length;
+ const F=FIG[c.id],scn=SCENES.find(x=>x.c===c.id);
  return `<div class="${hideAns?'hid':''}" id="answ">
   <div class="one">${A.one}</div>
+  ${F?`<figure class="fig">${F.h}<figcaption>${ic('bulb','s')}<span>${F.cap}</span>${scn?`<button class="btn ghost sm" data-scene="${scn.k}">${ic('play','s')}애니메이션</button>`:''}</figcaption></figure>`:''}
   <div class="lh" style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><span class="ty ty-def">외울 키워드</span><span class="meta">이 순서로 이어 쓰면 답안</span></div>
   <div class="kwl">${kw}</div>
   <div class="ahead"><h3>짧은판 <span class="meta">1~2줄${hideAns?' · 눌러서 열기':''}</span></h3><button class="btn quiet" data-hide aria-pressed="${hideAns}">${ic(hideAns?'sun':'moon','s')}${hideAns?'답안 보이기':'답안 가리기'}</button></div>
@@ -1925,8 +2349,8 @@ function animView(){
 }
 
 /* ========== QUIZ ========== */
-const QT={1:'영→한 단답',2:'키워드 빈칸',3:'연결 유형',4:'틀린 부분 고르기',5:'답안 떠올리기'};
-const QTD={1:'영문 용어를 보고 한글 용어 쓰기',2:'문장 속 빈칸에 맞는 말 고르기',3:'외울 키워드가 어떤 연결인지 고르기',4:'문장에서 틀린 구간 고르기',5:'5줄판을 떠올린 뒤 스스로 채점'};
+const QT={1:'영→한 단답',2:'키워드 빈칸',3:'연결 유형',4:'틀린 부분 고르기',5:'답안 떠올리기',6:'초성 퀴즈'};
+const QTD={1:'영문 용어를 보고 한글 용어 쓰기',2:'문장 속 빈칸에 맞는 말 고르기',3:'외울 키워드가 어떤 연결인지 고르기',4:'문장에서 틀린 구간 고르기',5:'5줄판을 떠올린 뒤 스스로 채점',6:'초성 · 영문 · 힌트를 보고 용어 쓰기'};
 const ITEMS={};
 const norm=s=>String(s).replace(/\(.*?\)|[\s·\-—,.()]/g,'').toLowerCase();
 C.forEach(c=>{
@@ -1937,12 +2361,16 @@ C.forEach(c=>{
 });
 QB.forEach(([c,q,a,...w],i)=>ITEMS['b:'+i]={id:'b:'+i,ty:2,c,q,a,w});
 QW.forEach(([c,seg,bad,fix],i)=>ITEMS['w:'+i]={id:'w:'+i,ty:4,c,seg,bad,fix});
-const answerText=it=>it.ty===1?byId[it.c].t:it.ty===2?it.a:it.ty===3?TY[it.t]:it.ty===4?it.fix:'5줄판';
-const promptHtml=it=>it.ty===1?esc(enPrompt(byId[it.c])):it.ty===2?esc(it.q):it.ty===3?`${esc(byId[it.c].t)} — ${it.x}`:it.ty===4?esc(it.seg.join(' ')):`${esc(enPrompt(byId[it.c]))} — 답안 떠올리기`;
+TERMS.forEach(([c,ko,en,hint],i)=>ITEMS['s:'+i]={id:'s:'+i,ty:6,c,ko,en,hint});
+const answerText=it=>it.ty===6?it.ko:it.ty===1?byId[it.c].t:it.ty===2?it.a:it.ty===3?TY[it.t]:it.ty===4?it.fix:'5줄판';
+const promptHtml=it=>it.ty===6?`${esc(chosung(it.ko))} — ${esc(it.en)}`:it.ty===1?esc(enPrompt(byId[it.c])):it.ty===2?esc(it.q):it.ty===3?`${esc(byId[it.c].t)} — ${it.x}`:it.ty===4?esc(it.seg.join(' ')):`${esc(enPrompt(byId[it.c]))} — 답안 떠올리기`;
 function noteItems(){return Object.entries(REC).filter(([id,r])=>ITEMS[id]&&r.w>=2&&r.last==='x').map(([id])=>ITEMS[id])}
 const onceWrong=()=>Object.entries(REC).filter(([id,r])=>ITEMS[id]&&r.w===1&&r.last==='x').length;
 let QCFG=Object.assign({scope:'SA',type:'ladder',n:10},store.get('qcfg',{}));
-let QS=null; // session
+let QS=(()=>{const q=store.get('qs',null);return q&&Array.isArray(q.ids)&&q.ids.length&&q.ids.every(id=>ITEMS[id])?q:null})(); // session (이어 풀기)
+const QN=()=>QCFG.n>0?QCFG.n:Infinity;
+const saveQS=()=>store.set('qs',QS&&QS.i<QS.ids.length?QS:null);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveQS()});addEventListener('pagehide',saveQS);
 const SCOPES=[['S','S만'],['SA','S + A'],['SAB','S + A + B'],['all','전체'],['wrong','오답만']];
 function pool(){
  if(QCFG.scope==='wrong'){const ids=Object.entries(REC).filter(([id,r])=>ITEMS[id]&&r.last==='x').sort((a,b)=>b[1].w-a[1].w).map(([id])=>id);return ids.map(id=>ITEMS[id])}
@@ -1953,9 +2381,10 @@ function startQuiz(list){
  let items;
  if(list)items=list;
  else{const p=pool();
-  if(QCFG.scope==='wrong')items=p.slice(0,QCFG.n);
-  else if(QCFG.type==='ladder'){const per=Math.ceil(QCFG.n/5);items=[1,2,3,4,5].flatMap(t=>shuffle(p.filter(it=>it.ty===t)).slice(0,per));items=items.slice(0,QCFG.n).sort((a,b)=>a.ty-b.ty)}
-  else items=shuffle(p).slice(0,QCFG.n)}
+  const N=QN();
+  if(QCFG.scope==='wrong')items=p.slice(0,N);
+  else if(QCFG.type==='ladder'){const per=Math.ceil(N/6);items=[1,2,3,4,5,6].flatMap(t=>shuffle(p.filter(it=>it.ty===t)).slice(0,per));items=items.slice(0,N).sort((a,b)=>a.ty-b.ty)}
+  else items=shuffle(p).slice(0,N)}
  if(!items.length)return;
  QS={ids:items.map(it=>it.id),i:0,res:{},opt:{}};
  items.forEach(it=>{if(it.ty===2)QS.opt[it.id]=shuffle([it.a,...it.w]);if(it.ty===3)QS.opt[it.id]=['cls','why','vs','use']});
@@ -1972,15 +2401,16 @@ function qHome(){
  return `<div class="phead"><div class="eyebrow">퀴즈 · 서술형 없음</div><h1>퀴즈</h1><p>범위와 유형을 고르고 시작. 2번 이상 틀린 문항은 오답노트로.</p></div>
  <div class="grid two">
   <section class="card"><div class="chead"><h3>범위</h3><span class="meta">등급 기준</span></div><div class="chips" style="margin:0">${chips(SCOPES.map(([k,t])=>[k,k==='wrong'?`${t} ${wc}`:t]),'scope')}</div>
-   <div class="chead" style="margin-top:18px"><h3>유형</h3><span class="meta">사다리 = 1 → 5 순서로 섞기</span></div>
-   <div class="chips" style="margin:0">${chips([['ladder','사다리'],...[1,2,3,4,5].map(t=>[t,`${t} ${QT[t]}`])],'type')}</div>
-   <div class="chead" style="margin-top:18px"><h3>문항 수</h3><span class="meta">가능 ${p.length}개</span></div>
-   <div class="chips" style="margin:0">${chips([[10,'10'],[20,'20'],[30,'30']],'n')}</div>
-   <button class="btn pri" data-qstart style="margin-top:20px;width:100%" ${p.length?'':'disabled'}>${p.length?`시작 · ${Math.min(QCFG.n,p.length)}문항`:'해당 문항 없음'}</button></section>
+   <div class="chead" style="margin-top:18px"><h3>유형</h3><span class="meta">사다리 = 1 → 6 순서로 섞기</span></div>
+   <div class="chips" style="margin:0">${chips([['ladder','사다리'],...[1,2,3,4,5,6].map(t=>[t,`${t} ${QT[t]}`])],'type')}</div>
+   <div class="chead" style="margin-top:18px"><h3>문항 수</h3><span class="meta">가능 ${p.length}개 · 전체 = 범위 · 유형에 해당하는 문항 모두</span></div>
+   <div class="chips" style="margin:0">${chips([[10,'10'],[20,'20'],[30,'30'],[0,`전체 ${p.length}`]],'n')}</div>
+   <button class="btn pri" data-qstart style="margin-top:20px;width:100%" ${p.length?'':'disabled'}>${p.length?`시작 · ${Math.min(QN(),p.length)}문항${QCFG.n>0?'':' (전체)'}`:'해당 문항 없음'}</button></section>
   <section class="card"><div class="chead"><h3>기록</h3><span class="meta">이 기기 브라우저에 저장</span></div>
    <div class="stat"><b>${tot?Math.round(right/tot*100):0}</b><span>% 정답</span></div>
    <dl class="kv"><dt>푼 횟수</dt><dd>${tot}</dd><dt>오답노트</dt><dd>${nn}문항 (2번 이상 틀림)</dd><dt>1번 틀림</dt><dd>${onceWrong()}문항</dd><dt>외운 카드</dt><dd>${C.filter(c=>CS[c.id]==='ok').length} / ${C.length}</dd></dl>
-   <div class="frame" style="margin-top:14px">${[1,2,3,4,5].map(t=>`<div class="fs"><span class="ty ty-def">${t}</span><p><b>${QT[t]}</b><span class="meta">${QTD[t]}</span></p></div>`).join('')}</div></section>
+   <button class="btn sec" data-qcho style="width:100%;margin-top:14px">초성 퀴즈만 바로 · 20문항</button>
+   <div class="frame" style="margin-top:14px">${[1,2,3,4,5,6].map(t=>`<div class="fs"><span class="ty ty-def">${t}</span><p><b>${QT[t]}</b><span class="meta">${QTD[t]}</span></p></div>`).join('')}</div></section>
  </div>`;
 }
 function optBtn(i,label,state,data){return `<button class="opt ${state||''}" ${data} ${state?'disabled':''}><span class="on">${i+1}</span><span>${label}</span>${state==='right'?ic('check','s'):state==='wrong'?ic('x','s'):''}</button>`}
@@ -1990,6 +2420,10 @@ function qBody(it){
  if(it.ty===1){
   h=`<div class="qterm">${esc(enPrompt(c))}</div><p class="meta" style="margin:-4px 0 14px">한글 용어를 써 보세요 · ${esc(c.id)}</p>
   ${r?`<div class="typed">${esc(r.typed||'(빈칸)')}</div>`:`<form class="qin" data-qform><input id="qtxt" type="text" autocomplete="off" autocapitalize="off" placeholder="예: 점장위도" aria-label="답 입력"><button class="btn pri sm" type="submit">확인</button></form>`}`;
+ }else if(it.ty===6){
+  const k=(QS.hint&&QS.hint[it.id])||0,syl=[...it.ko.replace(/ /g,'')];
+  h=`<div class="cho">${esc(chosung(it.ko))}</div><p class="cho-en">${esc(it.en)}</p><p class="meta" style="margin:0 0 12px">${ic('bulb','s')} ${esc(it.hint)}${k?` · 앞 ${k}글자: <b>${esc(syl.slice(0,k).join(''))}</b>`:''}</p>
+  ${r?`<div class="typed">${esc(r.typed||'(빈칸)')}</div>`:`<form class="qin" data-qform><input id="qtxt" type="text" autocomplete="off" autocapitalize="off" placeholder="용어 입력" aria-label="답 입력"><button class="btn pri sm" type="submit">확인</button></form><button class="btn quiet" data-qhint ${k>=syl.length-1?'disabled':''}>한 글자 보기</button>`}`;
  }else if(it.ty===2){
   const o=QS.opt[it.id];h=`<div class="qsent">${esc(it.q).replace('___','<span class="blank">'+(r?esc(it.a):'&nbsp;?&nbsp;')+'</span>')}</div><div class="opts">${o.map((x,i)=>optBtn(i,esc(x),r?(x===it.a?'right':(r.pick===x?'wrong':'dim')):'',`data-qpick="${esc(x)}"`)).join('')}</div>`;
  }else if(it.ty===3){
@@ -2073,11 +2507,12 @@ function rerenderList(){document.querySelectorAll('[data-filter]').forEach(b=>b.
 function setCS(id,k){if(CS[id]===k)delete CS[id];else CS[id]=k;saveCS()}
 function qAnswer(fn){const it=ITEMS[QS.ids[QS.i]];fn(it);$('#qbody').innerHTML=qBody(it);const nb=document.querySelector('[data-qnav="1"]');if(nb){nb.classList.remove('sec');nb.classList.add('pri')}renderChrome()}
 
+document.addEventListener('click',()=>setTimeout(saveQS,0));document.addEventListener('submit',()=>setTimeout(saveQS,0));
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-qform]');if(!f)return;e.preventDefault();
- qAnswer(it=>{const v=$('#qtxt').value.trim(),nv=norm(v);const ok=nv.length>=2&&it.acc.some(a=>{const na=norm(a);return nv===na||(nv.length>=2&&(na.includes(nv)&&nv.length>=na.length-1||nv.includes(na)))});record(it,ok,{typed:v,auto:true})});
+ qAnswer(it=>{const v=$('#qtxt').value.trim(),nv=norm(v);if(it.ty===6){record(it,nv===norm(it.ko),{typed:v,auto:true});return}const ok=nv.length>=2&&it.acc.some(a=>{const na=norm(a);return nv===na||(nv.length>=2&&(na.includes(nv)&&nv.length>=na.length-1||nv.includes(na)))});record(it,ok,{typed:v,auto:true})});
  const it=ITEMS[QS.ids[QS.i]];const r=QS.res[it.id];const box=$('#qbody');box.insertAdjacentHTML('beforeend',`<div class="arow" id="ovr"><span class="meta">자동 판정이 틀렸나요?</span><button class="btn quiet" data-qover="${r.ok?'x':'ok'}">${r.ok?'틀린 걸로 처리':'맞은 걸로 처리'}</button></div>`)});
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-go],[data-tab],[data-sub],[data-filter],[data-theme-btn],[data-hide],[data-scene],[data-pref],[data-cs],[data-qcfg],[data-qstart],[data-qpick],[data-qseg],[data-qshow],[data-qself],[data-qmis],[data-qnav],[data-qquit],[data-qretry],[data-qnew],[data-qone],[data-qnote],[data-qover],#tcyc,.hid [data-reveal]');if(!t)return;
+ const t=e.target.closest('[data-go],[data-tab],[data-sub],[data-filter],[data-theme-btn],[data-hide],[data-scene],[data-pref],[data-cs],[data-qcfg],[data-qstart],[data-qpick],[data-qseg],[data-qshow],[data-qself],[data-qmis],[data-qnav],[data-qquit],[data-qretry],[data-qnew],[data-qone],[data-qnote],[data-qover],[data-qhint],[data-qcho],#tcyc,.hid [data-reveal]');if(!t)return;
  const d=t.dataset;
  if(t.id==='tcyc'){const o=['system','light','dark'];applyTheme(o[(o.indexOf(store.get('theme','system'))+1)%3]);return}
  if(d.themeBtn){applyTheme(d.themeBtn);return}
@@ -2089,6 +2524,8 @@ document.addEventListener('click',e=>{
  if(d.cs){setCS(ST.id,d.cs);document.querySelectorAll('[data-cs]').forEach(b=>b.setAttribute('aria-pressed',CS[ST.id]===b.dataset.cs));$('#cstag').innerHTML=csTag(ST.id);renderChrome();return}
  if(d.qcfg){const [k,v]=d.qcfg.split(':');QCFG[k]=k==='n'?+v:v;store.set('qcfg',QCFG);rerenderMain(false);return}
  if(t.hasAttribute('data-qstart')){startQuiz();return}
+ if(t.hasAttribute('data-qhint')){const id=QS.ids[QS.i];QS.hint=QS.hint||{};QS.hint[id]=(QS.hint[id]||0)+1;const v=$('#qtxt')?$('#qtxt').value:'';$('#qbody').innerHTML=qBody(ITEMS[id]);if($('#qtxt')){$('#qtxt').value=v;$('#qtxt').focus({preventScroll:true})}return}
+ if(t.hasAttribute('data-qcho')){QCFG.type='6';QCFG.n=20;store.set('qcfg',QCFG);startQuiz();return}
  if(d.qpick!==undefined){qAnswer(it=>record(it,d.qpick===(it.ty===2?it.a:it.t),{pick:d.qpick}));return}
  if(d.qseg!==undefined){qAnswer(it=>record(it,+d.qseg===it.bad,{pick:+d.qseg}));return}
  if(t.hasAttribute('data-qshow')){QS.show=QS.ids[QS.i];$('#qbody').innerHTML=qBody(ITEMS[QS.ids[QS.i]]);return}
