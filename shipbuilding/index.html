@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>조선학개론 기말 통합 ver5</title>
+<title>조선학개론 기말 통합 ver7</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -491,6 +491,20 @@ th .pfm{font-weight:600}
 td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .lecpop .lrow{background:transparent;margin:0;padding:8px 0;border-radius:0}
 .lecpop .tm{background:var(--card)}
+/* ver6 기호 */
+.syms{margin:12px 0 4px;padding:10px 14px;border-radius:14px;background:var(--soft2);font-size:13px;line-height:1.5;color:var(--fg2)}
+.syms .sl{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--fg3);margin-bottom:4px}
+.syms .sl svg{width:13px;height:13px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:3px 18px}
+.sy{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;min-width:0}
+.sy b{color:var(--fg);font-weight:700;min-width:34px;font-variant-numeric:tabular-nums}
+.sy .sm{color:var(--fg3);font-size:12px}
+.syms .fr{font-size:.92em}
+.symh{margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--fg3)}
+.symh:first-of-type{margin-top:4px}
+td.symc{white-space:nowrap;width:90px}
+@media (max-width:759px){.sgrid{grid-template-columns:1fr}}
+.symh + .tbl td:nth-child(2){width:34%}
 
 </style>
 </head>
@@ -503,7 +517,7 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 </div>
 <script>
 /* ===== 조선학개론 기말 DATA ===== */
-const VER='ver5';
+const VER='ver7';
 const FR=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
 const SQ=x=>`√<span class="ov">${x}</span>`;
 
@@ -1724,6 +1738,177 @@ essay:[
  ['M3','P–M 스펙트럼','예상 15'],
  ['R4','Fn 설명 · 계산','족보 1 · 8']]
 };
+/* ===== ver6 · 기호 사전 ===== */
+/* [표시, 뜻, 단위 · 식 · 메모] — 표시와 메모는 fmt 문법(C_TM 첨자, {a|b} 분수) */
+const SYM={
+ subMS:['_M · _S','첨자: 모형선(Model) · 실선(Ship)','예: V_M 모형선 속도 · V_S 실선 속도'],
+ subTFR:['_T · _F · _R','첨자: 전체(Total) · 마찰(Friction) · 잉여(Residual)','예: C_T · C_F · C_R'],
+ R:['R','저항','N · 보통 전체저항 R_T'],
+ R_T:['R_T','전체저항','N · 배가 받는 저항 전부'],
+ R_F:['R_F','마찰저항','N · 점성저항의 대부분'],
+ R_R:['R_R','잉여저항','전체 − 마찰 · 대부분 조파저항'],
+ R_W:['R_W','조파저항','N · 파도를 만드는 데 쓴 에너지'],
+ R_A:['R_A','공기저항','수면 위 선체 · 비중 작음'],
+ R_TM:['R_TM','모형선 전체저항','N · 예인수조에서 계측'],
+ R_TS:['R_TS','실선 전체저항','N · 최종 추정값 = C_TS × ½ρV_S²S_S'],
+ C_T:['C_T','전체저항계수','{R_T|½ρV²S} · 무차원'],
+ C_F:['C_F','마찰저항계수','{0.075|(log Rn − 2)²} (ITTC 1957)'],
+ C_R:['C_R','잉여저항계수','C_T − C_F · Fn 같으면 모형 = 실선'],
+ C_W:['C_W','조파저항계수','3D법에서 사용'],
+ C_TM:['C_TM','모형선 전체저항계수','실험으로 계측한 값'],
+ C_FM:['C_FM','모형선 마찰저항계수','모형선 Rn으로 공식 계산'],
+ C_RM:['C_RM','모형선 잉여저항계수','C_TM − C_FM'],
+ C_RS:['C_RS','실선 잉여저항계수','= C_RM 그대로 옮김'],
+ C_FS:['C_FS','실선 마찰저항계수','실선 Rn으로 공식 계산'],
+ C_TS:['C_TS','실선 전체저항계수','C_RS + C_FS'],
+ C_A:['C_A','상관수정계수','모형 → 실선 보정 · 시험 범위 밖'],
+ k:['k','형상계수','3D법: (1 + k)C_F'],
+ V:['V','선속(배 속도)','m/s · 1노트 = 0.5144 m/s'],
+ V_MS:['V_M · V_S','모형선 속도 · 실선 속도','m/s'],
+ L:['L','배 길이','m'],
+ LMS:['L_M · L_S','모형선 길이 · 실선 길이','m'],
+ lam_s:['λ','축척비','교재 {L_M|L_S} (1보다 작음)'],
+ rho:['ρ','물의 밀도','kg/m³ · 해수 약 1025'],
+ nu:['ν','동점성계수(운동학적 점성계수)','m²/s · 물이 끈적한 정도'],
+ g:['g','중력가속도','m/s² · 문제에서 줌(9.8 또는 10)'],
+ S:['S','침수표면적','m² · 물에 잠긴 겉넓이'],
+ half:['½ρV²','동압(정체압)','N/m² · 저항을 이 값과 S로 나누면 계수'],
+ Fn:['Fn','프루드 수','{V|√(gL)} · 조파저항 기준 · 무차원'],
+ Rn:['Rn','레이놀즈 수','{VL|ν} · 마찰저항 기준 · 무차원'],
+ Cb:['C_b','방형계수','{배수용적|L × B × d} · 뚱뚱한 정도'],
+ B:['B','배 폭','m'],
+ d:['d','흘수','m · 물에 잠긴 깊이'],
+ D_h:['D','깊이','m · 선저 ~ 상갑판'],
+ MLT:['M · L · T','차원 기호','질량 · 길이 · 시간'],
+ T:['T','추력','N · 프로펠러가 미는 힘'],
+ Q:['Q','토크','N·m · 회전시키는 힘 = F × r'],
+ n:['n','회전수','rps(초당) = {rpm|60}'],
+ n_MS:['n_M · n_S','모형 · 실선 프로펠러 회전수','n_M = {n_S|√λ}'],
+ D_p:['D','프로펠러 직경','m'],
+ P_p:['P','피치','m · 1회전에 나가는 거리'],
+ PD:['{P|D}','피치비','피치 대비 직경'],
+ AE:['{A_E|A_0}','전개면적비','A_E 날개 면적 · A_0 원판 면적'],
+ V_A:['V_A','전진속도','프로펠러로 들어오는 물 속도 · V보다 작음'],
+ J:['J','전진비','{V_A|nD}'],
+ K_T:['K_T','추력계수','{T|ρn²D⁴}'],
+ K_Q:['K_Q','토크계수','{Q|ρn²D⁵}'],
+ eta:['η','효율(에타)','{출력|입력}'],
+ eta_O:['η_O','프로펠러 단독효율','{J|2π} × {K_T|K_Q}'],
+ eta_H:['η_H','선각효율','{1 − t|1 − w}'],
+ eta_B:['η_B','선미 프로펠러효율','배 뒤에서 도는 프로펠러의 효율'],
+ eta_D:['η_D','준추진효율','{P_E|P_D} = η_H × η_B'],
+ w:['w','반류비','{V − V_A|V}'],
+ t:['t','추력감소비','{T − R|T}'],
+ P_E:['P_E','유효동력 EHP','R × V · 배를 미는 데 실제 쓰인 동력'],
+ P_T:['P_T','추력동력 THP','T × V_A'],
+ P_D:['P_D','전달동력 DHP','2πnQ · 프로펠러에 전달'],
+ P_S:['P_S','축동력 SHP','축으로 전달'],
+ P_B:['P_B','제동동력 BHP','기관 출력축'],
+ P_I:['P_I','지시동력 IHP','실린더 안에서 생성'],
+ P_mi:['P_mi','평균유효압력','IHP = P_mi × A × s × n × N'],
+ ASN:['A · s · N','피스톤 면적 · 행정 · 실린더 수','IHP 식에서'],
+ F:['F','힘','N = kg·m/s²'],
+ m:['m','질량','kg'],
+ a:['a','가속도','m/s²'],
+ W:['W','일','J = N·m (단위 W 와트와 다름)'],
+ s:['s','이동 거리','m · 일 W = F × s'],
+ tt:['t','시간','s · 동력 P = {W|t}'],
+ P_pow:['P','동력(일률)','W = J/s'],
+ PS:['PS','마력','1 PS ≈ 735 W'],
+ I:['I','관성모멘트','회전을 버티는 정도 · Q = Iα'],
+ alpha:['α','각가속도','rad/s²'],
+ omega:['ω','각속도 · 각진동수','rad/s = 2πn 또는 {2π|T}'],
+ r:['r','팔 길이(반지름)','m'],
+ C_p:['C_p','압력계수','{p − p_0|½ρU²}'],
+ p:['p · p_0','국부 압력 · 기준(먼 곳) 압력','Pa'],
+ U:['U','유입 속도','m/s'],
+ L_lift:['L','양력','N · 흐름에 수직한 힘 (배 길이 L과 다름)'],
+ D_drag:['D','항력','N · 흐름 방향 힘'],
+ C_L:['C_L','양력계수','받음각 · 단면 형상에 따라'],
+ A_r:['A','타 면적','m²'],
+ nL:['4.5L · 5L','배 길이의 4.5배 · 5배','advance ≤ 4.5L · tactical ≤ 5L'],
+ H:['H','파고','m · 마루 ~ 골 높이'],
+ lam_w:['λ','파장','m · 마루 ~ 마루 거리 (축척비 λ와 다름)'],
+ HL:['{H|λ}','파경사','≈ {1|7}이면 쇄파'],
+ Tw:['T','주기','s · 한 번 반복에 걸리는 시간'],
+ f:['f','주파수','Hz = {1|T}'],
+ PM:['P–M','피어슨–모스코비츠 스펙트럼','충분히 발달한 바다의 파 스펙트럼'],
+ xyz:['x · y · z','배 좌표축','x 앞뒤 · y 좌우 · z 위아래'],
+ k_s:['k','복원력 계수(스프링 상수)','부력이 되돌리는 힘'],
+ c:['c','감쇠계수','조파감쇠'],
+ omega_n:['ω_n','고유진동수','√({k|m}) rad/s'],
+ theta:['θ','횡경사각','작은 각에서 복원모멘트 ≈ Δ · GM · θ'],
+ Delta:['Δ','배수량','t · 배 무게'],
+ GM:['GM','메타센터 높이','클수록 복원력↑'],
+ sigma:['σ','응력','Pa = N/m² · {P|A}'],
+ P_f:['P','하중(힘)','N'],
+ A_a:['A','단면적','m²'],
+ eps:['ε','변형률','{δ|L} · 무차원'],
+ delta_s:['δ','늘어난 길이','m'],
+ L_bar:['L','처음 길이','m'],
+ E:['E','탄성계수(영률)','σ = Eε · 직선 기울기'],
+ nu_p:['ν','프와송비','|{폭방향 변형률|길이방향 변형률}| (동점성계수 ν와 다름)'],
+ sigma_Y:['σ_Y','항복응력','소성변형 시작'],
+ sigma_cr:['σ_cr','임계응력','좌굴 시작 · 탄성계수에 비례'],
+ SN:['S–N','S–N 선도','응력 진폭 대비 파괴까지 횟수'],
+ fb:['f_b','날개진동수(프로펠러 기본진동수)','Hz = 회전수(rps) × 날개 수'],
+ DWT:['DWT','재화중량톤','실을 수 있는 무게 · 선종 크기 기준'],
+ GTNT:['GT · NT','총톤수 · 순톤수','용적 기준 (톤수측정협약)'],
+ TEU:['TEU','20ft 컨테이너 1개','컨테이너선 크기 단위'],
+ twoL:['2L','배 길이의 2배','SOLAS 시정: 2L 또는 500m 중 작은 값']
+};
+const CSYM={
+ R1:['R_T','R_F','R_R','R_W','R_A'],
+ R2:['V','L','LMS','lam_s','subMS'],
+ R3:['MLT','C_T','Cb','Fn','Rn','nu','g'],
+ R4:['Fn','V','g','L','R_W','C_R','C_T'],
+ R5:['V_MS','LMS','lam_s','Fn','g','subMS'],
+ R6:['C_T','R_T','half','rho','V','S','C_F','C_R','subTFR','subMS'],
+ R7:['Rn','V','L','nu','V_MS','LMS','lam_s','C_F'],
+ R8:['C_TM','C_FM','C_RM','C_RS','C_FS','C_TS','R_TM','R_TS','Rn','Fn','S','C_A','k','C_W','subMS','subTFR'],
+ R9:['R_W','R_F','Fn','Cb'],
+ R10:['Cb','R_W'],
+ R11:['Cb','Fn'],
+ R12:['R_W','Fn','d'],
+ P1:['T','Q','D_p','P_p','PD','AE','L_lift','D_drag'],
+ P2:['Q','F','r','I','alpha','omega','n','P_pow','m','a'],
+ P3:['C_p','p','U','rho'],
+ P4:['F','m','a','W','s','P_pow','tt','PS'],
+ P5:['P_I','P_mi','ASN','n','P_B','P_S','P_D','P_T','P_E','Q','T','V_A','R','V','eta_D'],
+ P6:['eta','eta_D','P_E','P_D','P_T','eta_H','eta_B','eta_O','t','w','T','R','V','V_A'],
+ P7:['w','V','V_A','eta_H','t'],
+ P8:['t','T','R','w','eta_H'],
+ P9:['K_T','K_Q','eta_O','J','T','Q','n','D_p','V_A','rho','n_MS','lam_s'],
+ P11:['P_p','PD','n'],
+ M1:['H','lam_w','HL'],
+ M2:['lam_w','H'],
+ M3:['Tw','f','omega','H','PM'],
+ M4:['xyz'],
+ M5:['m','k_s','c','omega_n'],
+ M6:['theta','Delta','GM','omega_n'],
+ C2:['L','nL'],
+ C3:['L','nL'],
+ C4:['L_lift','C_L','rho','A_r','V'],
+ C6:['L_lift','L'],
+ C7:['L','d','A_r'],
+ S2:['g'],
+ S3:['sigma','P_f','A_a','eps','delta_s','L_bar','E','nu_p'],
+ S4:['eps','sigma'],
+ S5:['sigma_Y','sigma'],
+ S6:['sigma_cr','sigma_Y','E'],
+ S7:['SN','sigma'],
+ S9:['fb','omega_n'],
+ X1:['L','B','D_h','d','Cb','Fn','DWT'],
+ X2:['twoL','L'],
+ X3:['DWT','GTNT','TEU']
+};
+SHEET.sym=[
+ ['첨자 읽는 법',['subMS','subTFR']],
+ ['저항',['R_T','R_F','R_R','R_W','C_T','C_F','C_R','C_TM','C_FM','C_RM','C_RS','C_FS','C_TS','V','L','lam_s','rho','nu','g','S','half','Fn','Rn','Cb','B','d']],
+ ['추진 · 동력',['T','Q','n','D_p','P_p','V_A','J','K_T','K_Q','w','t','eta','eta_O','eta_H','eta_B','eta_D','P_I','P_B','P_S','P_D','P_T','P_E','PS']],
+ ['운동 · 조종',['H','lam_w','Tw','f','omega','xyz','omega_n','L_lift','C_L','nL']],
+ ['구조 · 5장',['sigma','eps','E','nu_p','sigma_Y','sigma_cr','fb','DWT']]
+];
 
 </script>
 <script>
@@ -1896,7 +2081,7 @@ function groupsHtml(){
 function listView(){
  const n=C.length,cnt=k=>C.filter(c=>CS[c.id]===k).length,ok=cnt('ok'),h=cnt('h'),x=cnt('x'),no=n-ok-h-x,tot=n+TODO2.length;
  const nx=nextCard();
- const vn=+VER.replace('ver',''),steps=[['ver1','저항 R1–R12'],['ver2','추진 P1–P11'],['ver3','운동 · 조종 M1–C7'],['ver4','4장 구조 · 5장 보조 · 모의고사'],['ver5','규격 v2 최종 검토']].map((s,i)=>[...s,i<vn?1:0]);
+ const vn=+VER.replace('ver',''),steps=[['ver1','저항 R1–R12'],['ver2','추진 P1–P11'],['ver3','운동 · 조종 M1–C7'],['ver4','4장 구조 · 5장 보조 · 모의고사'],['ver5','규격 v2 최종 검토'],['ver6','기호 설명 추가'],['ver7','퀴즈 전체 풀기']].map((s,i)=>[...s,i<vn?1:0]);
  return `<div class="phead"><div class="eyebrow">개념서 · 교수님 용어표 3–4장 기준</div><h1>${TODO2.length?`용어 ${tot}개 중 ${n}개 작성`:`용어표 ${C.filter(c=>c.tags.includes('용')).length}개 + 보조 ${C.filter(c=>!c.tags.includes('용')).length}개 완성`}</h1><p>중간고사는 용어표에서 거의 다 출제. 카드마다 핵심 → 객관식 포인트 → 서술 3줄 → 근거.</p></div>
  <div class="arow" style="margin:-6px 0 16px"><button class="btn sec sm" data-go="sheet">${ic('flag','s')}시험 직전 1장</button><button class="btn sec sm" data-mock>${ic('clock','s')}실전 모의고사 20문항</button></div>
  <div class="grid two">
@@ -1948,6 +2133,7 @@ function cardView(){
   ${ST.lecpop&&c.tags.includes('강')?`<div class="lecpop">${c.lecn.map(([t,n])=>`<div class="lrow"><span class="tm">${ic('mic','s')}${esc(t)}</span><p>${fmt(n)}</p></div>`).join('')}</div>`:''}
   <div class="cen">${esc(c.en)}</div>
   <div class="one">${c.one.includes('<')?c.one:fmt(c.one)}</div>
+  ${symBlock(c.id)}
   <div class="utabs" role="tablist">${SUBS.map(([k,t])=>`<button role="tab" data-sub="${k}" aria-selected="${ST.sub===k}">${t}</button>`).join('')}</div>
   <div id="subbody">${subBody(c)}</div>
   ${csSeg(c.id)}
@@ -1956,13 +2142,18 @@ function cardView(){
 }
 
 
+/* ===== 기호 ===== */
+const symRow=k=>{const s=SYM[k];return s?`<div class="sy"><b>${fmt(s[0])}</b><span>${s[1]}</span>${s[2]?`<span class="sm">${fmt(s[2])}</span>`:''}</div>`:''};
+function symBlock(id){const ks=(typeof CSYM!=='undefined'&&CSYM[id])||[];if(!ks.length)return '';return `<div class="syms" aria-label="이 카드의 기호"><div class="sl">${ic('q','s')}기호</div><div class="sgrid">${ks.map(symRow).join('')}</div></div>`}
 /* ===== 시험 직전 1장 ===== */
 function sheetView(){
  const S=SHEET;
  return `<button class="back" data-tab="c">${ic('left','s')}용어 목록</button>
- <div class="phead"><div class="eyebrow">시험 직전 1장 · 12/14(월) 15:00 · 6302</div><h1>숫자 · 헷갈리는 짝 · 계산 · 서술</h1><p>전날 · 당일 점검용. 값을 가리고 떠올린 뒤 눌러서 확인.</p></div>
+ <div class="phead"><div class="eyebrow">시험 직전 1장 · 12/14(월) 15:00 · 6302</div><h1>기호 · 숫자 · 헷갈리는 짝 · 계산 · 서술</h1><p>전날 · 당일 점검용. 값을 가리고 떠올린 뒤 눌러서 확인.</p></div>
  <div class="arow" style="margin:-6px 0 16px"><button class="btn ${ST.hidev?'pri':'sec'} sm" data-hidev aria-pressed="${!!ST.hidev}">${ic(ST.hidev?'check':'q','s')}${ST.hidev?'가리기 켜짐 — 줄을 눌러 확인':'값 가리고 떠올리기'}</button>${ST.hidev?'<span class="meta">가리기 중에는 줄을 눌러도 카드로 이동하지 않음</span>':''}</div>
  <div class="grid two">
+  <section class="card full"><div class="chead"><h3>기호 ${S.sym.reduce((n,g)=>n+g[1].length,0)}개</h3><span class="meta">C<sub>TM</sub> · V · λ … 뜻이 바로 떠오르는지</span></div>
+   ${S.sym.map(([gt,ks])=>`<h4 class="symh">${gt}</h4><div class="tbl"><table><tbody>${ks.map(k=>{const s=SYM[k];return `<tr class="${ST.hidev?'click hv':''}" ${ST.hidev?'data-rv tabindex="0"':''}><td class="symc"><b>${fmt(s[0])}</b></td><td><span class="hvv">${s[1]}</span></td><td class="hm"><span class="hvv">${fmt(s[2]||'')}</span></td></tr>`}).join('')}</tbody></table></div>`).join('')}</section>
   <section class="card full"><div class="chead"><h3>숫자 ${S.nums.length}개</h3><span class="meta">객관식 단골</span></div>
    <div class="tbl"><table><thead><tr><th>항목</th><th>값</th><th class="hm">메모</th></tr></thead><tbody>${S.nums.map(([id,k,v,m])=>`<tr class="click${ST.hidev?' hv':''}" ${ST.hidev?'data-rv':`data-go="${id}"`} tabindex="0"><td><span class="meta">${id}</span> ${fmt(k)}</td><td><b class="hvv">${fmt(v)}</b></td><td class="hm">${fmt(m)}</td></tr>`).join('')}</tbody></table></div></section>
   <section class="card full"><div class="chead"><h3>헷갈리는 짝 ${S.pairs.length}개</h3><span class="meta">"옳은 · 틀린 것" 보기 단골</span></div>
@@ -2366,9 +2557,10 @@ function startMock(){QS=null;if(ST.tab!=='q')location.hash='q';setTimeout(()=>{s
 function startQuiz(list){
  let items;
  if(list)items=list;else{const p=pool();
-  if(QCFG.scope==='wrong')items=p.slice(0,QCFG.n);
-  else if(QCFG.type==='ladder'){const T=[1,2,3,4,5,6],per=Math.ceil(QCFG.n/T.length);items=T.flatMap(t=>shuffle(p.filter(it=>it.ty===t)).slice(0,t===1?per+1:per));items=items.slice(0,QCFG.n).sort((a,b)=>a.ty-b.ty)}
-  else items=shuffle(p).slice(0,QCFG.n)}
+  const N=QCFG.n||p.length;
+  if(QCFG.scope==='wrong')items=p.slice(0,N);
+  else if(QCFG.type==='ladder'){if(!QCFG.n)items=[1,2,3,4,5,6].flatMap(t=>shuffle(p.filter(it=>it.ty===t)));else{const T=[1,2,3,4,5,6],per=Math.ceil(N/T.length);items=T.flatMap(t=>shuffle(p.filter(it=>it.ty===t)).slice(0,t===1?per+1:per));items=items.slice(0,N).sort((a,b)=>a.ty-b.ty)}}
+  else items=shuffle(p).slice(0,N)}
  if(!items.length)return;
  QS={ids:items.map(it=>it.id),i:0,res:{},P:{}};items.forEach(it=>QS.P[it.id]=prep(it));rerenderMain(true);
 }
@@ -2383,8 +2575,8 @@ function qHome(){
    <div class="chead" style="margin-top:18px"><h3>유형</h3></div>
    <div class="chips" style="margin:0">${chips([['ladder','사다리'],...[1,2,3,4,5,6].map(t=>[t,`${t} ${QT[t]}`])],'type')}</div>
    <div class="chead" style="margin-top:18px"><h3>문항 수</h3><span class="meta">가능 ${p.length}개</span></div>
-   <div class="chips" style="margin:0">${chips([[10,'10'],[15,'15'],[25,'25']],'n')}</div>
-   <button class="btn pri" data-qstart style="margin-top:20px;width:100%" ${p.length?'':'disabled'}>${p.length?`시작 · ${Math.min(QCFG.n,p.length)}문항`:'해당 문항 없음'}</button>
+   <div class="chips" style="margin:0">${chips([[10,'10'],[15,'15'],[25,'25'],[0,`전체 ${p.length}`]],'n')}</div>
+   <button class="btn pri" data-qstart style="margin-top:20px;width:100%" ${p.length?'':'disabled'}>${p.length?`시작 · ${QCFG.n?Math.min(QCFG.n,p.length):p.length}문항${QCFG.n?'':' (전체)'}`:'해당 문항 없음'}</button>
    <button class="btn sec" data-mock style="margin-top:10px;width:100%">${ic('clock','s')}실전 모의고사 · 20문항 (4지선다 16 + 계산 4)</button></section>
   <section class="card"><div class="chead"><h3>기록</h3><span class="meta">이 기기 브라우저에 저장</span></div>
    <div class="stat"><b>${tot?Math.round(right/tot*100):0}</b><span>% 정답</span></div>
