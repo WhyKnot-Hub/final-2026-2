@@ -808,8 +808,8 @@ function pPractice() {
   h += '<section class="card"><div class="card-h"><h3>섞어풀기 실전</h3><span class="tag">' + QN + '문항</span></div><p class="meta" style="margin:0 0 10px">유형연습 · 실전문제 · ACTUAL TEST에서 무작위 · LC 묶음은 1세트로 셈</p>' +
     '<div class="chips" style="margin-bottom:8px">' + [['ALL', 'RC+LC'], ['RC', 'RC만'], ['LC', 'LC Part 3']].map(function (x) { return '<button class="chip" data-px="sec:' + x[0] + '" aria-pressed="' + (PX.sec === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
     '<div class="chips" style="margin-bottom:8px">' + [['new', '안 푼 것'], ['all', '전체'], ['wrong', '틀린 것']].map(function (x) { return '<button class="chip" data-px="f:' + x[0] + '" aria-pressed="' + (PX.f === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-    '<div class="chips" style="margin-bottom:14px">' + [10, 20, 30].map(function (x) { return '<button class="chip" data-px="n:' + x + '" aria-pressed="' + (PX.n === x) + '">' + x + '세트</button>'; }).join('') + '</div>' +
-    '<button class="btn" data-start="mix" ' + (pool.length ? '' : 'disabled') + '>' + Math.min(pool.length, PX.n) + '세트 시작</button><span class="meta" style="margin-left:10px">후보 ' + pool.length + '</span></section>';
+    '<div class="chips" style="margin-bottom:14px">' + [10, 20, 30, 0].map(function (x) { return '<button class="chip" data-px="n:' + x + '" aria-pressed="' + (PX.n === x) + '">' + (x ? x + '세트' : '전체 ' + pool.length) + '</button>'; }).join('') + '</div>' +
+    '<button class="btn" data-start="mix" ' + (pool.length ? '' : 'disabled') + '>' + (PX.n ? Math.min(pool.length, PX.n) : pool.length) + '세트 시작' + (PX.n ? '' : ' (전체)') + '</button><span class="meta" style="margin-left:10px">후보 ' + pool.length + '</span></section>';
   h += '<section class="card full"><div class="card-h"><h3>유닛별 세트</h3></div>' + GROUPS.map(function (g) { return '<div class="meta" style="margin:10px 4px 4px;font-weight:700">' + esc(g.label) + '</div>' + g.ids.filter(function (id) { return unitStat(id).t; }).map(function (id) { return unitRow(id, 'q'); }).join(''); }).join('') + '</section></div>';
   return h;
 }
@@ -1118,7 +1118,7 @@ function startFrom(s) {
   var p = s.split(':');
   if (p[0] === 'unit') startSess(UM[p[1]].title + ' 전체', CARDS.filter(function (c) { return c.uid === p[1]; }), 'unit/' + p[1]);
   else if (p[0] === 'set') { var cs = CARDS.filter(function (c) { return c.uid === p[1] && c.key === p[2]; }); startSess(UM[p[1]].title + ' · ' + (cs[0] ? cs[0].label.split(' · ')[0] : ''), cs, 'unit/' + p[1]); UT[p[1]] = 'q'; }
-  else if (p[0] === 'mix') startSess('섞어풀기', shuffle(mixPool().slice()).slice(0, PX.n), 'practice');
+  else if (p[0] === 'mix') startSess('섞어풀기', shuffle(mixPool().slice()).slice(0, PX.n || Infinity), 'practice');
   else if (p[0] === 'drill') startDrill(drillPool());
   else if (p[0] === 'dwrong') startDrill(wrongDrillsF(), { back: 'wrong', title: '예문 오답 다시' });
   else if (p[0] === 'dunit') startDrill(DRILLS.filter(function (x) { return x.uid === p[1]; }), { order: true, back: 'unit/' + p[1] + '/q', title: UM[p[1]].title + ' · 예문 2지선다' });
