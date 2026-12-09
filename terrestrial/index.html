@@ -419,6 +419,56 @@ mark,mark.def,mark.cls,mark.why,mark.vs,mark.use{background:none;color:inherit;f
 .answer .ln+.ln{margin-top:9px}
 .answer .ln>.ty{flex:none;width:48px;min-width:48px;padding:1px 0;margin-top:3px;justify-content:center}
 .answer .ln>span:last-child{flex:1;min-width:0}
+
+/* ===== ver11 ===== */
+.t-red{background:var(--u-soft);color:var(--u)}.t-blue{background:var(--ac-soft);color:var(--ac)}.t-jbn{background:var(--m-soft);color:var(--m)}
+.tag.t-red .i,.tag.t-jbn .i{width:12px;height:12px}
+.jbline{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.ahead .seg{flex:none;width:auto}
+.answer.gae{font-size:15.5px;line-height:1.65}
+.gae .gd{display:flex;gap:10px;align-items:flex-start;font-weight:650}
+.gae .gd .ty{flex:none;margin-top:3px}
+.gae .gp{list-style:none;margin:12px 0 0;padding:0}
+.gae .gp li{display:flex;gap:8px;margin-top:9px}
+.gae .gn{color:var(--ac);font-weight:800;flex:none}
+.gae .gk{font-weight:750;text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:2px;text-underline-offset:4px;margin-right:2px}
+.gae .gtb{overflow-x:auto;margin-top:14px}
+.gae table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+.gae th,.gae td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.gae th{background:var(--soft);font-weight:700;color:var(--fg2)}
+.gae .gfig{display:flex;gap:8px;align-items:flex-start;margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:14px;color:var(--fg2)}
+.gae .gfig .i{flex:none;margin-top:3px;color:var(--ac)}
+.tt{display:grid;gap:8px;margin-bottom:8px}
+.ttr{display:grid;grid-template-columns:minmax(130px,30%) 1fr auto;gap:12px;align-items:start;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ttk b{display:block;font-size:15px;line-height:1.35}
+.ttk span{display:block;font-size:12.5px;color:var(--fg3);margin-top:2px;line-height:1.35}
+.ttd{font-size:14.5px;line-height:1.55}
+.ttf{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.hid .ttd:not(.show){filter:blur(6px);cursor:pointer;user-select:none}
+@media (max-width:760px){.ttr{grid-template-columns:1fr auto}.ttr .ttd{grid-column:1 / -1;grid-row:2}}
+.stgs{display:flex;flex-direction:column;margin-top:6px}
+.stg{display:grid;grid-template-columns:40px 1fr;gap:12px}
+.stn{display:flex;flex-direction:column;align-items:center}
+.stn b{width:34px;height:34px;border-radius:50%;background:var(--ac);color:var(--on-ac);display:grid;place-items:center;font-size:15px;flex:none}
+.stn i{flex:1;width:2px;background:var(--line);margin:4px 0}
+.stb{padding-bottom:20px;min-width:0}
+.stt{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.stt h3{margin:5px 0 0;font-size:17px}
+.stq{color:var(--fg3);font-size:14px;font-weight:600}
+.stw{margin:5px 0 9px;color:var(--fg2);font-size:15px;line-height:1.55}
+.stl{display:flex;gap:6px;align-items:center;color:var(--ac);font-size:13.5px;font-weight:600;margin:10px 0 0}
+.stdiv{margin:2px 0 20px 52px;border-top:1px dashed var(--line);text-align:left}
+.stdiv span{position:relative;top:-11px;background:var(--card);padding:0 10px 0 0;font-size:12.5px;font-weight:700;color:var(--m)}
+.likes{display:grid;gap:12px}
+.lk{display:grid;grid-template-columns:64px 1fr;gap:12px;font-size:14.5px;line-height:1.5}
+.lk b{color:var(--ac)}
+.flowrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fb{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;font-weight:600;color:var(--fg);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.fa{color:var(--fg3);display:flex}
+.tmin{display:block;font-size:11.5px;color:var(--fg3);font-weight:500;margin-top:2px}
+.mini b{color:var(--ac);margin-left:2px}
+.co .mini{margin:2px 2px 2px 0}
+@media (max-width:760px){.hm2{display:none}}
 </style>
 </head>
 <body>
@@ -1734,6 +1784,47 @@ const QW=[
  ['7-03',['대권거리는','코사인 법칙으로 구하고','D(°)에','1852를 곱하면 해리가 된다.'],3,'60을 곱하면 해리가 된다.']
 ];
 
+/* ===== ver11: 중간 범위 + 새 주제 퀴즈 ===== */
+QB.push(
+ ['N-01','추측위치(DR)에 바람, 해조류 영향을 더해 고친 위치는 ___이다.','추정위치(EP)','실측위치(Fix)','최확위치','전위선'],
+ ['N-01','항법은 선박의 위치, ___, 거리를 결정하는 방법이다.','방향','속력','수심','시간'],
+ ['N-02','물표의 방위를 재면 물표에서 측정 방위의 ___ 방향으로 위치선을 긋는다.','반대','같은','직각','45°'],
+ ['N-02','시간차를 두고 얻은 위치선을 항정만큼 옮겨 구한 위치는 ___이다.','격시관측위치','교차방위위치','추측위치','최확위치'],
+ ['N-03','평균해수면을 육지 밑까지 연장한 등중력면은 ___이다.','지오이드','표준타원체','기본수준면','측지계'],
+ ['N-03','GPS가 1987년부터 기준으로 쓰는 측지계는 ___이다.','WGS84','Bessel','Clarke','Hayford'],
+ ['N-04','지구 중심을 지나지 않는 평면과 지구 표면의 교선은 ___이다.','소권','대권','자오선','항정선'],
+ ['N-04','적도에 평행한 소권은 ___이다.','거등권','자오선','대권','항정선'],
+ ['N-05','해도와 항해에 쓰는 위도는 ___위도이다.','지리','지심','천문','점장'],
+ ['N-05','두 지점의 위도가 다른 부호이면 변위는 두 위도의 ___이다.','합','차','평균','곱'],
+ ['N-06','위도가 같은 두 지점의 자오선 사이 거리를 해리로 나타낸 것은 ___이다.','동서거','변경','변위','항정'],
+ ['N-07','진자오선과 자기자오선이 이루는 교각은 ___이다.','편차','자차','컴퍼스 오차','자이로 오차'],
+ ['N-07','편차 7°W, 자차 2°E이면 컴퍼스 오차는 ___이다.','5°W','9°W','5°E','9°E'],
+ ['N-07','연안에서 컴퍼스 오차를 확인할 때 가장 좋은 것은 ___이다.','중시선','천체 방위각','등고','수심'],
+ ['N-08','진자오선과 항적이 이루는 각은 ___이다.','진침로','시침로','자침로','나침로'],
+ ['N-08','바람 때문에 항적이 선수미선과 이루는 각은 ___이다.','풍압차','유압차','편차','자차'],
+ ['N-09','국제해리 1,852m는 위도 ___°에서의 값이다.','45','0','30','60'],
+ ['N-09','적도 위 중심각 1′의 호(1,855.4m)는 ___이다.','지리리','해리','육리','케이블'],
+ ['N-10','삭과 망 후 1~3일에 조차가 최대가 되는 것은 ___이다.','대조','소조','회귀조','분점조'],
+ ['N-10','고조는 하루에 약 ___분씩 늦어진다.','50','25','12','90'],
+ ['N-11','저조에서 고조까지 해면이 오르는 조석은 ___이다.','창조(밀물)','낙조(썰물)','정조','게류'],
+ ['N-11','전류 무렵 조류가 거의 없어진 상태는 ___이다.','게류','정조','잔차류','반류'],
+ ['N-13','지역 B에서 교량 아래 항로의 오른쪽 끝을 표시하는 교량등의 색은 ___이다.','홍색','녹색','백색','황색'],
+ ['N-13','도등에서 등화선을 따라 가장 먼(높은) 등은 ___이다.','후등','전등','지향등','교각등'],
+ ['2-08','하늘이 파랗게 보이는 까닭인 작은 기체 분자의 산란은 ___ 산란이다.','레일리','미','굴절','회절']
+);
+QW.push(
+ ['N-07',['편차는','선체의 철과 전기장비 때문에 생기며','장소와 시간에 따라 변한다.'],1,'지구 자기 때문에 생기며'],
+ ['N-07',['컴퍼스 오차는','편차와 자차의 차이며','부호가 같으면 더한다.'],1,'편차와 자차의 합이며'],
+ ['N-08',['외력이 없을 때','시침로와 자침로는','같다.'],1,'시침로와 진침로는'],
+ ['N-09',['해리는','고위도로 갈수록 짧아지며','국제해리는 1,852m이다.'],1,'고위도로 갈수록 길어지며'],
+ ['N-10',['상현과 하현 무렵에는','조차가 최대인','소조가 된다.'],1,'조차가 최소인'],
+ ['N-11',['조류의 방향은','흘러오는 쪽으로','나타낸다.'],1,'흘러가는 쪽으로'],
+ ['N-03',['표준타원체는','실제 해수면이 이루는 울퉁불퉁한 면으로','수학적 계산의 기준이다.'],1,'지오이드에 가장 가까운 회전타원체로'],
+ ['N-04',['거등권은','적도에 평행한 대권으로','극으로 갈수록 작아진다.'],1,'적도에 평행한 소권으로'],
+ ['N-05',['경도는','적도에서 남북으로 잰 각거리로','0~180°이다.'],1,'본초자오선에서 동서로 잰 각거리로'],
+ ['N-06',['항정선은','모든 자오선과 같은 각으로 만나며','두 점 사이 최단거리이다.'],2,'일정 침로의 항적이다.']
+);
+
 /* ===== ver8: 개념서 그림 ===== */
 const FIG={};
 (()=>{
@@ -2034,6 +2125,137 @@ FIG['S-K']={h:svg(240,
  cap:'수면 위 → 아래: 노출암, 간출암, 세암, 암암. 간출 높이는 기본수준면 기준.'};
 })();
 
+/* ===== ver11: 새 주제 그림 ===== */
+(()=>{
+const t=(x,y,s,c='tx',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
+const l=(x1,y1,x2,y2,c='ln')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
+const r=(x,y,w,h,c='ln',rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
+const ci=(x,y,rr,c='ln')=>`<circle cx="${x}" cy="${y}" r="${rr}" class="${c}"/>`;
+const el=(x,y,rx,ry,c='ln',rot=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" class="${c}"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}/>`;
+const p=(d,c='ln')=>`<path d="${d}" class="${c}"/>`;
+const ar=(x1,y1,x2,y2,c='ln',h=7)=>{const a=Math.atan2(y2-y1,x2-x1),b=.45;return l(x1,y1,x2,y2,c)+`<path d="M${x2} ${y2} L${x2-h*Math.cos(a-b)} ${y2-h*Math.sin(a-b)} L${x2-h*Math.cos(a+b)} ${y2-h*Math.sin(a+b)}Z" class="${c.split(' ')[0]}h"/>`};
+const svg=(h,body,w=640)=>`<svg viewBox="0 0 ${w} ${h}" role="img">${body}</svg>`;
+const arcA=(cx,cy,rr,a1,a2,c)=>{/* 각도: 북 = 0, 시계방향 */const f=a=>[cx+rr*Math.sin(a*Math.PI/180),cy-rr*Math.cos(a*Math.PI/180)];const [x1,y1]=f(a1),[x2,y2]=f(a2);return p(`M${x1} ${y1} A${rr} ${rr} 0 ${Math.abs(a2-a1)>180?1:0} ${a2>a1?1:0} ${x2} ${y2}`,c)};
+const ray=(cx,cy,len,a,c,h=8)=>ar(cx,cy,cx+len*Math.sin(a*Math.PI/180),cy-len*Math.cos(a*Math.PI/180),c,h);
+
+/* N-01 Fix → DR → EP */
+FIG['N-01']={h:svg(230,
+ ci(90,170,14,'ln')+ci(90,170,3,'fgf')+t(90,205,'실측위치 Fix','tb')+t(90,221,'측정 (가장 정확)','ts')+
+ p('M90 170 L430 70','ln2 dash')+t(250,100,'침로, 속력, 시간으로 추측','ts')+
+ p('M418 70 a12 12 0 0 1 24 0Z','soft2 ln')+t(430,52,'추측위치 DR','tb')+
+ ar(436,82,486,150,'u',8)+t(500,110,'외력','c-u tb','start')+t(500,126,'바람, 해조류','c-u ts','start')+
+ r(478,150,18,18,'soft2 ln')+t(487,192,'추정위치 EP','tb')+t(487,208,'DR + 외력','ts')+
+ t(320,228,'정확도: Fix > EP > DR','txa')),
+ cap:'Fix에서 출발해 침로, 속력, 시간으로 DR을 추측하고, 바람과 해조류를 더하면 EP. 해도 기호도 원(Fix), 반원(DR), 사각(EP).'};
+
+/* N-02 교차방위 */
+FIG['N-02']={h:svg(250,
+ p('M60 60 l14 -26 l14 26z','fgf2')+t(74,78,'물표 A','tb')+p('M520 46 l14 -26 l14 26z','fgf2')+t(534,64,'물표 B','tb')+p('M600 230 l12 -22 l12 22z','fgf2')+t(586,226,'C','tb','end')+
+ l(74,52,420,236,'ac')+l(534,40,220,236,'ac')+l(612,220,160,150,'pf dash')+
+ ci(316,178,7,'uf')+t(330,170,'교점 = 선위','c-u tb','start')+
+ t(150,120,'반방위선','txa')+t(470,120,'반방위선','txa')+t(400,214,'3번째 확인 → 오차삼각형','c-pf ts')+
+ t(320,24,'물표의 방위를 재 → 물표에서 반대 방향으로 선을 긋는다','ts')),
+ cap:'방위 하나 = 직선 하나(그 위 어딘가). 둘의 교점이 선위. 세 번째 방위로 실수를 걸러냄(오차삼각형).'};
+
+/* N-03 지오이드, 타원체 */
+(()=>{let h='';
+ h+=p('M20 170 Q80 130 120 160 T220 120 T300 175 Q330 210 380 200 T470 205 Q520 120 560 140 T620 150 L620 250 L20 250Z','soft');
+ h+=p('M20 150 Q120 135 220 140 T420 155 T620 140','u');
+ h+=p('M20 158 Q320 120 620 158','ac dash');
+ h+=t(80,120,'실제 지표 (산, 해저)','ts')+t(615,132,'지오이드 = 평균해수면 연장','c-u tb','end')+t(615,180,'표준타원체 = 수식','c-ac tb','end');
+ h+=ar(250,60,262,138,'ok',7)+t(240,52,'연직선 (지오이드 법선)','c-ok ts')+ar(300,60,300,128,'m',7)+t(330,80,'타원체 법선','c-m ts','start');
+ h+=t(320,236,'둘 사이 각 = 국소오차 → 천문위도와 지리위도의 차','ts');
+ FIG['N-03']={h:svg(250,h),cap:'울퉁불퉁한 실제 지표, 물이 만드는 지오이드, 계산용 매끈한 타원체. 지오이드와 타원체는 거의 같지만 완전히 일치하지 않는다.'}})();
+
+/* N-04 대권, 소권 */
+FIG['N-04']={h:svg(260,
+ ci(190,130,110,'soft2 ln')+el(190,130,110,24,'ac')+el(190,130,38,110,'ok')+l(190,20,190,240,'ok')+el(190,72,92,18,'u')+el(190,130,110,40,'pf',-28)+
+ ci(190,20,3,'fgf')+t(190,14,'북극','ts')+ci(190,240,3,'fgf')+t(190,256,'남극','ts')+
+ [['적도 — 대권','c-ac',60],['자오선 — 대권','c-ok',90],['거등권 — 소권','c-u',120],['기울어진 대권','c-pf',150]].map(([s,c,y])=>t(340,y,s,c+' tb','start')).join('')+
+ t(340,190,'중심을 지나면 대권, 안 지나면 소권','ts','start')+t(340,208,'대권의 짧은 호 = 두 점 최단거리','ts','start')),
+ cap:'적도와 자오선은 중심을 지나는 대권, 거등권은 중심을 안 지나는 소권. 모든 대권은 서로 이등분한다.'};
+
+/* N-05 위도, 경도 */
+(()=>{const cx=150,cy=135,R=100,L=40*Math.PI/180;let h=ci(cx,cy,R,'soft2 ln')+l(cx-R,cy,cx+R,cy,'ac')+l(cx,cy-R,cx,cy+R,'ln2 dash');
+ const px=cx+R*Math.cos(L),py=cy-R*Math.sin(L);h+=l(cx,cy,px,py,'u')+ci(px,py,5,'uf')+p(`M${cx+35} ${cy} A35 35 0 0 0 ${cx+35*Math.cos(L)} ${cy-35*Math.sin(L)}`,'pf')+t(cx+46,cy-10,'L','c-pf tb','start');
+ h+=t(cx+R+8,cy+4,'적도','txa','start')+t(px+8,py-6,'P','c-u tb','start')+t(cx,22,'옆에서 본 지구 — 위도','tb')+t(cx,252,'적도에서 남북으로 0~90°','ts');
+ const ox=470;h+=ci(ox,cy,R,'soft2 ln')+ci(ox,cy,3,'fgf')+l(ox,cy,ox,cy+R,'ok')+t(ox,cy+R+16,'본초자오선 (그리니치)','c-ok ts');
+ const A=55*Math.PI/180;h+=l(ox,cy,ox+R*Math.sin(A),cy+R*Math.cos(A),'u')+p(`M${ox} ${cy+35} A35 35 0 0 0 ${ox+35*Math.sin(A)} ${cy+35*Math.cos(A)}`,'pf')+t(ox+22,cy+50,'λ','c-pf tb');
+ h+=t(ox,22,'북극에서 본 지구 — 경도','tb')+t(ox,cy-6,'북극','ts')+t(ox+R*Math.sin(A)+6,cy+R*Math.cos(A),'E','c-u tb','start');
+ FIG['N-05']={h:svg(262,h),cap:'위도 = 적도면에서 그 지점까지의 각(남북), 경도 = 본초자오선에서 그 지점 자오선까지의 각(동서).'}})();
+
+/* N-06 항정선 나선 + 삼각형 */
+(()=>{const cx=170,cy=130,R=105,f0=25*Math.PI/180,lam0=0;let h=ci(cx,cy,R,'soft2 ln');
+ const proj=(fi,la)=>{const cosc=Math.sin(f0)*Math.sin(fi)+Math.cos(f0)*Math.cos(fi)*Math.cos(la-lam0);return [cx+R*Math.cos(fi)*Math.sin(la-lam0),cy-R*(Math.cos(f0)*Math.sin(fi)-Math.sin(f0)*Math.cos(fi)*Math.cos(la-lam0)),cosc>0]};
+ for(let m=-80;m<=80;m+=40){let d='',on=false;for(let fi=-89;fi<=89;fi+=2){const [x,y,v]=proj(fi*Math.PI/180,m*Math.PI/180);if(v){d+=(on?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);on=true}else on=false}h+=p(d,'ln2')}
+ {let d='',on=false;for(let la=-180;la<=180;la+=3){const [x,y,v]=proj(0,la*Math.PI/180);if(v){d+=(on?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);on=true}else on=false}h+=p(d,'ln2')}
+ {const k=1/Math.tan(55*Math.PI/180);let d='',on=false;for(let la=-150;la<=400;la+=2){const L=la*Math.PI/180,fi=2*Math.atan(Math.exp(k*L))-Math.PI/2;const [x,y,v]=proj(fi,L-1.6);if(v){d+=(on?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);on=true}else on=false}h+=p(d,'ac')}
+ h+=t(cx,16,'항정선 = 극으로 감기는 나선','c-ac tb');
+ const x0=420,y0=220,dx=150,dy=150;h+=p(`M${x0} ${y0} L${x0} ${y0-dy} L${x0+dx} ${y0-dy}Z`,'soft2 ln')+p(`M${x0} ${y0} L${x0+dx} ${y0-dy}`,'ac')+t(x0-8,y0-dy/2,'l','tb','end')+t(x0+dx/2,y0-dy-8,'p (동서거)','c-u tb')+t(x0+dx/2+16,y0-dy/2+16,'D','c-ac tb','start')+t(x0+12,y0-26,'C','c-pf tb','start');
+ h+=t(x0+75,y0+24,'l = D cos C, p = D sin C','ts');
+ FIG['N-06']={h:svg(250,h),cap:'침로를 고정하면 모든 자오선을 같은 각으로 지나며 극으로 감긴다. 그 길을 잘게 펴면 직각삼각형 — 옆변이 동서거.'}})();
+
+/* N-07 진북, 자북, 나북 */
+(()=>{const cx=200,cy=225;let h='';
+ h+=ray(cx,cy,190,0,'ln3',10)+t(cx,22,'T 진북','tb')+ray(cx,cy,180,14,'ok',9)+t(cx+180*Math.sin(14*Math.PI/180)+4,cy-180*Math.cos(14*Math.PI/180)-6,'M 자북','c-ok tb','start')+ray(cx,cy,170,24,'u',9)+t(cx+170*Math.sin(24*Math.PI/180)+6,cy-170*Math.cos(24*Math.PI/180)+4,'C 나북','c-u tb','start');
+ h+=arcA(cx,cy,120,0,14,'ok')+t(cx+18,cy-124,'편차','c-ok ts','start')+arcA(cx,cy,90,14,24,'u')+t(cx+34,cy-92,'자차','c-u ts','start')+arcA(cx,cy,60,0,24,'pf')+t(cx+6,cy-64,'CE','c-pf tb','start');
+ h+=r(380,40,240,150,'soft2 ln2',12)+t(500,66,'CE = 편차 + 자차','tb')+t(500,90,'예: 편차 7°W, 자차 2°E','ts')+t(500,108,'→ 부호 다름 → 7 − 2 = 5°W','ts')+t(500,132,'진방위 = 나침방위 + CE','tb')+t(500,152,'E는 더하고, W는 뺀다','ts')+t(500,176,'그림은 편차, 자차 모두 E인 경우','ts');
+ FIG['N-07']={h:svg(240,h),cap:'진북 → (편차, 지구 탓) → 자북 → (자차, 배 탓) → 나북. 진북에서 나북까지 전체가 컴퍼스 오차.'}})();
+
+/* N-08 침로 */
+(()=>{const cx=180,cy=225;let h='';
+ h+=ray(cx,cy,195,0,'ln3',10)+t(cx,22,'진북 T','tb');
+ h+=ray(cx,cy,190,50,'ac',9)+t(cx+190*Math.sin(50*Math.PI/180),cy-190*Math.cos(50*Math.PI/180)-12,'선수미선','c-ac tb');
+ h+=ray(cx,cy,200,62,'m dash',9)+t(cx+200*Math.sin(62*Math.PI/180)+8,cy-200*Math.cos(62*Math.PI/180)+6,'항적','c-m tb','start');
+ h+=arcA(cx,cy,70,0,50,'ac')+t(cx+8,cy-76,'시침로','c-ac ts','start')+arcA(cx,cy,110,0,62,'m')+t(cx+26,cy-116,'진침로','c-m ts','start')+arcA(cx,cy,150,50,62,'pf')+t(cx+150*Math.sin(56*Math.PI/180)+8,cy-150*Math.cos(56*Math.PI/180)+14,'풍압차','c-pf ts','start');
+ h+=ar(40,120,90,140,'u',8)+ar(40,150,90,170,'u',8)+t(36,110,'바람','c-u ts','start');
+ h+=r(410,60,210,120,'soft2 ln2',12)+t(515,86,'시침로 = 진북 ~ 선수미선','ts')+t(515,108,'진침로 = 진북 ~ 항적','ts')+t(515,130,'풍압차 = 선수미선 ~ 항적','ts')+t(515,156,'외력 없으면 시침로 = 진침로','tb');
+ FIG['N-08']={h:svg(240,h),cap:'바람에 밀리면 선수가 향한 방향(시침로)과 실제로 가는 방향(진침로)이 달라진다. 자침로, 나침로는 기준선만 자북, 나북으로 바뀜.'}})();
+
+/* N-09 해리 */
+(()=>{const cx=190,cy=135,a=150,b=105;let h=el(cx,cy,a,b,'soft2 ln')+l(cx-a,cy,cx+a,cy,'ln2 dash')+l(cx,cy-b,cx,cy+b,'ln2 dash');
+ /* 적도: 곡률반지름 b²/a */ const re=b*b/a,ce=cx+a-re;h+=l(ce,cy,cx+a,cy-14,'ac')+l(ce,cy,cx+a,cy+14,'ac')+p(`M${cx+a} ${cy-14} Q${cx+a+2} ${cy} ${cx+a} ${cy+14}`,'u')+ci(ce,cy,3,'acf');
+ /* 극: 곡률반지름 a²/b */ const rp=a*a/b,cp=cy-b+rp;h+=l(cx,cp,cx-22,cy-b+2,'ok')+l(cx,cp,cx+22,cy-b+2,'ok')+p(`M${cx-22} ${cy-b+2} Q${cx} ${cy-b-2} ${cx+22} ${cy-b+2}`,'u');
+ h+=t(cx+a+10,cy+4,'적도: 1′ 호 짧음','c-ac ts','start')+t(cx+a+10,cy+20,'약 1,843m','c-ac ts','start')+t(cx,cy-b-14,'극: 평평 → 1′ 호 김 (약 1,861m)','c-ok ts');
+ h+=r(420,150,200,90,'soft2 ln2',12)+t(520,176,'국제해리 = 1,852m','tb')+t(520,198,'(위도 45°의 값)','ts')+t(520,222,'1노트 = 1시간에 1해리','tb');
+ FIG['N-09']={h:svg(250,h),cap:'같은 1′라도 둥근 적도 쪽은 짧고 평평한 극 쪽은 길다(곡률반지름 차이). 그래서 45° 값 1,852m를 국제해리로 정했다.'}})();
+
+/* N-10 대조, 소조 */
+(()=>{let h='';const sun=(x,y)=>ci(x,y,22,'pff')+t(x,y+40,'태양','ts');const earth=(x,y,rx,ry,rot)=>el(x,y,rx,ry,'acs ln2',rot)+ci(x,y,16,'okf');const moon=(x,y)=>ci(x,y,9,'fgf2')+t(x,y+24,'달','ts');
+ h+=t(160,20,'대조 — 삭, 망 (일직선)','tb')+sun(40,110)+earth(170,110,46,24,0)+moon(270,110)+ar(70,110,115,110,'ln2',6)+t(170,160,'조차 최대','c-u tb');
+ h+=t(480,20,'소조 — 상현, 하현 (직각)','tb')+sun(360,110)+earth(490,110,30,26,90)+moon(490,40)+ar(390,110,452,110,'ln2',6)+t(490,160,'조차 최소','c-u tb');
+ h+=t(320,196,'물(파랑 타원)은 달 쪽과 그 반대쪽 두 곳이 동시에 부풂 → 하루 고조 2번','ts')+t(320,216,'고조 간격 약 12시간 25분, 하루 약 50분씩 늦어짐','ts');
+ FIG['N-10']={h:svg(226,h),cap:'태양과 달이 한 줄이면 힘이 합쳐져 대조, 직각이면 서로 상쇄돼 소조.'}})();
+
+/* N-11 조석 곡선 */
+(()=>{const x0=40,x1=600,yb=200,amp=60,ym=120;let d='';for(let i=0;i<=140;i++){const x=x0+(x1-x0)*i/140,ph=i/140*2*Math.PI*1.25;d+=(i?'L':'M')+x.toFixed(1)+' '+(ym-amp*Math.cos(ph)).toFixed(1)}
+ let h=l(x0,yb,x1,yb,'ln')+t(x1,yb+16,'시간','ts','end')+t(x0,yb+16,'기본수준면','c-u ts','start')+p(d,'ac');
+ const X=i=>x0+(x1-x0)*i;h+=ci(X(0),ym-amp,4,'acf')+t(X(0)+6,ym-amp-8,'고조 (만조)','tb','start')+ci(X(0.4),ym+amp,4,'acf')+t(X(0.4),ym+amp+18,'저조 (간조)','tb');
+ h+=ci(X(0.8),ym-amp,4,'acf')+t(X(0.8),ym-amp-8,'고조','tb')+ar(X(0.8)+60,ym+amp,X(0.8)+60,ym-amp+2,'u',6)+ar(X(0.8)+60,ym-amp,X(0.8)+60,ym+amp-2,'u',6)+t(X(0.8)+68,ym,'조차','c-u tb','start');
+ h+=t(X(0.2),ym-6,'낙조 (썰물) ↓','c-m ts')+t(X(0.6),ym-6,'창조 (밀물) ↑','c-ok ts')+l(X(0),24,X(0.8),24,'ln2')+t(X(0.4),18,'약 12시간 25분','ts');
+ FIG['N-11']={h:svg(226,h),cap:'오를 때 창조(밀물), 내릴 때 낙조(썰물), 꼭대기와 바닥에서 잠깐 멈추는 정조. 같은 때 수평 흐름은 창조류, 낙조류, 게류.'}})();
+
+/* N-13 교량등 */
+(()=>{const IR='#E5484D',IG='#2BA35F',IY='#F2C94C';let h='';
+ h+=r(20,40,600,26,'fgf2',4)+r(150,66,26,110,'fgf2')+r(464,66,26,110,'fgf2');
+ h+=p('M0 176 Q40 170 80 176 T160 176 T240 176 T320 176 T400 176 T480 176 T560 176 T640 176','ac')+t(630,196,'약최고고조면','c-u ts','end');
+ h+=`<circle cx="190" cy="76" r="9" fill="${IG}" class="edge"/><circle cx="450" cy="76" r="9" fill="${IR}" class="edge"/><circle cx="320" cy="76" r="9" fill="#FFFFFF" class="edge"/><circle cx="163" cy="100" r="7" fill="${IY}" class="edge"/><circle cx="477" cy="100" r="7" fill="${IY}" class="edge"/>`;
+ h+=t(190,104,'L 녹','tb')+t(450,104,'R 홍','tb')+t(320,104,'C 백','tb')+t(140,104,'P 황','ts','end')+t(500,104,'P 황','ts','start');
+ h+=p('M320 236 l-12 -30 h24z','acf')+ar(320,206,320,186,'ac',6)+t(360,226,'중앙으로 통과','c-ac ts','start');
+ h+=ar(600,70,600,172,'u',6)+ar(600,172,600,70,'u',6)+t(594,150,'다리 아래 높이','c-u ts','end');
+ FIG['N-13']={h:svg(245,h),cap:'지역 B 교량등: 왼쪽 끝 녹, 오른쪽 끝 홍, 가운데 백, 교각 황. 다리 아래 높이는 약최고고조면 기준이라 배가 높으면 물이 낮을 때 지난다.'}})();
+
+/* N-17 나침도 */
+(()=>{const cx=180,cy=125;let h=ci(cx,cy,100,'soft2 ln')+ci(cx,cy,70,'ln2');
+ for(let a=0;a<360;a+=30){h+=l(cx+92*Math.sin(a*Math.PI/180),cy-92*Math.cos(a*Math.PI/180),cx+100*Math.sin(a*Math.PI/180),cy-100*Math.cos(a*Math.PI/180),'ln')}
+ h+=p(`M${cx} ${cy-118} l6 12 h-12z`,'pff')+t(cx,cy-124,'진북 (별)','c-pf tb');
+ h+=ray(cx,cy,66,-8,'ok',8)+t(cx-30,cy-50,'자북','c-ok tb','end')+t(cx,cy+6,'8°W 2025','tb')+t(cx,cy+24,'(연 2′E)','ts');
+ h+=r(330,40,290,170,'soft2 ln2',12)+t(475,66,'바깥 원 = 진방위 (0~360°)','ts')+t(475,88,'안쪽 원 = 자침방위','ts')+t(475,110,'가운데 = 편차와 측정 연도, 연변화','ts')+t(475,142,'올해 편차 = 기재 편차 + 연변화 × 지난 햇수','tb')+t(475,170,'(예시 숫자는 설명용)','ts');
+ FIG['N-17']={h:svg(232,h),cap:'해도 나침도: 바깥 원은 진북 기준, 안쪽 원은 자북 기준. 가운데 적힌 편차에 연변화를 더해 올해 편차를 구한다.'}})();
+})();
+const FIGALIAS={'N-12':'2-02','N-14':'2-15','N-15':'3-01','N-16':'3-08','N-18':'6-01'};
+const figOf=id=>FIG[id]||(FIGALIAS[id]&&FIG[FIGALIAS[id]])||null;
+
 /* ===== ver8: 초성 퀴즈 용어 ===== */
 const TERMS=[
 ['2-01','항로표지','Aids to Navigation','선박 밖에 설치해 위치, 위험을 알려 주는 인공 시설'],
@@ -2130,6 +2352,862 @@ const TERMS=[
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 const chosung=s=>[...s].map(ch=>{const c=ch.charCodeAt(0)-0xAC00;return c>=0&&c<=11171?CHO[Math.floor(c/588)]:ch}).join('');
 
+/* ===== ver11: 큰 주제(31) · 흐름 10단계 · 소용어 표 ===== */
+const STAGES=[
+ {k:'s1',n:1,t:'항해란 무엇인가',q:'어떻게 목적지까지 가나?',why:'항해 = 위치, 방향, 거리를 정하는 일. 이 과목 전체의 틀.',link:'위치를 정하는 방법(항법)부터 정의 → 위치를 표현하려면 지구 모양이 필요',ids:['N-01','N-02']},
+ {k:'s2',n:2,t:'지구와 위치',q:'"여기"를 어떻게 숫자로 말하나?',why:'지구 모양(지오이드, 타원체) → 기준선(자오선, 적도) → 위도, 경도.',link:'위치를 정했으면 다음은 "어느 쪽으로" = 방향',ids:['N-03','N-04','N-05','N-06']},
+ {k:'s3',n:3,t:'방향',q:'북은 하나가 아니다',why:'진북, 자북, 나북의 차이 = 편차, 자차 → 방위와 침로.',link:'방향 다음은 "얼마나 멀리" = 거리 단위',ids:['N-07','N-08','J-05']},
+ {k:'s4',n:4,t:'거리와 속력',q:'바다에서 왜 해리를 쓰나?',why:'위도 1′ = 1해리 → 1노트. 지구 모양(2단계)에서 나온 단위.',link:'바다 자체의 움직임(조석)이 수심과 흐름을 바꿈',ids:['N-09']},
+ {k:'s5',n:5,t:'조석',q:'물은 왜 하루 두 번 오르내리나?',why:'기조력 → 조석, 조류 용어 → 대양 순환.',link:'여기까지 중간고사 범위. 이제 바다 위의 길잡이(항로표지)',ids:['N-10','N-11','J-06']},
+ {k:'s6',n:6,t:'항로표지',q:'밤바다에서 무엇을 보고 가나?',why:'표지 분류 → 얼마나 멀리 보이나(광달거리) → 불빛 읽기(등질) → 부표 규칙(IALA).',link:'표지와 바다를 종이 위에 옮긴 것이 해도',ids:['N-12','2-08','N-13','2-11','N-14']},
+ {k:'s7',n:7,t:'도법과 해도',q:'둥근 지구를 어떻게 평면에?',why:'도법(왜곡은 필연) → 점장도와 점장위도 → 해도 분류와 축척.',link:'해도를 만들었으면 읽는 법(기준면, 기호, 최신화)',ids:['N-15','J-03','3-03','N-16']},
+ {k:'s8',n:8,t:'해도 읽기',q:'해도의 숫자와 기호는 무엇을 뜻하나?',why:'수심, 높이 기준면 → 해도도식 → 소개정으로 최신 유지.',link:'해도 위에서 거리와 침로를 계산 = 항법',ids:['3-11','N-17','S-L','3-15']},
+ {k:'s9',n:9,t:'항법 계산',q:'목포에서 독도까지 몇 도, 몇 해리?',why:'항정선 항법(평면 → 중분위도 → 점장위도) ↔ 대권항법(최단).',link:'계산은 쪽지시험. 기말은 개념과 실무 용어',ids:['N-18','7-01']},
+ {k:'s10',n:10,t:'실무',q:'배에서 실제로 쓰는 말',why:'시계 제한, 앵커 체인, 모멘트 — 2025 기말 족보 실무 용어.',link:'처음(항해 = 안전하고 효율적인 유도)으로 돌아감',ids:['J-04','J-01','J-07']}
+];
+STAGES.forEach(s=>GROUPS.push({k:s.k,t:s.n+'. '+s.t,p:'',lec:''}));
+
+/* 새 주제 */
+[
+{id:'N-01',g:'s1',t:'항해와 항법',en:'Navigation, Methods of navigation',p:'1–3',lec:['9/02','9/09'],tags:[],L:[
+ ['N-02','cls','연안항법 = 물표의 방위, 거리로 위치 결정'],['N-05','why','위치를 숫자로 = 위도, 경도'],['N-07','why','방향의 기준 = 북 (진북, 자북)'],['N-09','why','거리 단위 = 해리'],[null,'use','GPS 고장 대비 — 기본 항법을 손으로 할 수 있어야 함 (12/9)']]},
+{id:'N-02',g:'s1',t:'연안항법과 위치선',en:'Piloting, Line of position',p:'2, 115–128',lec:['9/14'],tags:[],L:[
+ ['N-01','cls','항법의 한 종류'],['N-07','use','중시선(Transit)으로 컴퍼스 오차 측정'],['2-08','use','등대가 보이는 거리 = 광달거리'],['J-05','use','정횡 거리 = 물표에 가장 가까운 순간'],['3-11','why','해안선까지 거리는 조시에 따라 변함']]},
+{id:'N-03',g:'s2',t:'측지계, 지오이드, 표준타원체',en:'Geodetic system, Geoid, Standard ellipsoid, WGS84',p:'3–6',lec:['9/14','9/21'],tags:[],L:[
+ ['N-05','use','지리위도 = 타원체 법선 기준'],['N-09','why','타원체라 해리 길이가 위도마다 다름'],['N-04','cls','타원체 위의 기준선'],[null,'use','해도와 GPS 측지계가 다르면 위치가 어긋남']]},
+{id:'N-04',g:'s2',t:'대권, 소권, 자오선, 거등권',en:'Great circle, Small circle, Meridian, Parallel of latitude',p:'7, 9–10',lec:['9/16','9/21'],tags:[],L:[
+ ['N-05','why','위도 = 거등권의 번호, 경도 = 자오선의 번호'],['N-06','vs','대권(최단) ↔ 항정선(침로 일정)'],['7-01','use','대권항법 = 대권을 따라 최단거리'],['3-06','use','대권도법 = 대권이 직선']]},
+{id:'N-05',g:'s2',t:'위도와 경도',en:'Latitude, Longitude',p:'7–9',lec:['9/16','9/21'],tags:[],L:[
+ ['N-03','why','지구가 타원체라 위도 3종'],['N-09','use','위도 1′ = 1해리'],['N-06','use','변위, 변경 → 동서거'],['3-03','use','위도가 높을수록 점장위도가 커짐']]},
+{id:'N-06',g:'s2',t:'항정선과 동서거',en:'Rhumb line, Departure',p:'10',lec:['9/21','9/23'],tags:[],L:[
+ ['N-04','vs','대권(최단거리) ↔ 항정선(침로 일정)'],['3-02','use','점장도에서 항정선은 직선'],['N-18','use','l = D cos C, p = D sin C'],['N-05','why','동서거(해리) ↔ 변경(경도 차)']]},
+{id:'N-07',g:'s3',t:'편차, 자차, 컴퍼스 오차',en:'Variation, Deviation, Compass error',p:'11–13',lec:['9/23','9/28','9/30'],tags:[],L:[
+ ['N-08','use','진방위 = 나침방위 + 컴퍼스 오차'],['N-02','use','중시선(Transit)으로 오차 측정'],['N-17','use','해도 나침도에서 편차, 연변화 확인'],[null,'vs','자이로 오차(GE)는 자기 영향 없음 — 별개']]},
+{id:'N-08',g:'s3',t:'방위와 침로',en:'Bearing, Course',p:'13–17',lec:['9/30'],tags:[],L:[
+ ['N-07','why','진, 자, 나 = 편차, 자차만큼 다름'],['J-05','cls','상대방위 090°, 270° = 정횡'],['N-11','why','조류, 바람 → 유압차, 풍압차'],['N-18','use','침로 C = 항법 계산의 요소']]},
+{id:'N-09',g:'s4',t:'해리와 노트',en:'Nautical mile, Knot',p:'18–19',lec:['9/21','10/07'],tags:[],L:[
+ ['N-03','why','타원체 곡률 때문에 위도마다 길이 다름'],['N-05','why','위도 1′ = 1해리'],['J-01','vs','체인 단위(섀클, 패덤)와 구별'],[null,'use','"자전축과 노트 연계" 문제 — 지축 → 자오선 → 위도 1′ → 해리 → 노트']]},
+{id:'N-10',g:'s5',t:'조석의 원리',en:'Tide, Tide-generating force',p:'19–23',lec:['10/07','10/14'],tags:[],L:[
+ ['N-11','cls','조석, 조류 용어'],['3-11','use','수심 기준 = 기본수준면(약최저저조면)'],['J-06','vs','조류(주기) ↔ 해류, 대양 순환'],[null,'use','조석표로 입출항 수심, 교량 통과 시각 판단']]},
+{id:'N-11',g:'s5',t:'조석과 조류 용어',en:'High/Low water, Flood/Ebb, Tidal current',p:'20–23, 199–202',lec:['10/14'],tags:[],L:[
+ ['N-10','why','기조력 → 조석'],['3-11','use','조고 + 해도 수심 = 실제 수심'],['N-08','use','조류 → 유압차'],['J-06','vs','조류 ↔ 해류']]},
+{id:'N-12',g:'s6',t:'항로표지의 분류',en:'Aids to Navigation (AtoN)',p:'26–38',lec:['10/19'],tags:[],L:[
+ ['2-08','why','얼마나 멀리 보이나 = 광달거리'],['2-11','why','무엇인지 = 등질'],['N-14','cls','부표, 입표 규칙 = IALA'],['J-04','use','시계 제한 → 음파, 전파표지']]},
+{id:'N-13',g:'s6',t:'명호와 분호, 도등, 지향등, 교량등',en:'Sector, Leading lights, Direction lights, Bridge lights',p:'29–33, 43–44, 59–64',lec:['10/19','11/02'],tags:[],L:[
+ ['N-02','use','도등, 도표 = 중시선의 원리'],['2-11','cls','색과 리듬으로 식별'],['3-11','use','교량 높이 = 약최고고조면 기준'],[null,'use','"목포대교 아래 항로표지를 그림으로" 문제']]},
+{id:'N-14',g:'s6',t:'IALA 해상부표식',en:'IALA Maritime Buoyage System',p:'50–59',lec:['11/02'],tags:[],L:[
+ ['N-12','cls','항로표지의 한 체계'],['2-11','use','방위표지 등화 = Q, VQ 군'],['S-K','vs','해도 기호(암초) ↔ 실제 표지'],[null,'use','외국 입항 시 지역 A, B 확인']]},
+{id:'N-15',g:'s7',t:'도법',en:'Map projection',p:'65–72',lec:['9/07','11/04','11/30'],tags:[],L:[
+ ['3-03','cls','점장도법 → 점장위도'],['J-03','vs','점장도(각 정확) ↔ 몰바이데(면적 정확)'],['N-04','why','대권도법 = 대권이 직선'],['N-16','use','도법으로 해도를 만듦']]},
+{id:'N-16',g:'s7',t:'해도의 분류와 축척',en:'Charts by scale, Natural scale, ENC',p:'73–81',lec:['9/14','11/09','11/30'],tags:[],L:[
+ ['N-15','why','점장도는 위도마다 축척이 다름'],['3-15','use','최신, 개보 완료 해도 사용'],['N-17','use','기호를 읽는 법 = 해도도식'],[null,'vs','대축척(분모 작음, 좁고 자세) ↔ 소축척']]},
+{id:'N-17',g:'s8',t:'해도도식',en:'Chart symbols and abbreviations (INT 1)',p:'83–85, 187–211',lec:['11/30','12/02'],tags:[],L:[
+ ['3-11','why','수심, 높이 기준면'],['N-07','use','나침도 = 편차, 연변화'],['S-L','cls','L항목 = 연근해 시설, SBM'],['J-01','use','저질(머드) → 투묘, 섀클 수']]},
+{id:'N-18',g:'s9',t:'항정선 항법',en:'Plane, Parallel, Middle latitude, Mercator sailing',p:'154–162',lec:['11/04','11/23'],tags:[],L:[
+ ['N-06','why','기본 공식 l = D cos C, p = D sin C'],['3-03','use','점장위도항법 = 점장변위 m 사용'],['7-01','vs','항정선(침로 일정) ↔ 대권(최단)'],[null,'use','목포 → 독도 계산 (쪽지시험)']]}
+].forEach(o=>C.push(o));
+
+/* 주제 메타: 단계, 자식(세부 카드), 강의 약 n분, 족보, 강조 */
+const TOPIC={
+ 'N-01':{kids:[],min:87,jb:[],mk:''},
+ 'N-02':{kids:[],min:50,jb:[],mk:'선배 정리: 위치선은 "반드시 그림으로"'},
+ 'N-03':{kids:[],min:55,jb:['2023 중간 Standard ellipsoid'],mk:'빨강 3개(지오이드, 표준타원체, WGS84), 파랑(측지계)'},
+ 'N-04':{kids:[],min:45,jb:['2017 중간 meridian, parallel, great circle'],mk:'빨강(대권과 특징 5), 파랑(거등권, 자오선)'},
+ 'N-05':{kids:[],min:45,jb:['2025 중간 Latitude, Longitude','2023 중간 Latitude'],mk:'파랑(지리위도)'},
+ 'N-06':{kids:[],min:25,jb:['2017 중간 rhumb line','2023 중간 Departure'],mk:'빨강(동서거)'},
+ 'N-07':{kids:[],min:87,jb:['2017 중간 magnetic compass error 산정','연도 미상 중간 Transit과 compass error 산정','2025 중간 Compass Error'],mk:'빨강(컴퍼스 오차), 파랑(자차)'},
+ 'N-08':{kids:[],min:25,jb:['2017 중간 bearing, leeway, direction','2023 중간 Bearing'],mk:'빨강(침로 4종), 파랑(방위, 항로)'},
+ 'N-09':{kids:[],min:35,jb:['2017 중간 nautical mile','2023 중간 Geographic mile','연도 미상 중간 "자전축과 속력 단위 노트 연계"'],mk:'파랑(해리)'},
+ 'N-10':{kids:[],min:40,jb:['2025 중간 Tide','2023 중간 Spring range'],mk:'파랑(조석)'},
+ 'N-11':{kids:['S-H'],min:25,jb:['2017 중간 flood tide & ebb tide','2023 중간 Tidal level, Flood tide'],mk:''},
+ 'J-05':{kids:[],min:5,jb:['2025 기말 Abeam'],mk:''},
+ 'J-06':{kids:[],min:5,jb:['2025 기말 OCEAN'],mk:''},
+ 'N-12':{kids:['2-01','2-02','2-03','2-04','2-05','2-06','2-07'],min:39,jb:['2023 중간 ATON','2017 중간 racon'],mk:'파랑(등대 = 탑, 등주 = 기둥)'},
+ '2-08':{kids:['2-09'],min:30,jb:['2017 중간 항로표지의 광달거리','2025 중간 Rayleigh scattering(빛의 산란)'],mk:''},
+ 'N-13':{kids:['2-10','2-17'],min:15,jb:['연도 미상 중간 "목포대교 아래 항로표지를 그림으로"'],mk:'파랑(후등 = 먼 등, 전등 = 가까운 등)'},
+ '2-11':{kids:['2-12'],min:35,jb:['2017 중간 등질 Oc.W.4s, Fl(2+1), Al','2025 기말 Rhythmical characteristics'],mk:''},
+ 'N-14':{kids:['2-13','2-14','2-15','2-16'],min:77,jb:['2017 중간 IALA 해상부표식 6가지'],mk:''},
+ 'N-15':{kids:['3-01','3-06','3-07'],min:65,jb:[],mk:''},
+ 'J-03':{kids:[],min:10,jb:['2025 기말 Mollweide projection'],mk:''},
+ '3-03':{kids:['3-02','3-04','3-05'],min:130,jb:['2025 기말 Meridional parts'],mk:''},
+ 'N-16':{kids:['3-08','3-09','3-10'],min:30,jb:[],mk:''},
+ '3-11':{kids:['S-C','S-K'],min:23,jb:[],mk:''},
+ 'N-17':{kids:['3-12','S-A','S-B','S-E','S-J','S-M'],min:82,jb:[],mk:''},
+ 'S-L':{kids:[],min:3,jb:['2025 기말 SBM'],mk:''},
+ '3-15':{kids:['3-13','3-14'],min:10,jb:['2025 기말 Small correction'],mk:''},
+ 'N-18':{kids:['6-01','6-02','6-03','6-04','6-05'],min:75,jb:[],mk:''},
+ '7-01':{kids:['7-02','7-03','7-04'],min:64,jb:[],mk:''},
+ 'J-04':{kids:[],min:0,jb:['2025 기말 In restricted visibility'],mk:''},
+ 'J-01':{kids:[],min:0,jb:['2025 기말 Anchor chain cable'],mk:''},
+ 'J-07':{kids:[],min:0,jb:['2025 기말 moment'],mk:''}
+};
+/* 승격 주제의 단계 */
+Object.entries({'J-05':'s3','J-06':'s5','2-08':'s6','2-11':'s6','J-03':'s7','3-03':'s7','3-11':'s8','S-L':'s8','3-15':'s8','7-01':'s9','J-04':'s10','J-01':'s10','J-07':'s10'}).forEach(([id,g])=>{const c=C.find(x=>x.id===id);c.g0=c.g;c.g=g});
+const TOPS=STAGES.flatMap(s=>s.ids);
+const PARENT={};
+C.forEach(c=>{if(TOPIC[c.id]){c.top=true;Object.assign(c,TOPIC[c.id]);c.kids.forEach(k=>PARENT[k]=c.id)}});
+C.forEach(c=>{if(!c.top)c.par=PARENT[c.id]||null});
+const stageOf=id=>STAGES.find(s=>s.ids.includes(id));
+
+/* 등급: 주제 */
+Object.assign(RANKS,{
+ S:{t:'S',name:'최우선',d:'2025 기말 족보 직출 또는 세 번 이상 반복 출제 — 가장 먼저'},
+ A:{t:'A',name:'핵심',d:'족보 출제(1~2회), 빨강 강조, 또는 강의에서 오래 다룬 주제'},
+ B:{t:'B',name:'기본',d:'계산 위주(쪽지시험)이거나 짧게 다룬 주제 — 개념만'},
+ C:{t:'C',name:'참고',d:'세부 카드 중 시간 남을 때 볼 것'}
+});
+[['S','J-01 J-03 J-04 J-05 J-06 J-07 2-11 3-03 3-15 S-L N-07 N-09'],
+ ['A','N-01 N-02 N-03 N-04 N-05 N-06 N-08 N-10 N-11 N-12 2-08 N-13 N-14 N-15 N-17 3-11'],
+ ['B','N-16 N-18 7-01']].forEach(([r,s])=>s.split(' ').forEach(id=>RANK[id]=r));
+Object.assign(RWHY,{
+ 'N-07':'족보 3회(2017, 연도 미상, 2025 중간), 빨강, 강의 약 87분 — 계산 방법까지',
+ 'N-09':'족보 3회(2017 nautical mile, 2023 geographic mile, "자전축과 노트 연계"), 강의 "정의 중점 학습"',
+ 'N-01':'강의 2회 약 87분, "항법이란? 3초 안에 답" 강조',
+ 'N-02':'9/14 강의 약 50분, 선배 정리 "위치선은 반드시 그림으로"',
+ 'N-03':'빨강 3개(지오이드, 표준타원체, WGS84), 2023 중간 Standard ellipsoid',
+ 'N-04':'빨강(대권 특징 5), 2017 중간 meridian, parallel, great circle',
+ 'N-05':'2025, 2023 중간 Latitude(올해 중간에도 나옴), 강의 "위도, 경도 정확한 의미"',
+ 'N-06':'빨강(동서거), 2017 rhumb line, 2023 Departure',
+ 'N-08':'빨강(침로 4종), 2017, 2023 중간 Bearing, leeway',
+ 'N-10':'2025 중간 Tide(올해 중간에도 나옴), 강의 "조석 주기, 50분 지연, 대조 소조 출제 가능성 높음"',
+ 'N-11':'2017 flood & ebb, 2023 tidal level, flood tide, 강의 "영어, 한글 용어 모두 구분"',
+ 'N-12':'2023 ATON, 2017 racon, 10/19 "목적 4가지, 분류 6가지" 강조',
+ '2-08':'2017 중간 광달거리, 2025 중간 Rayleigh scattering과 연결',
+ 'N-13':'"목포대교 아래 항로표지를 그림으로" 출제 전례, 12/9 목포대교 통과 예시',
+ 'N-14':'2017 "IALA 6가지", 11/2 강의 약 77분 집중',
+ 'N-15':'9/7 강의 "메르카토르, 점장도, 프로젝션, 대권도는 정의와 특징 숙지"',
+ 'N-17':'11/30, 12/2 강의 약 82분, 12/9 "기호를 상황에 적용"',
+ '3-11':'12/9 목포대교 통과 판단(조차, 조시), 수심 기준 반복',
+ 'N-16':'9/14 "대축척 소축척 혼동 주의" — 짧게 다룸',
+ 'N-18':'계산은 쪽지시험(11/16, 11/25) — 기말은 개념만',
+ '7-01':'대권 계산은 쪽지시험 — 기말은 특성, 용어만'
+});
+
+/* 소용어 표: [한글, 영문, 한 줄 정의, 표시] 표시 = R 빨강, B 파랑, J 족보 */
+const TT={
+'N-01':[
+ ['항해','Navigation','이동체를 한 장소에서 다른 장소로 안전하고 효율적으로 유도하는 기술',''],
+ ['선박의 항해','Marine navigation','수면에서 선박을 이동시키는 것 (육상, 공중, 수중 항해와 구별)',''],
+ ['항법','Methods of navigation','선위 결정, 목적지까지 방향과 거리를 정하는 방법 (좁은 의미의 항해학)',''],
+ ['추측항법','Dead reckoning navigation','실측위치에서 침로, 속력, 경과시간으로 위치를 추측',''],
+ ['추정항법','Estimated navigation','추측위치에 바람, 흐름 등 외력의 압류량을 고려',''],
+ ['연안항법','Piloting navigation','지형지물, 항로표지의 거리, 방위로 위치 결정',''],
+ ['지문항법','Terrestrial navigation','물표가 있으면 연안항법, 없으면 추정항법',''],
+ ['천문항법','Celestial navigation','천체를 관측해 위치 결정 (육분의, 시진의, 천측력)',''],
+ ['전파항법','Radio navigation','전파로 위치선을 얻는 항법 → 전자항법으로 발전',''],
+ ['인공위성항법','Satellite navigation','인공위성으로 3차원 위치 결정',''],
+ ['실측위치','Fixed position (Fix)','물표, 천체, 위성 등으로 실제 측정한 위치',''],
+ ['추측위치','Dead reckoning position (DR)','최근 실측위치에서 진침로와 항정으로 구한 위치',''],
+ ['추정위치','Estimated position (EP)','추측위치에 외력(해조류, 바람)을 고려해 고친 위치','']],
+'N-02':[
+ ['위치선','Line of position (LOP)','관측값(방위, 거리, 협각, 고도)을 만족하는 점의 자취',''],
+ ['반방위선','Reverse bearing line','물표에서 측정 방위의 반대쪽으로 그은 방위 위치선',''],
+ ['위치권','Position circle','거리, 협각, 천체 고도로 얻은 원 모양 위치선',''],
+ ['중시선','Transit line, Range line','두 목표가 겹쳐 보이는 직선 — 기기 없이 정확, 컴퍼스 오차 측정',''],
+ ['교차방위법','Fix by cross bearings','두 개 이상 물표 방위의 교점으로 선위 결정',''],
+ ['오차삼각형','Cocked hat','세 위치선이 한 점에서 안 만나 생기는 작은 삼각형',''],
+ ['전위선','Advanced / Retired LOP','위치선을 항정만큼 침로 방향으로 평행 이동한 선',''],
+ ['격시관측위치','Running fix','전위선과 나중 위치선의 교점 (보통 30분, 길어도 1시간 이내)',''],
+ ['최확위치','Most probable position (MPP)','위치선 하나뿐일 때 추측위치에서 내린 수선의 발','']],
+'N-03':[
+ ['측지계','Geodetic system','지구 형상(타원체)과 좌표계를 정한 위치 표현의 기준','B'],
+ ['지오이드','Geoid','평균해수면을 육지 밑까지 연장한 등중력면','R'],
+ ['표준타원체','Standard ellipsoid','지오이드에 가장 가까운 회전타원체 — 수학적 표현 가능','RJ'],
+ ['국제타원체','International ellipsoid','1924 국제측지학위원회, Hayford 값 (편평률 1/297)',''],
+ ['WGS84','World Geodetic System 1984','1984 지구중심 고정 좌표계, GPS(1987~), 해도의 기준','R'],
+ ['연직선','Plumb line','중력이 작용하는 방향 — 지오이드면의 법선',''],
+ ['편평률','Flattening','적도반지름과 극반지름의 차를 적도반지름으로 나눈 값 (약 1/298)','']],
+'N-04':[
+ ['지축','Axis of the earth','지구의 자전축',''],
+ ['지극','Pole','지축이 지구 표면과 만나는 점 (북극 P, 남극 P′)',''],
+ ['적도','Equator','양극에서 같은 거리에 있는 점의 자취 — 대권',''],
+ ['대권','Great circle','지구 중심을 지나는 평면과 지구 표면의 교선 — 짧은 호가 최단거리','RJ'],
+ ['소권','Small circle','지구 중심을 지나지 않는 평면과 지구 표면의 교선',''],
+ ['자오선','Meridian','양극을 지나는 평면과 지구 표면이 만나는 원, 적도와 직교','BJ'],
+ ['본초자오선','Prime meridian','영국 그리니치 천문대를 지나는 자오선 (경도 0°)',''],
+ ['거등권','Parallel of latitude','적도에 평행한 소권 — 위도가 같은 점을 연결','BJ'],
+ ['대척점','Antipodes','대권 위 180° 떨어진 점 — 위도 같고 부호 반대, 경도 180° 차',''],
+ ['정점','Vertex','대권 위 위도가 가장 높은 점 — 남북에 하나씩','']],
+'N-05':[
+ ['위도','Latitude','적도에서 자오선을 따라 남북으로 잰 각거리 (0~90°, N/S)','J'],
+ ['지심위도','Geocentric latitude','지구 중심과 그 지점을 잇는 직선이 적도면과 이루는 각',''],
+ ['지리위도','Geographic latitude','표준타원체 법선(연직선)이 적도면과 이루는 각 — 해도, 항해에 사용','B'],
+ ['천문위도','Astronomical latitude','지오이드 연직선이 적도면과 이루는 각 — 천체 관측',''],
+ ['위도보정량','Reduction of latitude','지리위도와 지심위도의 차 (45°에서 최대 11′34.5″)',''],
+ ['경도','Longitude','본초자오선과 그 지점 자오선이 이루는 각거리 (0~180°, E/W)','J'],
+ ['변위','Difference of latitude (l)','두 지점 위도의 차 — 같은 부호면 차, 다른 부호면 합',''],
+ ['변경','Difference of longitude (DLo)','두 지점 경도의 차 — 같은 부호면 차, 다른 부호면 합','']],
+'N-06':[
+ ['항정선','Rhumb line','모든 자오선과 같은 각으로 만나는 곡선 = 일정 침로의 항적','J'],
+ ['항정','Distance (D)','항정선을 따라 잰 두 지점 사이 거리 (해리)',''],
+ ['동서거','Departure (p)','같은 위도 두 자오선 사이 거리를 해리로 / 다르면 미소 거등권 호의 합','RJ'],
+ ['나선 항적','Loxodrome','동서남북이 아닌 일정 침로를 계속하면 극으로 감기는 나선','']],
+'N-07':[
+ ['지자기','Terrestrial magnetism','지구가 가진 자석의 성질 — 자극은 지축과 약 11.5° 기울어짐',''],
+ ['진북','True north (T)','진자오선의 북쪽 (지리적 북극 방향)',''],
+ ['자북','Magnetic north (M)','자기자오선의 북쪽 (나침반이 원래 가리킬 방향)',''],
+ ['나북','Compass north (C)','선내 컴퍼스가 실제로 가리키는 북',''],
+ ['편차','Variation (Var)','진자오선과 자기자오선의 교각 — 장소, 시간에 따라 변함',''],
+ ['연변화','Annual change','편차가 1년에 변하는 양 — 해도 나침도에 기재',''],
+ ['자차','Deviation (Dev)','자기자오선과 나침반 남북선의 교각 — 선체 자기 때문','B'],
+ ['자차표','Deviation table, curve','침로별 자차를 정리해 선교에 비치',''],
+ ['컴퍼스 오차','Compass error (CE)','진자오선과 컴퍼스 남북선의 교각 = 편차 + 자차','RJ'],
+ ['자이로 오차','Gyro error (GE)','자이로 컴퍼스의 기계적 오차 — 자기 영향 없음',''],
+ ['편동, 편서','Easterly, Westerly','북이 기준의 오른쪽이면 편동(E), 왼쪽이면 편서(W)','']],
+'N-08':[
+ ['방위','Bearing (Brg)','기준선과 관측자, 목표를 지나는 대권의 각 — 북 000° 시계방향 360°','BJ'],
+ ['방위각','Bearing angle','북 또는 남에서 동, 서로 90° 또는 180°로 잰 각 (N 155°E)',''],
+ ['진방위','True bearing (TB)','진자오선 기준 방위',''],
+ ['자침방위','Magnetic bearing (MB)','자기자오선 기준 방위',''],
+ ['나침방위','Compass bearing (CB)','나침반 남북선 기준 방위',''],
+ ['상대방위','Relative bearing (RB)','선수를 000°로 시계방향으로 잰 방위',''],
+ ['침로','Course (Co)','선박을 조타하려는(조타되고 있는) 방향',''],
+ ['시침로','Apparent course','진자오선과 선수미선의 각','R'],
+ ['자침로','Magnetic course (MC)','자기자오선과 선수미선의 각','R'],
+ ['나침로','Compass course (CC)','나침반 남북선과 선수미선의 각','R'],
+ ['진침로','True course (TC)','진자오선과 항적의 각 — 외력 없으면 시침로와 같음','R'],
+ ['대지침로','Course over ground (COG)','지면에 대한 침로',''],
+ ['대수침로','Course through the water','물에 대한 침로 — 보통 "침로"',''],
+ ['선수방향','Heading (SH)','선수가 가리키는 방향 — 외력, 조타로 계속 변함',''],
+ ['풍압차','Leeway','바람에 밀려 항적과 선수미선이 이루는 각','J'],
+ ['유압차','Tideway','해류, 조류에 밀려 생기는 같은 각',''],
+ ['항로','Track (TR)','예정된 이동 방향 — 방향과 거리를 함께 뜻함','B'],
+ ['항적','Path over ground, Actual track','실제로 지나온 대지 자취','']],
+'N-09':[
+ ['해리','Nautical mile, Sea mile','자오선 곡률원에서 중심각 1′에 대한 호 (위도 1′ 자오선 길이)','BJ'],
+ ['국제해리','International nautical mile','1929 국제수로국, 위도 45° 값 1,852m',''],
+ ['지리리','Geographical mile','적도 위 중심각 1′의 호, 1,855.4m (일정, 거의 안 씀)','J'],
+ ['육리','Land mile, Statute mile','영국 육상 단위 5,280ft = 1,609.3m',''],
+ ['노트','Knot (kn)','1시간에 1해리를 가는 속력 — 핸드 로그 줄의 매듭에서 유래','J'],
+ ['곡률반지름','Radius of curvature','곡선을 원으로 볼 때의 반지름 — 클수록 1′ 호가 김','']],
+'N-10':[
+ ['조석','Tide','달, 태양, 지구의 운동에 의한 해면의 주기적 승강','BJ'],
+ ['기조력','Tide-generating force','만유인력과 공전 원심력의 합성 — 조석을 일으키는 힘',''],
+ ['대조','Spring tide','삭, 망 후 1~3일 조차가 최대',''],
+ ['소조','Neap tide','상현, 하현 후 1~3일 조차가 최소',''],
+ ['대조차','Spring range','대조기의 평균 조차','J'],
+ ['일조부등','Diurnal inequality','연이은 두 고조(저조)의 높이, 간격이 다른 현상',''],
+ ['1일2회조, 1일1회조','Double day tide, Single day tide','하루 고조 두 번(반일주조) / 한 번(일주조)',''],
+ ['회귀조, 분점조','Tropic tide, Equinoctial tide','달의 적위가 클 때 일조부등 극대 / 작을 때 적음',''],
+ ['월조간격','Lunitidal interval','달의 자오선 통과부터 고조(저조)까지의 시간',''],
+ ['분조','Tidal constituents','조석을 나눈 성분 — 주요 4분조 M2, S2, K1, O1','']],
+'N-11':[
+ ['고조, 만조','High water','해면이 가장 높은 상태',''],
+ ['저조, 간조','Low water','해면이 가장 낮은 상태',''],
+ ['정조','Stand of tide','고조, 저조 때 승강이 순간 멈춘 상태',''],
+ ['조고','Height of tide','기준면(기본수준면)에서 그 시각 해면까지의 높이',''],
+ ['조위','Tidal level','조석에 의한 수면 높이 — 장기 관측 통계값','J'],
+ ['조차','Tidal range','고조와 저조의 높이 차',''],
+ ['밀물, 창조','Flood tide','저조에서 고조까지 해면이 오르는 조석','J'],
+ ['썰물, 낙조','Ebb tide','고조에서 저조까지 해면이 내리는 조석','J'],
+ ['조류','Tidal stream, Tidal current','조석에 의한 해수의 수평 주기 운동 — 흘러가는 방향, 노트',''],
+ ['해류','Ocean current','1년 내내 거의 같은 방향으로 흐르는 흐름',''],
+ ['창조류, 낙조류','Flood current, Ebb current','밀물 중, 썰물 중 유속이 가장 센 조류',''],
+ ['게류','Slack water','전류 무렵 조류가 거의 없어진 상태',''],
+ ['잔차류','Residual current','해안 지형, 해저 마찰로 조류에 남는 한 방향 이동',''],
+ ['반류, 와류','Counter current, Eddy','돌출부 그늘의 반대 흐름 / 협수도의 소용돌이','']],
+'J-05':[
+ ['정횡','Abeam','상대방위 090°(우현), 270°(좌현) 방향','J'],
+ ['정횡 전방, 후방','Forward of / Abaft the beam','정횡보다 앞쪽 / 뒤쪽',''],
+ ['정횡거리','Distance abeam','물표가 정횡일 때의 거리 — 그 물표에 가장 가까움','']],
+'J-06':[
+ ['대양','Ocean','고유한 해수 순환을 가진 큰 바다','J'],
+ ['부속해','Sea','대양에 딸린 바다 — 자체 순환 없음','']],
+'N-12':[
+ ['항로표지','Aids to Navigation (AtoN)','등광, 형상, 색채, 음향, 전파로 선박에 지표가 되는 인공 시설','J'],
+ ['고정, 부유 항로표지','Fixed / Floating AtoN','위치 불변 / 침추, 닻에 계류되어 떠 있음',''],
+ ['형상표지','Daymark','점등 없이 주간에 형상, 색으로 식별 (입표, 부표, 도표, 교량표)',''],
+ ['광파표지','Light signal','주로 야간 등광 (등대, 등주, 등표, 등부표, 도등)',''],
+ ['등대','Lighthouse','탑 모양, 멀리까지 비춤','B'],
+ ['등주','Staff light','기둥 모양, 항내, 주로 부동등','B'],
+ ['음파표지','Fog signal','시계 불량 때 음향으로 알림',''],
+ ['전파표지','Radio aid','DGPS, 레이더 반사기, 레이콘',''],
+ ['레이콘','Racon','레이더 전파에 응답해 화면에 모르스 부호를 띄움','J'],
+ ['특수신호표지','Special signal AtoN','조류신호, 해양기상, AIS 표지','']],
+'2-08':[
+ ['광달거리','Visibility range','선박에서 등화를 인식할 수 있는 최대 거리','J'],
+ ['지리적 광달거리','Geographical range','지구 곡률, 굴절, 안고, 등고로만 정해지는 거리',''],
+ ['광학적 광달거리','Optical range','빛의 감쇠(흡수, 산란)에도 도달하는 거리',''],
+ ['명목적 광달거리','Nominal range','기상학적 시정 10해리일 때의 광학적 거리 — 해도 기재',''],
+ ['등고','Height of light','평균해면에서 등화 중심까지 높이',''],
+ ['레일리 산란','Rayleigh scattering','파장보다 훨씬 작은 기체 분자의 산란 — 파장의 4제곱에 반비례, 하늘이 파란 이유','J'],
+ ['미 산란','Mie scattering','파장만 한 입자(구름, 에어로졸)의 산란 — 모든 색 고르게, 구름이 흰 이유','']],
+'N-13':[
+ ['명호','Illuminated arc','등광이 해면을 비추는 범위',''],
+ ['암호','Unilluminated arc','장애물 등으로 등광이 가려진 범위',''],
+ ['분호','Sector','명호 안 위험구역만 유색등(주로 홍)으로 비춤',''],
+ ['도표, 도등','Leading mark, Leading lights','높이가 다른 두 표지(등)를 일직선으로 맞춰 항로 중앙 표시',''],
+ ['후등, 전등','Rear light, Front light','등화선을 따라 먼 등(높음) / 가까운 등(낮음)','B'],
+ ['지향등','Direction light','한 등의 색 구간: 백 = 안전, 녹 = 좌현 측, 홍 = 우현 측',''],
+ ['교량표','Bridge mark','교량 아래 항로 끝(좌, 우측단표)과 중앙(중앙표)을 표시하는 주간 표지',''],
+ ['교량등','Bridge lights','좌측단등 녹, 우측단등 홍, 중앙등 백, 교각등 황 (지역 B)','J']],
+'2-11':[
+ ['등질','Characters of lights','등색과 리듬으로 등화를 식별하는 특성','J'],
+ ['리듬 특성','Rhythmical characteristics','주기, 점등 횟수, 켜짐, 꺼짐 시간의 형태','J'],
+ ['주기','Period','같은 빛이 다시 나올 때까지의 시간',''],
+ ['부동등','Fixed (F)','꺼지지 않고 계속 켜짐',''],
+ ['명암등','Occulting (Oc)','켜짐 > 꺼짐',''],
+ ['등명암등','Isophase (Iso)','켜짐 = 꺼짐',''],
+ ['섬광등','Flashing (Fl)','꺼짐 > 켜짐 (1분 30회 이하)',''],
+ ['급섬광등','Quick (Q)','1분 50~79회 — 방위표지',''],
+ ['모르스 부호등','Morse code (Mo)','모르스 부호 모양 — Mo(A) 안전수역',''],
+ ['호광등','Alternating (Al)','색이 다른 빛을 꺼지지 않고 교대로','']],
+'N-14':[
+ ['IALA 해상부표식','IALA Maritime Buoyage System','부표, 입표의 형태, 색, 등화를 국제 통일','J'],
+ ['지역 A, B','Region A, B','측방표지 홍색 위치만 다름 — 한국은 B(우현 홍)',''],
+ ['측방표지','Lateral marks','관습적 방향 기준 항로 좌현(녹 원통), 우현(홍 원뿔)',''],
+ ['관습적 방향','Conventional direction','바다에서 항구로 들어가는 방향',''],
+ ['우선항로표지','Preferred channel mark','분기점에서 주 항로 쪽 표시 — Fl(2+1)',''],
+ ['방위표지','Cardinal marks','위험물 기준 안전한 방위 쪽 — 흑황, 원뿔 두표 2개',''],
+ ['고립장애표지','Isolated danger mark','위험물 바로 위 — 흑홍 띠, 흑구 2개, Fl(2)',''],
+ ['안전수역표지','Safe water mark','주변 모두 가항 — 홍백 세로줄, 적구 1개',''],
+ ['특수표지','Special mark','황색, 특정 구역이나 시설',''],
+ ['새 위험물표지','Emergency wreck marking buoy','청황 세로줄, 황 십자 — 해도에 없는 새 위험','']],
+'N-15':[
+ ['도법','Map projection','지구 표면의 경위선을 평면에 나타내는 방법 — 왜곡은 필연',''],
+ ['정각도법','Conformal projection','각(모양)이 정확 — 점장도',''],
+ ['정적도법','Equal-area projection','면적이 정확 — 몰바이데',''],
+ ['점장도법','Mercator projection','원통을 적도에 접해 투영, 항정선이 직선',''],
+ ['대권도법','Gnomonic projection','지구 중심 시점, 접평면 투영 — 대권이 직선',''],
+ ['평면도법','Plane projection','좁은 구역을 평면으로 — 항박도',''],
+ ['횡점장도법','Transverse Mercator','원통을 90° 눕혀 한 자오선에 접함','']],
+'J-03':[
+ ['몰바이데 도법','Mollweide projection','타원형 세계지도 — 면적이 정확한 정적도법','J'],
+ ['점장도와 대비','vs Mercator','점장도는 각 정확, 면적 왜곡 ↔ 몰바이데는 면적 정확, 모양 왜곡','']],
+'3-03':[
+ ['점장위도','Meridional parts (M)','적도~위도 L까지 늘어난 자오선 길이를 경도 1′ 단위로','J'],
+ ['점장변위','Meridional difference (m)','두 위도의 점장위도 차',''],
+ ['점장구계','Projection interval','점장하는 위도 간격 (10′, 20′, 30′, 1°)',''],
+ ['위치기입도','Plotting sheet','경도를 비워 둔 대양 항해용 점장도',''],
+ ['점장방위','Mercator bearing','점장도 위 항정선 방위 — 가까우면 대권방위와 같게 씀','']],
+'N-16':[
+ ['총도','General chart','1/400만 이하, 항해계획',''],
+ ['항양도','Sailing chart','1/100만 이하, 장거리',''],
+ ['항해도','General chart of coast','1/30만 이하, 육지를 멀리 보며',''],
+ ['해안도','Coast chart','1/3만 이하, 연안',''],
+ ['항박도','Harbour plan','1/3만 이상, 항만 — 평면도법',''],
+ ['축척','Natural scale','실제 거리와 해도 거리의 비 (분자 1인 분수)',''],
+ ['대축척, 소축척','Large scale, Small scale','분모 작음(좁고 자세) / 분모 큼(넓고 대략)',''],
+ ['전자해도','Electronic Navigational Chart (ENC)','IHO S-57 표준 공인 디지털 해도 — ECDIS에 표시','']],
+'3-11':[
+ ['기본수준면','Chart datum (약최저저조면)','수심, 간출 높이, 조고의 기준',''],
+ ['평균해면','Mean sea level','등대, 산 등 물표 높이의 기준',''],
+ ['약최고고조면','Approx. highest high water','안선, 교량, 가공선 높이의 기준',''],
+ ['안선','Coastline','약최고고조면 때의 수륙 경계 — 실선 정확, 점선 대략',''],
+ ['간출암','Drying rock','조석에 따라 드러났다 잠기는 바위',''],
+ ['세암, 암암','Rock awash, Sunken rock','수면과 거의 같은 바위 / 항상 잠긴 바위','']],
+'N-17':[
+ ['해도도식','Chart symbols (INT 1)','해도 기호, 약어 규정 — 우리나라 해도 제001호',''],
+ ['나침도','Compass rose','바깥 진방위, 안쪽 자침방위 + 편차, 연변화',''],
+ ['연안, 해안','Coast, Shore','육지에서 본 / 바다에서 본 수륙 경계',''],
+ ['방파제','Breakwater, Mole','파랑을 막아 항내를 잔잔하게 하는 제방',''],
+ ['방사제','Groin','해안 침식을 막는 구조물',''],
+ ['안벽','Quay','해안을 따라 쌓은 부두 — 밑으로 물이 통하지 않음',''],
+ ['잔교','Pier','해안에서 직각으로 돌출, 밑으로 물이 통하는 부두',''],
+ ['부잔교','Floating pier','띄운 상자선을 도교로 연결 — 조차 큰 곳',''],
+ ['돌제','Jetty','해안에서 전방으로 돌출한 부두',''],
+ ['돌핀','Dolphin','물속 말뚝, 주상체에 선박을 매는 계류시설',''],
+ ['저질','Nature of the seabed','S 모래, M 머드, R 암반 — 머드가 투묘에 가장 좋음',''],
+ ['통항분리방식','Traffic separation scheme (TSS)','방향별로 나눈 지정 항로','']],
+'S-L':[
+ ['단일계류시설','Single Buoy Mooring (SBM)','먼바다 부이 한 점에 유조선을 매고 해저 파이프로 하역','J'],
+ ['해저 매니폴드','PLEM (Pipeline end manifold)','부이 밑 해저 배관 연결부','']],
+'3-15':[
+ ['소개정','Small correction','항행통보를 보고 사용자가 해도를 직접 고침','J'],
+ ['항행통보','Notice to mariners','해도, 항로표지 변동을 알리는 통보 — 주 1회',''],
+ ['개판, 재판','New edition, Reprint','발행기관이 원판을 새로 / 다시 찍음',''],
+ ['보정도','Block correction','고친 부분을 오려 붙이는 작은 도면',''],
+ ['(T), (P)','Temporary, Preliminary','일시, 예고 통보 — 연필로만',''],
+ ['수로서지','Nautical publications','해도 외 간행물: 항로지, 등대표, 조석표, 천측력','']],
+'N-18':[
+ ['평면항법','Plane sailing','좁은 구역을 평면 직각삼각형으로',''],
+ ['거등권항법','Parallel sailing','같은 위도를 정동, 정서로 — p = DLo cos L',''],
+ ['중분위도항법','Middle latitude sailing','두 위도 평균에서의 거등권 길이를 동서거로',''],
+ ['점장위도항법','Mercator sailing','점장변위 m으로 침로를 구하는 오차 없는 항법','']],
+'7-01':[
+ ['대권항법','Great circle sailing','두 점 사이 최단거리 항법',''],
+ ['출발침로','Initial course','출발지에서 대권 접선과 자오선의 각',''],
+ ['변침점','Succession points','사이를 항정선으로 가도록 대권 위에 찍는 점',''],
+ ['집성대권','Composite great circle','제한위도를 넘지 않게 대권 + 거등권 + 대권','']],
+'J-04':[
+ ['제한된 시계','Restricted visibility','안개, 눈, 비, 황사 등으로 시계가 막힌 상태','J'],
+ ['안전한 속력','Safe speed','정지거리 안에서 멈출 수 있는 속력',''],
+ ['투묘','Anchoring','불안하면 닻을 내리고 기다림','']],
+'J-01':[
+ ['섀클','Shackle','15패덤 = 약 27.4m의 체인 길이 단위','J'],
+ ['패덤','Fathom','6피트 = 약 1.83m (양팔 벌린 길이)',''],
+ ['파주력','Holding power','체인이 바닥에 묻혀 마찰로 버티는 힘','']],
+'J-07':[
+ ['모멘트','Moment','힘 × 회전축까지 수직거리 (추정)','J']]
+};
+
+/* 강의 25회 */
+const LECT25=[
+ {d:'9/02',min:43,t:'개론: 항해란, 3요소, 해도',ids:['N-01'],s:'항해 = 안전하게, 효율적으로. 위치, 방향, 거리가 3요소'},
+ {d:'9/07',min:50,t:'투영의 원리와 왜곡',ids:['N-15','J-03'],s:'메르카토르, 점장도, 프로젝션, 대권도는 정의와 특징 숙지'},
+ {d:'9/09',min:44,t:'항해 기초, 항법 용어',ids:['N-01'],s:'"항법이란?" "Fix란?" 3초 안에 답. 1장이 가장 중요'},
+ {d:'9/14',min:82,t:'연안항법, 위치선, GPS, 측지계',ids:['N-02','N-03','N-16'],s:'위치선 2개의 교점 = 선위. KAL007 → GPS 민간 개방'},
+ {d:'9/16',min:44,t:'지구 좌표계와 위치 용어',ids:['N-04','N-05'],s:'위도, 경도의 정확한 의미, 자오선 = 子午線, 정오'},
+ {d:'9/21',min:74,t:'위도, 경도, 지오이드, 타원체',ids:['N-03','N-04','N-05','N-06','N-09'],s:'지리위도가 실제 사용, 대권 = 최단거리'},
+ {d:'9/23',min:52,t:'자오선과 나침반',ids:['N-06','N-07'],s:'나침반 = 자북을 찾는 장치, 편차, 자차 시험 대비'},
+ {d:'9/28',min:42,t:'지자기와 편차',ids:['N-07'],s:'컴퍼스 오차 = 편차 + 자차, 계산 출제 가능성'},
+ {d:'9/30',min:40,t:'진북, 자북, 방위, 침로',ids:['N-07','N-08'],s:'"정리해야 돼" — 방향 용어 헷갈리면 안 됨'},
+ {d:'10/07',min:40,t:'곡률과 1노티컬마일, 조석 시작',ids:['N-09','N-10'],s:'1해리 = 1852m, 50분 지연, 대조, 소조 출제 가능성'},
+ {d:'10/14',min:55,t:'조석 용어, 대양',ids:['N-10','N-11','J-06','3-11'],s:'고조, 저조, 창조, 낙조 영어, 한글 모두 구분'},
+ {d:'10/19',min:30,t:'광달거리, 빛의 굴절',ids:['2-08'],s:'광달거리 3종 구분'},
+ {d:'10/19',min:39,t:'항로표지의 역할과 종류',ids:['N-12','N-13'],s:'목적 4가지, 분류 6가지 — 등질 식별이 제일 중요'},
+ {d:'10/21',min:31,t:'등질 — 불빛의 리듬',ids:['2-11'],s:'답안은 표, 그림, 밑줄, 개조식으로 한눈에'},
+ {d:'11/02',min:77,t:'IALA 해상부표식',ids:['N-14','N-13'],s:'방위표지 4종, 우선항로 Fl(2+1), 지역 A, B'},
+ {d:'11/04',min:38,t:'메르카토르와 고위도 왜곡',ids:['3-03','N-15','N-18'],s:'목포 → 독도 점장위도항법 (쪽지시험)',jump:'3장 점장도 → 6장 점장위도항법'},
+ {d:'11/09',min:51,t:'축척과 점장위도 원리',ids:['3-03','N-16'],s:'점장위도의 의미, 단위 선택 근거'},
+ {d:'11/11',min:45,t:'점장위도 계산, 축척',ids:['3-03'],s:'34° = 2158.5, 계산기 연습'},
+ {d:'11/16',min:31,t:'점장도 작도 (쪽지시험)',ids:['3-03'],s:'69쪽 예제 변형 작도'},
+ {d:'11/23',min:73,t:'평면, 중분위도, 점장위도, 대권',ids:['N-18','7-01'],s:'대권 공식 거리, 출발침로',jump:'6장 → 3장 69쪽 → 7장'},
+ {d:'11/25',min:34,t:'삼각함수, 계산기 메모리',ids:['7-01'],s:'STO, RCL로 한 번에'},
+ {d:'11/30',min:82,t:'해도 도식, 해안선 읽기',ids:['N-15','N-16','3-11','N-17','S-L','J-01'],s:'해도도식 모르는 단어 정리 과제',jump:'3장 앞 → 부록9'},
+ {d:'12/02',min:27,t:'해도도식과 항해 용어',ids:['N-17','3-11'],s:'실습에서 헷갈리면 해도도식에서 찾기'},
+ {d:'12/07',min:4,t:'보강 (진로 이야기)',ids:[],s:'시험 내용 없음'},
+ {d:'12/09',min:43,t:'항해 지식의 실무 적용, 진로',ids:['3-11','N-10','N-17','7-01'],s:'목포대교 54m, 배 55m → 조차, 조시 확인 → 통항 판단'}
+];
+LECTURES.length=0;LECT25.forEach(l=>LECTURES.push({d:l.d,t:l.t,p:'',ids:l.ids,jump:l.jump}));
+
+/* 족보 5회분 + 성향 */
+const JBHIST=[
+ {y:'2017 중간',q:'bearing, meridian, parallel, nautical mile, flood & ebb tide, great circle, leeway, direction, racon, rhumb line / 컴퍼스 오차 산정 / 광달거리 / 등질 3개 읽기 / IALA 6가지',ids:['N-08','N-04','N-09','N-11','N-06','N-07','2-08','2-11','N-14']},
+ {y:'연도 미상 중간',q:'자전축과 속력 단위 노트 연계 / Transit과 컴퍼스 오차 산정 / 목포대교 아래 항로표지를 그림으로',ids:['N-09','N-07','N-02','N-13']},
+ {y:'2023 중간',q:'Geographic mile, Tidal level, Latitude, AtoN, Standard ellipsoid, Spring range, Bearing, Departure, Flood tide (+2개 기억 안 남)',ids:['N-09','N-11','N-05','N-12','N-03','N-10','N-08','N-06']},
+ {y:'2025 중간 = 올해 중간',q:'Latitude, Longitude, Rayleigh Scattering, Compass Error, Tide',ids:['N-05','2-08','N-07','N-10']},
+ {y:'2025 기말',q:'SBM, OCEAN, Anchor chain cable, Mollweide, In restricted visibility, Rhythmical characteristics, Small correction, Abeam, Meridional parts, moment',ids:['S-L','J-06','J-01','J-03','J-04','2-11','3-15','J-05','3-03','J-07']}
+];
+const LIKES=[
+ ['영어 용어','문제가 전부 영어. 정리본마다 "영어 강조하시니 영어 단어도 알아둘 것"'],
+ ['실무','"3학년 가서 모르면 창피한 것", 정횡, 시계 제한, 앵커 체인, SBM'],
+ ['목포 예시','목포대교 항로표지, 목포 → 독도, 12/9 목포대교 54m 통과 판단'],
+ ['그림','"목포대교 항로표지를 그림으로", 위치선은 그림으로'],
+ ['연결','"자전축과 노트를 연계하여" — 한 용어를 다른 용어와 엮기'],
+ ['절차','컴퍼스 오차 "산정 방법" — 정의보다 구하는 순서']
+];
+const REDS=[
+ ['N-03','지오이드, 표준타원체, WGS84'],['N-04','대권과 대권의 특징 5가지'],['N-06','동서거'],['N-07','컴퍼스 오차'],['N-08','자오선에 따라 분류한 침로 4종']
+];
+const BLUES=[
+ ['N-03','측지계'],['N-04','거등권, 자오선'],['N-05','지리위도'],['N-07','자차'],['N-08','방위, 항로'],['N-09','해리'],['N-10','조석'],['N-12','등대는 탑, 등주는 기둥'],['N-13','후등은 먼 등, 전등은 가까운 등']
+];
+
+/* ===== ver11: 새 주제 N-01 ~ N-18 답안 ===== */
+const MK=(t,s)=>`<mark class="${t}">${s}</mark>`;
+Object.assign(ANS,{
+'N-01':{
+ one:'항해 = 안전하고 효율적으로 목적지까지 유도하는 기술, 항법 = 그 과정에서 위치, 방향, 거리를 정하는 방법',
+ kw:[['def','항해 = 안전, 효율 유도 기술 (IMO: 계획 수립, 기록, 조정)'],['cls','항법 = 위치, 방향, 거리 결정 → 좁은 의미의 항해학'],['cls','위치 결정별: 추측, 추정, 연안, 지문, 레이더, 위성, 천문, 전파'],['vs','Fix(측정) → DR(침로, 속력, 시간) → EP(DR + 외력)'],['use','방향, 거리 결정별: 항정선항법, 대권항법']],
+ short:MK('def','항해(Navigation)는 이동체를 한 장소에서 다른 장소로 안전하고 효율적으로 유도하는 기술이고,')+' '+MK('cls','항법은 그 과정에서 위치, 방향, 거리를 결정하는 방법으로 추측, 추정, 연안, 천문, 전파항법 등이 있다.'),
+ long:MK('def','항해(Navigation)는 이동체를 한 장소에서 다른 장소로 안전하고 효율적으로 유도하는 기술이며, 국제해사기구는 선박을 이동하기 위한 계획의 수립, 그 과정의 기록, 선박을 조정하는 과정으로 정의한다.')+' '+MK('cls','범위가 너무 넓으므로 위치(Position), 방향(Direction), 거리(Distance)를 결정하는 방법으로 좁혀 정의한 것이 좁은 의미의 항해학, 곧 항법(Methods of navigation)이다.')+' '+MK('cls','위치를 결정하는 방법에 따라 실측위치에서 침로, 속력, 경과시간으로 위치를 구하는 추측항법, 여기에 바람과 흐름의 압류량을 더하는 추정항법, 물표의 거리나 방위로 정하는 연안항법, 물표가 있으면 연안항법, 없으면 추정항법으로 정하는 지문항법, 레이더항법, 인공위성항법, 천체를 관측하는 천문항법, 전파로 위치선을 얻는 전파항법으로 나눈다.')+' '+MK('why','천문항법에는 천측력, 육분의, 시진의, 천측계산표가 필요하며 지금은 대양에서 위성항법의 대체 수단으로 쓰인다.')+' '+MK('use','목적지까지의 방향과 거리를 구하는 방법으로는 항정선항법과 대권항법이 있다.'),
+ memo:'정확도 Fix > EP > DR — "측정 > 추정 > 추측". 추정 = 추측 + 외력.',
+ trap:'추측(DR)과 추정(EP)을 바꿔 쓰기 쉬움. 바람, 해조류를 넣은 것이 추정.',
+ sup:'강의: "항법이란?" "Fix란?" 같은 기본 정의는 3초 안에 나와야 한다고 강조 (9/9).',
+ src:[['교재 p.1 · 제1장','항해(Navigation)란 이동체를 한 장소에서 다른 장소로 안전하고 효율적으로 유도하는 기술이다.'],['교재 p.1 · 1.1 항법','항법(Methods of navigation)이란 항해하는 방법이라는 의미로서 선박의 위치를 결정하는 방법 또는 위치가 결정되었을 때 목적지까지의 방향과 거리를 결정하는 좁은 의미의 항해학이라고 할 수 있다.']],
+ lec:[['9/02 17:13','항해 = 출발지에서 목적지까지 효율적으로, 안전하게 도달. 안전이 먼저'],['9/02 21:07','출발점, 도착점, 현재 위치를 정확히 아는 것이 가장 중요'],['9/09 15:45','선박의 위치를 어떻게 정하느냐에 따라 항법을 분류'],['9/09 43:32','Fix(측정)와 DR(추정값)의 구분이 중요']]},
+'N-02':{
+ one:'위치선 = 관측값을 만족하는 점의 자취 → 두 개의 교점이 선위',
+ kw:[['def','연안항법 = 물표의 방위, 거리로 선위 결정'],['def','위치선 = 관측값(방위, 거리, 협각, 고도)을 만족하는 점의 자취'],['cls','방위 → 반방위선(직선), 거리, 협각 → 원, 중시선, 천체, 로란, 수심, 전위선'],['why','두 위치선 교점 = 선위, 세 번째로 확인 → 오차삼각형'],['use','시간차 관측 → 전위선 → 격시관측위치(Running fix)']],
+ short:MK('def','위치선(Line of position)은 물표를 관측해 얻은 방위, 거리, 협각 등을 만족하는 점의 자취로 선박이 그 위에 있는 선이며,')+' '+MK('why','동시에 두 개 이상을 구하면 그 교점이 선위가 된다.'),
+ long:MK('def','연안항법은 선박이 육지나 섬 가까이에서 지형지물과 항로표지의 방위, 거리를 측정해 위치선이나 위치를 결정하는 항법이다.')+' '+MK('def','위치선은 어떤 물표를 관측해 얻은 방위, 협각, 고도, 거리 등을 만족시키는 점의 자취로, 선박이 그 위에 있다고 생각되는 선이나 호이다.')+' '+MK('cls','방위를 재면 물표에서 진방위의 반대쪽으로 그은 반방위선이, 거리를 재면 물표를 중심으로 한 원이, 두 물표가 겹쳐 보이면 그 둘을 잇는 중시선이 위치선이 되며, 수평협각, 천체 고도, 로란 쌍곡선, 등심선도 위치선이 된다.')+' '+MK('why','두 위치선의 교점이 선위이며, 교차방위법에서는 세 번째 방위(Check bearing)로 실수를 확인하고 세 선이 만든 작은 삼각형을 오차삼각형이라 한다.')+' '+MK('use','관측에 시간차가 있으면 먼저 얻은 위치선을 그동안의 항정만큼 침로 방향으로 옮긴 전위선과 나중 위치선의 교점으로 격시관측위치(Running fix)를 구하며, 연안에서는 보통 30분, 길어도 1시간 안에 한다.')+' '+MK('use','중시선은 기기 없이 정확한 위치선을 주므로 피험선, 안내선, 컴퍼스 오차 측정에도 쓴다.'),
+ memo:'방위 = 직선, 거리 = 원, 겹침 = 중시선. 두 개 = 교점 = 선위.',
+ trap:'방위 위치선은 물표에서 "반대 방위"로 긋는다 — 산을 070°로 쟀으면 산에서 250° 방향 직선.',
+ sup:'9/14 강의: 레이더 거리 = 전파 왕복 시간 × 광속의 절반, GPS는 위성 4개로 3차원 위치, 1983 KAL007 사건 뒤 GPS 민간 개방, DGPS로 우리나라 전 해역 보정.',
+ src:[['교재 p.115 · 5.1.6 위치선','위치선(Position line or Line of position)이란 어떤 물표를 관측하여 얻은 방위, 협각, 고도, 거리 등을 만족시키는 점의 자취로서 선박이 그 위에 존재한다고 생각되는 특정한 선(또는 호)을 말한다.'],['교재 p.117 · 중시선','높낮이가 다른 두 개의 목표가 일직선 위에 겹쳐서 보일 때 관측자는 해도 위에서 이들 목표를 연결한 직선 위에 위치하게 된다.'],['교재 p.120 · 교차방위법','이 방법은 연안 항해 중에 가장 많이 이용되는 방법이며 측정법이 쉽고 또 위치의 정밀도가 높다.']],
+ lec:[['9/14 28:08','거리 1개 = 원(위치선), 2개 이상 = 교점 = 정확한 위치'],['9/14 53:58','격시관측(Running fix): 시간 다른 위치선을 이동 거리, 방향으로 보정'],['9/14 39:54','KAL007 사건 → GPS 민간 개방'],['9/14 62:55','GPS 교란 대비로 로란 유지']]},
+'N-03':{
+ one:'울퉁불퉁한 실제 지구 → 지오이드(평균해수면) → 표준타원체(수식) → WGS84(GPS 기준)',
+ kw:[['def','측지계 = 지구 형상(타원체) + 좌표계, 위치 표현의 기준'],['def','지오이드 = 평균해수면을 육지까지 연장한 등중력면'],['def','표준타원체 = 지오이드에 가장 가까운 회전타원체'],['why','지오이드는 기복, 밀도 차로 타원체와 완전히 일치하지 않음'],['use','WGS84 = 1984 지구중심 고정 좌표계, GPS 1987~, 해도, 선위 표시']],
+ short:MK('def','측지계(Geodetic system)는 지구의 형상과 크기를 정해 위치를 수리적으로 나타내는 기준으로,')+' '+MK('cls','평균해수면을 연장한 지오이드와 이를 수학적으로 근사한 표준타원체 위에 좌표계를 둔 것이며 현재 WGS84를 쓴다.'),
+ long:MK('def','측지계는 지구의 형상과 크기를 결정해 위치와 거리 같은 공간정보를 수리적으로 나타내기 위한 기준으로, 지구의 형상을 나타내는 타원체와 위치를 나타내는 좌표계를 총칭한다.')+' '+MK('why','지구 표면은 최저점과 최고점의 차가 약 19,000m에 달해 어디를 표면으로 볼지가 핵심 문제가 된다.')+' '+MK('def','바다에서는 평균해수면, 육지에서는 바다와 이어진 수로를 판다고 가정했을 때의 평균 수면이 이루는 면을 지오이드라 하며, 등중력면이지만 기복과 지반 밀도 차이 때문에 회전타원체와 완전히 일치하지 않는다.')+' '+MK('def','지오이드에 가장 가까운 회전타원체로 가정하면 수학적으로 표현하기 쉬운데, 이를 표준타원체라 한다(적도반지름이 극반지름보다 약 21km 큼).')+' '+MK('vs','과거에는 Bessel, Clarke, 국제타원체(1924, Hayford) 등 나라마다 다른 값을 썼다.')+' '+MK('use','WGS84는 1984년 전 세계 중력장과 지구 모양을 근거로 만든 지구질량중심 원점의 지구중심 고정(ECEF) 좌표계로, GPS가 1987년부터 기준으로 쓰며 해도 제작과 선박 위치 표시도 이를 채용한다.'),
+ memo:'실제(울퉁불퉁) → 지오이드(물의 면) → 타원체(수식) → WGS84(GPS).',
+ trap:'지오이드와 타원체는 다르다. 지오이드는 실제 중력면(높이 기준), 타원체는 계산용 모양(위도, 경도 기준).',
+ sup:'해도의 측지계와 GPS의 측지계가 다르면 같은 좌표도 다른 곳을 가리킨다 — 해도 표제에서 측지계 확인.',
+ src:[['교재 p.3 · 1.2 측지계','측지계(Geodetic System)란 지구의 형상과 크기를 결정하여 지구상에서 위치와 거리와 같은 공간정보를 수리적으로 나타내기 위한 기준이다.'],['교재 p.3 · 1.2.1 지오이드와 표준타원체','이 지오이드면은 등중력 면으로 지구의 회전타원체와 모양이 비슷하지만, 육지 또는 해저와 같은 지구 표면의 기복, 지반의 밀도 분포의 차이로 회전타원체와 완전히 일치하지는 않는다.'],['교재 p.5 · 1.2.3 WGS84 측지계','GPS(Global positioning system, 범세계 측위 시스템)에서는 1987년부터 현재까지 WGS 84측지계를 기준좌표계로 사용하고 있다.']],
+ lec:[['9/14 66:49','적도반지름 a와 극반지름 b만 알면 지구 형상이 결정됨'],['9/14 71:39','WGS-84 — 현재 전 세계 지도와 GPS가 사용'],['9/14 73:35','연직선 = 중력 방향(추를 매단 줄)'],['9/21','표준타원체 = 지도 제작과 계산을 위한 수학적 기준 타원']]},
+'N-04':{
+ one:'대권 = 지구 중심을 지나는 평면의 교선(최단거리), 소권 = 중심을 안 지남. 자오선, 적도 = 대권, 거등권 = 소권',
+ kw:[['def','지축 = 자전축, 지극 = 지축과 표면의 교점'],['def','대권 = 중심 지나는 평면의 교선, 소권 = 안 지남'],['cls','적도(대권), 자오선(극 지나는 대권, 그리니치 = 본초), 거등권(적도에 평행한 소권)'],['why','대권 특징: 두 점 지나는 대권 하나, 서로 이등분, 남북 반반, 대척점, 정점 남북 하나씩'],['use','대권 짧은 호 = 최단거리 → 대권항법']],
+ short:MK('def','대권(Great circle)은 지구 중심을 지나는 평면과 지구 표면이 만나는 원으로 두 점 사이 최단거리를 이루고,')+' '+MK('cls','자오선과 적도는 대권, 적도에 평행한 거등권은 소권이다.'),
+ long:MK('def','지구의 자전축을 지축, 지축이 표면과 만나는 점을 지극(북극, 남극)이라 한다.')+' '+MK('def','지구 중심을 지나는 평면과 지구 표면이 교차하는 선을 대권, 중심을 지나지 않는 평면과의 교선을 소권이라 한다.')+' '+MK('why','두 점을 지나는 대권의 짧은 호가 최단거리이며, 대권은 두 점이 정반대(대척점)가 아니면 하나뿐이고, 모든 대권은 서로를 이등분하며, 적도를 뺀 대권은 절반씩 남북 반구에 속하고, 180° 떨어진 두 점은 위도가 같고 부호가 반대이며 경도가 180° 다른 대척점이고, 위도가 가장 높은 점인 정점을 남북에 하나씩 가진다.')+' '+MK('cls','양극에서 같은 거리에 있는 점의 자취가 적도이고, 양극을 지나는 평면과 표면이 만나는 원이 자오선으로 적도와 직교하며, 그리니치 천문대를 지나는 것이 본초자오선이다.')+' '+MK('cls','적도에 평행한 소권을 거등권이라 하며 위도가 같은 점을 잇고 극으로 갈수록 작아진다.')+' '+MK('use','자오선(子午線)은 태양이 지나는 순간이 정오이고, 이때 그림자는 북쪽을 가리킨다.'),
+ memo:'중심 지나면 대권(최단), 안 지나면 소권. 자오선, 적도 = 대권 / 거등권 = 소권.',
+ trap:'적도는 거등권이면서 대권인 유일한 원. 다른 거등권은 모두 소권.',
+ sup:'대권 특징 5가지는 족보 정리본에서 빨강 강조 — 숫자 매겨 그대로 쓸 수 있게.',
+ src:[['교재 p.9 · (8) 대권과 소권','지구의 중심을 지나는 평면과 지구의 표면이 교차하는 선을 대권(Great circle)이라 하고, 지구의 중심을 지나지 않은 평면과 지구의 표면이 교차하는 선을 소권(Small circle)이라 한다.'],['교재 p.7 · (3) 자오선','남극과 북극을 지나는 평면이 지구 표면과 만나서 이루는 원을 자오선(Meridian)이라 하며, 자오선은 적도와 직교한다.'],['교재 p.7 · (2) 적도와 거등권','적도에 평행한 소권을 거등권(Parallel of latitude, RR′)이라 하며, 거등권은 위도가 같은 모든 점을 연결하며, 극에 가까워질수록 작아진다.']],
+ lec:[['9/16 17:13','지축 = 지구가 자전할 때의 회전축'],['9/16 21:07','자오선 = 남극과 북극을 지나는 평면으로 자른 원, 子午線'],['9/16 23:19','태양이 자오선을 지날 때 = 그 지역의 정오'],['9/21 59:13','두 점 사이 최단거리 = 대권의 짧은 호'],['9/21 64:41','모든 대권은 다른 대권을 이등분']]},
+'N-05':{
+ one:'위도 = 적도에서 남북으로 잰 각거리(0~90°, N/S), 경도 = 본초자오선에서 동서로 잰 각거리(0~180°, E/W)',
+ kw:[['def','위도 = 적도에서 자오선 따라 남북 각거리, 0~90° N/S'],['cls','지심위도, 지리위도(해도, 항해), 천문위도'],['def','경도 = 본초자오선과 그 자오선의 각거리, 0~180° E/W'],['why','변위, 변경: 같은 부호면 차, 다른 부호면 합'],['use','위도 1′ = 1해리 → 남북 거리, 경도 15° = 1시간']],
+ short:MK('def','위도(Latitude)는 적도에서 자오선을 따라 남북으로 잰 각거리(0~90°, N/S)이고,')+' '+MK('def','경도(Longitude)는 본초자오선에서 동서로 잰 각거리(0~180°, E/W)이다.'),
+ long:MK('def','위도는 적도로부터 자오선을 따라 남쪽 또는 북쪽으로 잰 각거리로, 적도 0°에서 극 90°까지 재고 북위(N), 남위(S)를 붙인다.')+' '+MK('why','실제 지구는 타원체이고 내부 물질이 균일하지 않아 연직선이 지구 중심을 향하지 않으므로 위도를 세 가지로 나눈다.')+' '+MK('cls','지구 중심과 그 지점을 이은 직선이 적도면과 이루는 지심위도, 표준타원체 법선이 적도면과 이루는 지리위도, 지오이드 연직선이 적도면과 이루는 천문위도가 있으며, 해도와 항해에는 지리위도를 쓴다(지리위도와 지심위도의 차인 위도보정량은 45°에서 최대 11′34.5″).')+' '+MK('def','경도는 그 지점의 자오선과 본초자오선이 이루는 각거리로, 적도 위 호의 각 길이이며 동, 서로 각각 180°까지 재고 E, W를 붙인다.')+' '+MK('why','두 지점 위도의 차를 변위(l), 경도의 차를 변경(DLo)이라 하며, 같은 부호면 차, 다른 부호면 합으로 구한다.')+' '+MK('use','위도 1′는 1해리이므로 변위만 알면 남북 거리를 바로 알 수 있고, 경도 15°는 1시간의 시차가 된다(한국 표준시 동경 135°).'),
+ memo:'위도 = 가로줄(거등권) 번호 0~90 / 경도 = 세로줄(자오선) 번호 0~180. 해도 = 지리위도.',
+ trap:'위도 1′는 어디서나 약 1해리지만 경도 1′의 거리는 위도가 높을수록 짧아진다(cos L배).',
+ sup:'올해 중간고사에 Latitude, Longitude가 나왔으므로 기말에는 지리위도, 변위, 변경과 엮어 나올 수 있음.',
+ src:[['교재 p.7 · (4) 위도','위도(Latitude)는 적도로부터 자오선을 따라 남쪽 또는 북쪽으로 각거리(Angular distance)이며, 적도에서 0°로 하여 극에서 90°까지 측정하며 측정 방향에 따라 북위(N) 혹은 남위(S)로 표시한다.'],['교재 p.9 · (6) 경도','어느 지점의 자오선과 본초자오선이 이루는 각거리를 경도(Longitude)라고 한다.']],
+ lec:[['9/16 04:00','위도, 경도 수치의 정확한 의미 — 출제 확률 높음'],['9/21 15:17','지리위도가 실제로 사용됨'],['9/21 21:22','변위 = 남북 거리를 빠르게 계산하는 핵심'],['9/16 34:38','태양은 24시간에 360° → 경도 15° = 1시간, UTC']]},
+'N-06':{
+ one:'항정선 = 모든 자오선과 같은 각으로 만나는 길(침로 고정), 동서거 = 그 길의 동서 성분을 해리로',
+ kw:[['def','항정선 = 모든 자오선과 같은 각으로 만나는 곡선 = 일정 침로의 항적'],['why','자오선이 극으로 모임 → 나선형으로 극에 접근'],['cls','적도, 거등권, 자오선도 항정선'],['def','동서거 p = 같은 위도 두 자오선 사이 거리(해리), 다르면 미소 거등권 호의 합'],['use','항법 계산: l = D cos C, p = D sin C, p = DLo cos L']],
+ short:MK('def','항정선(Rhumb line)은 모든 자오선과 같은 각으로 만나는 곡선, 즉 일정한 침로로 간 항적이고,')+' '+MK('def','동서거(Departure)는 그 항정의 동서 성분을 해리로 나타낸 것이다.'),
+ long:MK('def','항정선은 지구 위의 모든 자오선과 같은 각도로 만나는 곡선으로, 선박이 일정한 침로로 항해하면 그 항적이 항정선이 된다.')+' '+MK('why','자오선은 적도에서 간격이 가장 넓고 극으로 갈수록 좁아지므로, 동서남북이 아닌 일정한 방향을 유지하면 나선형 곡선을 그리며 점차 극에 가까워진다.')+' '+MK('cls','적도, 거등권, 자오선도 항정선이다.')+' '+MK('def','동서거는 두 지점의 위도가 같을 때 두 자오선 사이의 거리를 해리로 나타낸 것이며, 위도가 다르면 항정선을 무수한 자오선으로 잘게 나눈 거등권 호들의 합이다.')+' '+MK('use','항법 계산에서 동서거는 항행거리의 동서 성분으로, 변위 l = D cos C, 동서거 p = D sin C이며 같은 위도에서는 p = DLo cos L이다.')+' '+MK('vs','점장도에서는 항정선이 직선으로 그려져 침로를 바로 잴 수 있지만, 최단거리는 대권이다.'),
+ memo:'항정선 = 침로 고정 길. 동서거 = 그 길의 옆(동서) 성분, 해리.',
+ trap:'동서거(해리)와 변경(경도 차, 분)은 다르다: p = DLo × cos L.',
+ sup:'동서거는 족보 정리본 빨강. "두 지점 위도가 같을 때 / 다를 때" 두 경우를 모두 쓰면 완성.',
+ src:[['교재 p.10 · (9) 항정선','지구 위의 모든 자오선과 같은 각도로 만나는 곡선을 항정선(Rhumb line)이라고 한다.'],['교재 p.10 · (10) 동서거','두 지점의 위도가 같을 때 그 두 지점의 자오선 사이의 거리를 해리(Nautical mile, Sea mile)로 나타낸 것을 동서거(Departure, p)라 한다.']],
+ lec:[['9/21 66:36','항정선 = 모든 자오선과 같은 각으로 만나는 곡선, 항상 일정한 방향'],['9/21 70:19','동서거 정의'],['9/23 05:12','동서거 p는 해리 단위'],['9/23 10:36','중분위도항법에서 p 계산과 해리 단위가 핵심']]},
+'N-07':{
+ one:'진북 → (편차) → 자북 → (자차) → 나북. 컴퍼스 오차 = 편차 + 자차',
+ kw:[['def','편차 Var = 진자오선 ~ 자기자오선, 장소와 시간에 따라 변함'],['def','자차 Dev = 자기자오선 ~ 나침반 남북선, 선체 철, 전기장비 탓'],['why','컴퍼스 오차 = 편차 + 자차 (같은 부호 합, 다른 부호 큰 값 − 작은 값)'],['cls','E = 북이 오른쪽(편동, +), W = 왼쪽(편서, −)'],['use','산정: 연안 = 중시선(Transit), 대양 = 천체 방위각 → 매 당직 기록']],
+ short:MK('def','컴퍼스 오차(Compass error)는 선내 컴퍼스의 남북선이 진자오선과 이루는 각으로,')+' '+MK('why','진북과 자북의 차인 편차와 자북과 나북의 차인 자차를 합한 값이다.'),
+ long:MK('def','지구는 거대한 자석이며 자극은 지축과 약 11.5° 기울어 있고 일변화, 연변화, 영년변화를 하므로, 진자오선과 자기자오선이 이루는 교각인 편차(Variation)는 장소에 따라 다르고 같은 장소라도 시간에 따라 변한다.')+' '+MK('cls','자북이 진북의 오른쪽에 있으면 편동편차, 왼쪽이면 편서편차이며, 해도의 나침도에 편차와 연변화량이 적혀 있다.')+' '+MK('def','선박은 철로 만들어져 선체가 약한 자석이 되고 전기, 전자장비도 영향을 주므로, 나침반 남북선이 자기자오선과 어긋난 각을 자차(Deviation)라 한다.')+' '+MK('why','자차는 선수방향, 위도의 큰 변화, 시일 경과, 철기 이동과 수리, 전기제품 신설, 오래 정박, 일정 침로 장기 항해, 선체 충격, 화물 변화, 선체 경사, 화재나 낙뢰 때 변하므로 측정해 자차표나 자차곡선을 선교에 비치한다.')+' '+MK('def','선내 컴퍼스 남북선이 진자오선과 이루는 교각이 컴퍼스 오차로, 나침반이면 편차와 자차의 합이며 부호가 같으면 더하고 다르면 큰 쪽에서 작은 쪽을 빼 큰 쪽 부호를 붙인다.')+' '+MK('use','항내, 연안에서는 지형지물 특히 중시선(Transit)의 해도 방위와 컴퍼스 방위를 비교하고, 대양에서는 천체 방위각(일출몰 방위각)을 측정해 구하며, 항해사는 매 당직 자차와 편차를 확인하고 기록한다.')+' '+MK('vs','자이로 컴퍼스는 지자기와 선체 자기의 영향을 받지 않지만 기계적인 자이로 오차(GE)가 생길 수 있다.'),
+ memo:'T → (Var) → M → (Dev) → C. "CE = Var + Dev". 진 = 나 + CE (E는 더하고 W는 뺌).',
+ trap:'편차는 지구 탓(장소, 연도), 자차는 배 탓(선체 자기). 둘을 바꿔 쓰면 0점.',
+ sup:'예: 편차 7°W, 자차 2°E → 부호 다름 → 7 − 2 = 5, 큰 쪽 W → CE 5°W. 나침방위 095°면 진방위 = 095° − 5° = 090°.',
+ src:[['교재 p.11 · (2) 편차','어느 지점을 지나는 자기자오선과 이 지점을 지나는 진자오선이 이루는 교각을 편차(Variation, Var)라 한다.'],['교재 p.12 · (4) 컴퍼스 오차','선내 컴퍼스의 남북선이 진자오선과 이루는 교각을 컴퍼스 오차(Compass error, CE)라고 한다. 선내 컴퍼스가 나침반인 경우에는 자차와 편차의 합이 컴퍼스 오차가 된다.'],['교재 p.13','항내 또는 연안 항해 중에는 지형지물 특히 중시선(Range lines)을 이용하거나, 대양 항해 시에는 천체의 방위각을 측정하고 비교하는 방법을 이용한다.']],
+ lec:[['9/23 13:42','나침반은 방향이 아니라 자북을 찾아주는 장치'],['9/28 20:56','해도에서 그 지역의 편차와 연변화량 확인'],['9/28 24:47','컴파스 에러 = 편차 + 자차'],['9/28 37:17','부호를 외우기보다 진북 기준 동, 서로 기울었는지 먼저 판단'],['9/28 41:07','"질문의 의도 알겠지?" — 계산 출제 가능성'],['9/30 07:15','자차 산정은 당직이 끝날 때마다 로그북에 기록']]},
+'N-08':{
+ one:'방위 = 목표를 보는 각(북 000° 시계방향), 침로 = 배가 가려는 각. 기준이 진, 자, 나 중 무엇이냐로 이름이 바뀜',
+ kw:[['def','방위 = 기준선과 관측자, 목표를 지나는 대권의 각, 000~360° 세 자리'],['cls','진방위, 자침방위, 나침방위, 상대방위(선수 기준)'],['cls','침로 4종: 시침로(진자오선 ~ 선수미선), 자침로, 나침로, 진침로(진자오선 ~ 항적)'],['why','풍압차(바람), 유압차(해조류) → 항적 ≠ 선수미선'],['vs','침로 = 방향만 ↔ 항로(Track) = 방향 + 거리 ↔ 항적 = 실제 자취']],
+ short:MK('def','방위(Bearing)는 기준선과 관측자, 목표를 지나는 대권이 이루는 각을 북 000°부터 시계방향 360°로 나타낸 것이고,')+' '+MK('def','침로(Course)는 선박이 조타하려는 방향으로 기준 자오선에 따라 진침로, 자침로, 나침로로 나뉜다.'),
+ long:MK('def','방위는 지표면에서 기준선과 관측자 및 목표를 지나는 대권이 이루는 각을 북을 000°로 하여 시계방향으로 360°까지 나타낸 것이며, 북 또는 남에서 동, 서로 90°나 180°까지 잰 것을 방위각이라 한다.')+' '+MK('cls','기준선에 따라 진자오선 기준 진방위, 자기자오선 기준 자침방위, 나침반 남북선 기준 나침방위로 나누며, 선수를 000°로 하여 시계방향으로 잰 것을 상대방위라 한다.')+' '+MK('cls','표시법은 3자리 360°식, N 155°E 같은 180°식, 90°식, 1 point = 11°15′인 포인트식이 있다.')+' '+MK('def','침로는 선박을 조타하고자 하는 방향 또는 조타되고 있는 방향으로, 보통 해류, 조류가 없다고 가정한 대수침로를 말하며 지면에 대한 것은 대지침로(COG)이다.')+' '+MK('cls','기준 자오선에 따라 진자오선과 선수미선의 각인 시침로, 자기자오선과 선수미선의 각인 자침로, 나침반 남북선과 선수미선의 각인 나침로, 진자오선과 항적의 각인 진침로로 나눈다.')+' '+MK('why','바람에 밀려 항적과 선수미선이 이루는 각이 풍압차(Leeway), 해조류 때문이면 유압차이며, 외력이 없으면 시침로와 진침로가 같다.')+' '+MK('vs','항로(Track)는 예정된 이동 방향으로 방향과 거리를 함께 뜻하고, 항적은 실제로 지나온 자취이다.'),
+ memo:'방위 = 보는 각, 침로 = 가는 각. 시침로는 선수미선, 진침로는 항적.',
+ trap:'시침로와 진침로는 외력(바람, 조류)이 없을 때만 같다. 침로(방향)와 항로(방향 + 거리)도 구분.',
+ sup:'침로 4종 표는 족보 정리본 빨강. 표로 그려 쓰면 채점자가 한눈에 봄.',
+ src:[['교재 p.13 · (5) 방위와 방위각','지표면에서 기준선과 관측자와 목표를 지나는 대권이 이루는 각을 북을 000°로 하여 시계방향으로 360°까지 각도로 표현한 것을 방위(Bearing, Brg)라고 한다.'],['교재 p.14 · (6) 침로','침로(Course, Co)란 선박을 조타하고자 하는 방향 또는 선박이 조타되고 있는 방향이며, 북을 000°로 하여 시계방향으로 360°까지 각도로 표현한다.'],['교재 p.16 · (9) 풍압차 및 유압차','선박이 항행할 때 바람 때문에 떠밀려 그 항적이 선수미선과 이루는 교각을 풍압차(Leeway)라고 한다.']],
+ lec:[['9/30 09:08','방위 = 기준선(자오선)과 목표를 잇는 대권의 각'],['9/30 20:39','침로 = 선박이 향해야 할, 또는 가고 있는 방향'],['9/30 24:17','진침로 = 자차와 편차를 모두 적용한 진북 기준 침로'],['9/30 32:58','항로 = 방향과 거리를 모두 포함'],['9/30 40:19','방향과 거리 용어를 헷갈리면 안 됨']]},
+'N-09':{
+ one:'해리 = 위도 1′의 자오선 길이(국제 1,852m), 노트 = 1시간에 1해리',
+ kw:[['def','해리 = 자오선 곡률원에서 중심각 1′에 대한 호 = 지리위도 1′의 자오선 길이'],['why','타원체 → 곡률이 위도마다 다름 → 적도 약 1,843m ~ 극 약 1,861m'],['use','국제해리 1,852m = 1929 국제수로국, 위도 45° 값'],['vs','지리리 1,855.4m(적도 1′, 일정) ↔ 육리 1,609.3m'],['def','노트 = 1시간에 1해리, 핸드 로그 매듭에서 유래']],
+ short:MK('def','해리(Nautical mile)는 자오선 곡률원에서 위도 1′에 대한 호의 길이로 국제적으로 1,852m로 정했고,')+' '+MK('def','노트(Knot)는 1시간에 1해리를 가는 속력이다.'),
+ long:MK('def','해리는 지구 표면의 임의 점을 지나는 자오선의 곡률원에서 중심각 1′에 대한 호의 길이로, 지리위도의 차가 1′인 두 지점 사이 자오선의 길이와 같다.')+' '+MK('why','지구는 극 쪽이 납작한 타원체여서 곡률반지름이 위도마다 다르므로 해리는 적도 약 1,843m에서 극 약 1,861m로 고위도일수록 길어진다.')+' '+MK('use','1929년 국제수로국은 위도 45°에서의 값인 1,852m를 1해리로 정해 권장했고, 우리나라를 포함한 대부분 국가가 이를 국제해리로 쓴다.')+' '+MK('vs','지구 중심각 1′에 대한 적도 위 호의 길이인 지리리(Geographical mile)는 1,855.4m로 일정하지만 지금은 거의 쓰지 않고, 영국, 미국의 육리(Statute mile)는 1,609.3m로 자연의 어떤 치수와도 관계가 없다.')+' '+MK('def','노트는 선박의 속력 단위로 1시간에 1해리를 항해하는 속력이며, 핸드 로그 줄에 묶은 매듭(Knot)에서 유래했다.')+' '+MK('use','자전축(지축)이 지극과 자오선을 정하고, 자오선 위 위도 1′가 1해리, 1시간에 1해리가 1노트이므로 지구의 모양에서 거리와 속력 단위가 함께 나온다.'),
+ memo:'위도 1′ = 1해리 = 1,852m(45°). 1노트 = 1시간에 1해리. 지리리 = 적도 1′(1,855.4m).',
+ trap:'해리는 고위도에서 더 길다 — 극 쪽이 평평해 곡률반지름이 크기 때문. 지리리(적도)와 해리(자오선)를 바꾸지 말 것.',
+ sup:'연도 미상 중간 "자전축과 속력의 단위 노트를 연계하여 설명" — 지축 → 자오선 → 위도 1′ → 해리 → 노트 사슬로 답.',
+ src:[['교재 p.18 · (1) 해리','지구 표면에서 임의점을 지나는 자오선의 곡률원에 있어서 그 중심각 1′에 대한 곡률원의 호 또는 자오선의 길이를 해리(Sea mile, Nautical mile)라고 한다.'],['교재 p.18','이 식에 의하면 1해리의 길이 즉 지리위도 1′에 대한 자오선의 길이는 위도(L)에 따라 달라지며, 고위도로 갈수록 길어진다.'],['교재 p.19 · (3) 노트','선박의 속력을 나타내는 단위이며 1노트(Knot, Kn or Kt)는 1시간에 1해리를 항해하는 속력이다.']],
+ lec:[['10/07 13:08','1노티컬 마일 = 1852m'],['10/07 18:34','적도보다 극지방의 1노티컬 마일이 더 김'],['10/07 22:24','1노트 = 1시간에 1노티컬 마일'],['10/07 19:28','해리의 정의(곡률, 1852m, 45°)와 노트 중점 학습'],['9/21 26:43','1노티컬 마일 = 자오선 호 1분에 해당하는 거리']]},
+'N-10':{
+ one:'조석 = 달, 태양의 기조력으로 해면이 하루 1~2번 오르내림. 삭망 = 대조, 상하현 = 소조',
+ kw:[['def','조석 = 달, 태양, 지구 운동에 의한 해면의 주기적 승강'],['why','기조력 = 만유인력 + 공전 원심력 → 달 쪽, 반대쪽 동시 고조'],['why','고조 간격 약 12시간 25분, 하루 약 50분씩 늦어짐'],['cls','대조(삭, 망 후 1~3일, 최대) ↔ 소조(상현, 하현 후 1~3일, 최소)'],['use','월조간격, 일조부등, 조석표로 입출항 판단']],
+ short:MK('def','조석(Tide)은 달과 태양의 기조력으로 해면이 하루 한두 번 주기적으로 오르내리는 현상이며,')+' '+MK('cls','삭, 망 무렵 조차가 큰 대조와 상현, 하현 무렵 작은 소조가 생긴다.'),
+ long:MK('def','조석은 달과 태양, 그리고 지구의 운동으로 생기는 해면의 완만한 주기적 승강 운동으로, 보통 반일 또는 1일 주기이지만 수일, 반년, 1년 주기의 장주기 변화도 있다.')+' '+MK('cls','천체의 인력에 의한 규칙적인 것을 천문조석, 기압, 바람에 의한 것을 기상조석이라 한다.')+' '+MK('why','기조력은 지구와 천체의 만유인력과 공통 질량중심에 대한 공전으로 생기는 원심력이 지표에서 다르게 합성된 힘으로, 달의 직하점과 그 반대쪽에서 위로 작용해 두 곳에 동시에 고조가 생긴다.')+' '+MK('why','고조는 약 12시간 25분 간격으로 오고, 달이 지구 자전 방향으로 공전하므로 하루 약 50분씩 늦어진다.')+' '+MK('cls','삭과 망 후 1~3일에는 태양과 달이 일직선이 되어 조차가 최대인 대조, 상현과 하현 후 1~3일에는 직각이 되어 조차가 최소인 소조가 된다.')+' '+MK('cls','연이은 두 고조나 저조의 높이와 간격이 다른 현상을 일조부등이라 하며, 달의 적위가 크면 커지는 회귀조, 작을 때의 분점조가 있고, 일조부등이 매우 크면 1일1회조가 된다.')+' '+MK('use','달이 자오선을 통과한 뒤 고조가 될 때까지의 시간을 고조간격, 저조까지를 저조간격, 합쳐 월조간격이라 하며, 조석표로 입출항 시 수심과 조류를 판단한다.'),
+ memo:'삭망 = 대조(Spring, 크다), 상하현 = 소조(Neap, 작다). 하루 50분 늦게.',
+ trap:'Spring tide는 "봄 조석"이 아니다. 삭망 대조. 또 고조는 달 쪽 한 곳이 아니라 반대쪽에도 동시에 생김.',
+ sup:'올해 중간에 Tide가 나왔으므로 기말에는 대조, 소조, 월조간격, 조석표 활용처럼 한 단계 깊게 나올 수 있음.',
+ src:[['교재 p.19 · 1.3.4 조석에 관한 용어','조석(Tide)이란 달과 태양 그리고 지구의 운동으로 발생하는 해면의 완만한 주기적인 승강 운동을 말하며, 일반적으로 주기는 규칙적이어서 1/2일 또는 1일의 주기로 승강하지만 불규칙한 경우에는 수일, 반년 또는 1년을 주기로 하는 장주기 변화도 있다.'],['교재 p.19 · (1) 기조력','주된 원인은 지구와 천체(주로 달과 태양) 간의 만유인력과 지구와 천체의 공통 질량 중심에 대한 공전으로 발생하는 원심력이 지구 표면에서 각기 다르게 합성되어 발생하는 힘이다.'],['교재 p.20 · (5) 대조 및 소조','삭(New moon)과 망(Full moon)후 1~3일에 조차가 최대가 되었을 때를 대조(Spring tide)라 한다.']],
+ lec:[['10/07 29:04','달과 가까운 쪽과 반대쪽 모두 만조'],['10/07 30:56','하루 약 50분씩 늦어지는 이유 = 달 공전 방향이 자전 방향과 같음'],['10/07 40:15','삭, 망 때 조차 최대 / 상현, 하현 때 작음 — 출제 가능성 높음'],['10/14 02:55','만조 간격 약 12시간 25분'],['10/14 18:34','회귀조, 분점조']]},
+'N-11':{
+ one:'조석 = 위아래(높이), 조류 = 옆으로(흐름). 창 = 들어옴(밀물), 낙 = 빠짐(썰물)',
+ kw:[['cls','높이: 고조(만조), 저조(간조), 정조, 조고, 조위, 조차'],['def','창조(밀물, Flood tide) = 저조 → 고조, 낙조(썰물, Ebb tide) = 고조 → 저조'],['def','조류 = 조석에 의한 수평 주기 운동, 흘러가는 방향(유향), 노트'],['cls','창조류, 낙조류(최강 흐름), 게류(멈춤), 잔차류, 반류, 와류'],['vs','조류(주기, 왕복) ↔ 해류(1년 내내 같은 방향)']],
+ short:MK('def','창조(Flood tide, 밀물)는 저조에서 고조까지 해면이 오르는 상태, 낙조(Ebb tide, 썰물)는 내려가는 상태이며,')+' '+MK('def','그때 가장 센 수평 흐름이 창조류, 낙조류이고 흐름이 거의 멎은 때가 게류이다.'),
+ long:MK('cls','임의 시점에 기준면에서 해수면까지의 높이를 조고라 하며, 해면이 가장 높은 상태를 고조(만조), 가장 낮은 상태를 저조(간조), 고조나 저조 때 승강이 순간 멈춘 상태를 정조라 한다.')+' '+MK('cls','고조와 저조의 높이 차를 조차, 장기간 평균한 것을 평균조차라 하며, 조위는 오랜 관측으로 통계 처리한 수면 높이이다.')+' '+MK('def','저조에서 고조까지 해수면이 오르는 조석을 밀물 또는 창조(Flood tide), 고조에서 저조까지 내리는 조석을 썰물 또는 낙조(Ebb tide)라 한다.')+' '+MK('def','조석에 의한 해수의 수평 방향 주기 운동이 조류로, 흘러가는 방향(유향)과 노트로 나타낸다.')+' '+MK('cls','밀물 중 유속이 가장 센 조류를 창조류, 썰물 중 가장 센 조류를 낙조류, 전류 무렵 조류가 거의 없어진 상태를 게류라 하며, 협수도의 와류, 암초 위의 급류, 돌출부 그늘의 반류, 지형과 마찰로 남는 잔차류가 있다.')+' '+MK('vs','조류 외에 1년 내내 거의 같은 방향으로 흐르는 것을 해류라 한다.')+' '+MK('use','해도에서는 꼬리 달린 화살표가 창조류, 꼬리 없는 화살표가 낙조류, 물결 화살표가 해류이며, 해도 수심에 조고를 더해 실제 수심을 구한다.'),
+ memo:'조석 = 높이, 조류 = 흐름. 창(들어옴) 낙(빠짐). 흐름 멈춤 = 게류, 높이 멈춤 = 정조.',
+ trap:'조류는 "흘러가는" 방향, 바람은 "불어오는" 방향 — 기준이 반대. 정조(높이 정지)와 게류(흐름 정지)도 구분.',
+ sup:'2017 flood & ebb tide, 2023 Tidal level, Flood tide — 영어, 한글 둘 다 써야 함.',
+ src:[['교재 p.20 · (3) 밀물과 썰물','저조에서 고조까지의 해수면 상승상태의 조석을 밀물 또는 창조(Flood tide)라고 하며, 고조에서 저조까지의 해수면 하강상태의 조석을 썰물 또는 낙조(Ebb tide)라고 한다.'],['교재 p.22 · (9) 창조류, 낙조류','밀물 중에 유속이 최강이 되는 방향의 조류를 창조류(Flood Current)라 하고 썰물 중에 유속이 최강이 되는 방향의 조류를 낙조류(Ebb Current)라 한다.']],
+ lec:[['10/14 07:21','고조(High water), 저조(Low water)'],['10/14 08:17','창조, 낙조 — 영어, 한글 용어 모두 구분하도록 강조'],['10/14 09:14','조차 = 고조와 저조의 높이 차'],['10/14 20:26','창조류는 항구 안쪽으로, 낙조류는 바깥으로'],['10/14 41:04','조석 용어와 조류 용어를 정확히']]},
+'N-12':{
+ one:'항로표지 = 선박 밖에 둔 길잡이. 형식(고정, 부유) × 수단(형상, 광파, 음파, 전파, 특수신호)',
+ kw:[['def','항로표지 = 등광, 형상, 색채, 음향, 전파로 지표가 되는 인공 시설'],['why','목적 4: 위치 파악, 항로 기준, 위험 경고, 항로 정보'],['cls','형식: 고정(등대, 입표) ↔ 부유(부표, 등부표, 등선)'],['cls','수단 5: 형상(주간), 광파(야간), 음파(시계 불량), 전파(레이콘, DGPS), 특수신호(AIS, 조류)'],['use','GPS만 믿지 말고 표지로 확인 (고속도로 표지판)']],
+ short:MK('def','항로표지(Aids to Navigation)는 등광, 형상, 색채, 음향, 전파 등으로 선박에 지표가 되는 인공 시설로,')+' '+MK('cls','설치 형식에 따라 고정, 부유 표지, 수단에 따라 형상, 광파, 음파, 전파, 특수신호표지로 나눈다.'),
+ long:MK('def','항로표지는 등광, 형상, 색채, 음향, 전파 등을 수단으로 주변 해역을 항해하는 선박에게 지표가 되는 인공 시설로, 위치와 항로를 결정할 기준점이 되고 위험물이나 장애물을 경고한다.')+' '+MK('cls','설치 형식에 따라 위치가 변하지 않는 고정 항로표지(등대, 등표, 입표)와 침추나 닻에 계류되어 떠 있는 부유 항로표지(부표, 등부표, 등선)로 나누며, 부유표지는 연결고리 길이만큼 돌아다녀 위치 오차가 생긴다.')+' '+MK('cls','수단에 따라 점등 없이 주간에 형상과 색으로 식별하는 형상표지(입표, 부표, 도표, 교량표), 주로 야간에 등광으로 알리는 광파표지(등대, 등주, 등표, 등부표, 도등, 지향등), 시계 불량 때 음향으로 알리는 음파표지, 전파의 직진성, 등속성, 반사성을 쓰는 전파표지(DGPS, 레이더 반사기, 레이콘), 기상과 조류, AIS 정보를 주는 특수신호표지로 나눈다.')+' '+MK('vs','등대는 탑 모양으로 멀리까지 비추고, 등주는 기둥 모양으로 항내에서 주로 부동등을 쓴다.')+' '+MK('use','위성항법 시대에도 연안과 입출항에서는 항로표지로 위치를 확인한다.'),
+ memo:'형식 2(고정, 부유) × 수단 5(형, 광, 음, 전, 특). 등대 = 탑, 등주 = 기둥.',
+ trap:'Navigational aid(선박에 싣는 해도, 계기)와 Aids to Navigation(선박 밖 시설)은 다르다. 레이콘(응답)과 레이더 반사기(되돌림)도 구분.',
+ sup:'세부 카드 7개(2-01 ~ 2-07)에 각 표지의 자세한 답안이 있음.',
+ src:[['교재 p.26 · 제2장','항로표지(Aids to Navigation)는 등광, 형상, 색채, 음향, 전파 등을 수단으로 주변 해역을 항해하는 선박에게 지표가 되는 인공 시설이다.']],
+ lec:[['10/19 07:47','항로표지 4가지 목적'],['10/19 14:56','항로표지 6가지 분류'],['10/19 08:46','고속도로 표지판 비유'],['10/19 27:28','등질 식별이 제일 중요']]},
+'N-13':{
+ one:'등화로 길을 알리는 방법: 비추는 범위(명호, 분호), 두 등의 겹침(도등), 한 등의 색(지향등), 다리 아래(교량등)',
+ kw:[['def','명호 = 비추는 범위, 암호 = 가려진 범위, 분호 = 명호 안 위험구역만 유색(홍)'],['def','도등 = 높이 다른 두 등이 겹쳐 보이면 항로 중앙 (후등 = 먼 등, 높음)'],['def','지향등 = 한 등의 색 구간: 백 안전, 녹 좌현 측, 홍 우현 측'],['cls','교량등(지역 B): 좌측단 녹, 우측단 홍, 중앙 백, 교각 황'],['use','목포대교 통과: 중앙등(백) 사이로, 높이는 약최고고조면 기준 → 조차, 조시 확인']],
+ short:MK('def','명호는 등광이 비추는 범위, 분호는 그 안의 위험구역만 유색등으로 비추는 범위이고,')+' '+MK('cls','도등은 두 등의 겹침, 지향등은 한 등의 색 구간, 교량등은 다리 아래 항로의 양 끝과 중앙을 색으로 알린다.'),
+ long:MK('def','등광이 해면을 비추는 부분을 명호, 장애물로 가려지거나 일부러 차단한 부분을 암호, 명호 안에 암초가 있을 때 그 부분만 주로 홍색 유색등으로 비추는 것을 분호라 하며, 방위는 선박에서 등대를 본 방위로 적는다.')+' '+MK('def','도등은 같은 수직면에 높이가 다른 두 등을 두어, 먼 쪽의 높은 후등과 가까운 쪽의 낮은 전등이 일직선으로 겹쳐 보이면 항로 중앙에 있음을 알리는 표지이고, 등이 없는 것은 도표이다.')+' '+MK('def','지향등은 한 등의 색 구간으로 진로를 알리며, 백색 구간은 안전 수로, 녹색은 항로의 좌현 측, 홍색은 우현 측이다.')+' '+MK('cls','교량표지는 주간의 교량표와 야간의 교량등으로, 지역 B에서 좌측단등은 녹, 우측단등은 홍, 중앙등은 백, 교각등은 황색이다.')+' '+MK('use','목포대교처럼 다리 아래를 지날 때는 중앙표, 중앙등 사이로 가고, 다리 높이는 약최고고조면 기준이므로 배 높이가 더 크면 조차와 조시를 확인해 물이 낮을 때 지난다.'),
+ memo:'분호 = 위험만 빨강. 도등 = 두 등 겹침, 지향등 = 한 등 색. 교량: 녹 왼쪽, 홍 오른쪽, 백 가운데, 황 교각.',
+ trap:'지향등 색은 교재 기준(녹 = 좌현 측, 홍 = 우현 측). 측방표지와 같은 지역 B 원칙(들어갈 때 오른쪽이 홍)과 맞춰 기억.',
+ sup:'출제 전례: "목포대교 아래를 지나는 선박을 위한 항로표지를 그림으로 설명하시오". 그림 탭의 교량 그림을 그대로 그려 볼 것.',
+ src:[['교재 p.33 · 10) 교량등','교량등(Bridge lights)은 선박이 통항하는 수로를 가로지르는 교량 하부의 가항수역, 항로의 중앙 및 교각의 존재를 나타내기 위해 교량이나 교각에 설치하는 등화이다.'],['교재 p.29 · 4) 교량표','선박이 교량을 안전하게 통과할 수 있는 항로의 끝을 나타내는 좌측단표 및 우측단표와 통항 가능 수역의 중앙부를 나타내는 중앙표로 구성된다.'],['교재 p.43 · 2.3.3 명호와 암호','등광이 해면을 비춰 주는 부분을 명호(Illuminated arc)라고 하고, 장애물에 의해 등광이 차단되거나 혹은 임의로 등광을 차단한 부분을 암호라고 한다.']],
+ lec:[['12/09 07:35','목포대교 54m, 배 55m → 못 지나감 → 조차, 조시 확인 → 물이 낮을 때 통과'],['10/19','명호, 암호, 분호'],['11/02','도등, 지향등']]},
+'N-14':{
+ one:'IALA = 부표 규칙의 국제 통일. 측방, 방위, 고립장애, 안전수역, 특수, 새 위험물 — 한국은 지역 B',
+ kw:[['def','IALA 해상부표식 = 부표, 입표의 형태, 색, 등화를 국제 통일 (1980)'],['cls','측방, 방위, 고립장애, 안전수역, 특수, 새 위험물표지'],['why','측방표지 홍색 위치만 합의 못함 → 지역 A(좌 홍), B(우 홍, 한국)'],['cls','방위표지: 이름 쪽으로 통과, 두표 ▲▲ ▼▼, Q 연속, 3, 6, 9'],['use','외국 입항 시 지역 확인, 우선항로표지 Fl(2+1)']],
+ short:MK('def','IALA 해상부표식은 부표와 입표의 형태, 색깔, 등화를 국제적으로 통일한 체계로,')+' '+MK('cls','측방, 방위, 고립장애, 안전수역, 특수, 새 위험물표지가 있으며 측방표지 색에 따라 지역 A, B로 나뉜다(한국은 B).'),
+ long:MK('def','IALA 해상부표식은 국제항로표지협회가 1980년 부표와 입표의 형태, 색깔, 두표, 등화를 국제적으로 통일한 체계이다.')+' '+MK('why','측방표지의 홍색 위치만 합의되지 않아 좌현을 홍색으로 하는 지역 A(유럽, 호주, 아프리카, 동남아)와 우현을 홍색으로 하는 지역 B(한국, 일본, 필리핀, 미주)로 나뉜다.')+' '+MK('cls','측방표지는 관습적 방향(바다에서 항구로) 기준 항로의 좌현, 우현을 나타내며 지역 B에서 좌현은 녹색 원통형, 우현은 홍색 원뿔형이고, 분기점의 우선항로표지는 Fl(2+1)을 쓴다.')+' '+MK('cls','방위표지는 위험물 기준 안전한 방위 쪽에 세워 이름 쪽으로 통과하게 하며, 흑황 도색과 원뿔 두표 2개(북 ▲▲, 남 ▼▼)를 쓰고 등화는 북 Q 연속, 동 3회, 남 6회 + LFl, 서 9회로 시계 문자판과 같다.')+' '+MK('cls','고립장애표지는 위험물 바로 위(흑홍 띠, 흑구 2개, Fl(2)), 안전수역표지는 주변 모두 가항(홍백 세로줄, 적구 1개), 특수표지는 특정 구역과 시설(황색), 새 위험물표지는 해도에 없는 새 위험(청황 세로줄, 황 십자)을 나타내며 이 넷은 지역 A, B가 같다.')+' '+MK('use','외국 항구에 들어갈 때는 그 나라가 어느 지역인지 먼저 확인한다.'),
+ memo:'B = 한국, 들어갈 때 오른쪽이 빨강. 방위 = 이름 쪽으로, 3, 6, 9 = 시계.',
+ trap:'고립장애는 위험물 "바로 위", 방위표지는 위험물 "옆". 조종불능선 흑구 2개와 혼동 주의.',
+ sup:'2017 중간 "IALA 해상부표식 6가지" — 여섯 이름을 순서대로 + 지역 A, B 한 줄이면 기본 점수.',
+ src:[['교재 p.50 · 2.4 IALA 해상부표식','1980년 11월 국제항로표지협회에서는 당사국이 지역을 기준으로 좌측을 홍색(지역 A) 또는 우측을 홍색(지역 B)으로 선택하여 사용할 수 있도록 하였다.']],
+ lec:[['11/02 22:55','부표 6가지 종류 암기'],['11/02 39:53','우선항로표지 야간 등화 2 + 1'],['11/02 52:58','방위표지 4종 — 두표 방향, 점멸 횟수'],['11/02 31:35','한국 vs 유럽 측방표지 색 차이'],['11/02 76:32','"암기가 아니라 이해해야 한다"']]},
+'N-15':{
+ one:'도법 = 둥근 지구를 평면에 옮기는 방법. 왜곡은 필연 → 목적에 맞는 성질 하나를 지킴',
+ kw:[['def','도법 = 지구 경위선을 일정 축척으로 평면에 나타내는 방법'],['why','구면 → 평면 = 왜곡 필연, 각, 거리, 면적을 동시에 지킬 수 없음'],['cls','투영면: 원통(점장도), 평면(대권도), 원뿔 / 성질: 정각, 정적, 정거'],['vs','점장도 = 각 정확, 고위도 면적 확대 ↔ 몰바이데 = 면적 정확'],['use','항해용 = 점장도, 대권 계획 = 대권도, 항박도 = 평면도']],
+ short:MK('def','도법(Map projection)은 지구 표면의 경위선을 일정한 축척으로 평면에 나타내는 방법으로,')+' '+MK('why','둥근 지구를 펴면 왜곡이 생기므로 점장도(각), 정적도법(면적)처럼 목적에 맞는 성질만 골라 지킨다.'),
+ long:MK('def','도법은 지구 표면의 경위선을 일정한 축척으로 평면 위에 나타내는 방법이다.')+' '+MK('why','구면인 지구를 평면에 펴면 왜곡이 반드시 생기며, 각, 거리, 면적, 모양을 동시에 정확하게 나타낼 수 없으므로 목적에 맞는 성질을 골라 만든다.')+' '+MK('cls','투영면에 따라 원통에 투영하는 점장도법, 지구 중심에서 접평면에 투영하는 대권도법(심사도법), 원뿔도법이 있고, 지키는 성질에 따라 정각도법, 정적도법, 정거도법으로 나눈다.')+' '+MK('vs','점장도는 각과 모양이 정확해 항정선이 직선이지만 고위도 면적이 커지고, 몰바이데 같은 정적도법은 면적이 정확하지만 모양이 일그러진다.')+' '+MK('use','항해용 해도는 대부분 점장도, 대권 항로 계획은 대권도, 좁은 항박도는 평면도를 쓴다.'),
+ memo:'원통 = 점장(각), 평면 = 대권도(대권 직선), 원뿔. 왜곡은 필연.',
+ trap:'"정확한 도법"은 없다 — 지키는 성질이 다를 뿐. 점장도에서 그린란드가 커 보이는 것이 대표 예.',
+ sup:'9/7 강의: 프로젝션 = 구에 불을 비춰 평면 종이에 생긴 그림자를 따라 그리는 것.',
+ src:[['교재 p.65 · 3.1 도법','지구 표면의 경위도선을 일정한 축척으로 평면 위에 나타내는 방법을 도법이라 한다.']],
+ lec:[['9/07','프로젝션 = 구면에 불빛을 비춰 평면 종이에 생긴 그림자를 따라 그림'],['9/07','메르카토르: 적도는 정확, 극으로 갈수록 길어짐 — 항해 실무에 적합, 면적 왜곡'],['9/07 42:45','메르카토르, 점장도, 프로젝션, 대권도 정의와 특징 숙지'],['11/30','도법, 해도 분류 복습']]},
+'N-16':{
+ one:'해도 5종: 총도 → 항양도 → 항해도 → 해안도 → 항박도 (분모가 작을수록 대축척 = 좁고 자세)',
+ kw:[['cls','총도 1/400만↓, 항양도 1/100만↓, 항해도 1/30만↓, 해안도 1/3만↓, 항박도 1/3만↑'],['def','축척 = 실제 거리와 해도 거리의 비, 분자 1인 분수'],['vs','대축척(분모 작음, 좁고 자세) ↔ 소축척(분모 큼, 넓고 대략)'],['why','점장도는 위도마다 축척이 다름 → 지정 위도 축척'],['use','최신, 개보 완료, 가장 큰 축척 해도 사용 / 전자해도(ENC)는 ECDIS에']],
+ short:MK('cls','항해용 해도는 축척에 따라 총도, 항양도, 항해도, 해안도, 항박도로 나누며,')+' '+MK('vs','분모가 작은 대축척일수록 좁은 구역을 자세히 나타낸다.'),
+ long:MK('cls','항해용 해도는 축척과 목적에 따라 항해 계획용 총도(1/400만 이하), 장거리 항해용 항양도(1/100만 이하), 육지를 멀리 보며 쓰는 항해도(1/30만 이하), 연안용 해안도(1/3만 이하), 항만용 항박도(1/3만 이상)로 나눈다.')+' '+MK('def','축척은 실제 거리와 해도 위 거리의 비로 분자가 1인 분수로 나타낸다.')+' '+MK('vs','분모가 작은 대축척은 좁은 구역을 자세히, 분모가 큰 소축척은 넓은 구역을 대략 나타낸다.')+' '+MK('why','점장도는 위도마다 축척이 달라 지정된 위도의 축척을 적는다.')+' '+MK('use','해도는 가장 최근에 간행되고 완전히 개보된, 축척이 가장 큰 것을 쓰며, 전자해도(ENC)는 IHO S-57 표준으로 만든 공인 디지털 해도로 ECDIS에 표시한다.'),
+ memo:'4-1-30-3-3: 총 400만, 양 100만, 해 30만, 안 3만 이하, 박 3만 이상.',
+ trap:'대축척 = 분모 작음 (1/1만이 1/100만보다 대축척). 숫자가 크다고 대축척이 아님.',
+ sup:'',
+ src:[['교재 p.73 · 해도의 분류','항해용 해도는 축척과 사용 목적에 따라 총도, 항양도, 항해도, 해안도, 항박도로 분류한다.']],
+ lec:[['9/14 79:11','대축척과 소축척 혼동 주의 — 분수 크기로 판단'],['11/09','축척과 위도, 경도 원리'],['11/30','해도 분류 복습']]},
+'N-17':{
+ one:'해도도식 = 해도 기호와 약어의 규칙(INT 1, 해도 제001호). 기호를 보고 상황에 적용',
+ kw:[['def','해도도식 = 해도 기호, 약어, 표현 방법 규정 — 국제 INT 1, 한국 해도 제001호'],['cls','A~ 항목: 해도번호, 위치, 방위(나침도), 자연형상, 육상물표, 조석, 저질, 암초, 시설, 항로'],['vs','연안(육지에서 본) ↔ 해안(바다에서 본), 안벽(물 안 통함) ↔ 잔교(통함)'],['why','저질 머드 > 모래 > 암반 → 투묘 장소'],['use','실습 때 헷갈리면 해도도식에서 찾기 (12/2)']],
+ short:MK('def','해도도식은 해도에 쓰는 기호와 약어, 표현 방법을 정한 규정으로,')+' '+MK('cls','국제해도도식(INT 1)에 근거한 우리나라 해도 제001호에 위치, 나침도, 자연형상, 저질, 암초, 항로 등이 항목별로 실려 있다.'),
+ long:MK('def','해도도식은 해도 제작에 필요한 기호, 약어, 표현 방법을 규정한 것으로, 1982년 국제수로회의에서 정한 국제해도도식(INT 1)을 근거로 우리나라는 해도 제001호를 간행한다.')+' '+MK('cls','해도번호와 표제, 위치, 거리, 방위와 나침도, 자연형상과 안선, 육상물표, 조석과 조류, 해저 저질, 암초와 침선, 연근해 시설, 항로 등 항목별로 기호가 정리되어 있다.')+' '+MK('vs','육지에서 본 수륙 경계를 연안, 바다에서 본 것을 해안이라 하고, 해안을 따라 쌓아 밑으로 물이 통하지 않는 부두를 안벽, 직각으로 돌출해 밑으로 물이 통하는 부두를 잔교라 한다.')+' '+MK('why','나침도에는 진방위와 자침방위, 편차와 연변화가 함께 있고, 저질 기호(M 머드, S 모래, R 암반)로 앵커가 잘 잡히는 곳을 고른다.')+' '+MK('use','종이 해도와 전자해도 모두 같은 종류의 정보를 담으므로 기호를 아는 데 그치지 않고 항해 상황에 적용해야 한다.'),
+ memo:'나침도 = 바깥 진방위, 안쪽 자침방위 + 편차. 안벽은 막힘, 잔교는 뚫림.',
+ trap:'해도의 수심 공백은 "안전"이 아니라 "측심 안 함". 연안(Coast)과 해안(Shore)의 시점 차이.',
+ sup:'세부 카드: 3-12, S-A, S-B, S-E, S-J, S-M. 항만 시설 용어는 소용어 표에.',
+ src:[['교재 p.83 · 3.6 해도도식','해도도식은 해도의 제작에 필요한 기호, 약어 및 표현 방법을 규정한 것이다.']],
+ lec:[['11/30','해도도식과 해안선 읽기, 모르는 단어 정리 과제'],['12/02 17:29','실습 나가서 기호가 헷갈리면 해도도식에서 확인'],['12/09 06:35','기호를 아는 것만으로 부족 — 상황에 적용']]},
+'N-18':{
+ one:'항정선 항법 사다리: 평면 → 거등권 → 중분위도 → 점장위도 (모두 l = D cos C, p = D sin C에서 출발)',
+ kw:[['def','항정선항법 = 일정 침로(항정선)로 갈 때 침로, 항정, 변위, 변경 계산'],['cls','평면(좁은 구역), 거등권(같은 위도), 중분위도(평균 위도), 점장위도(점장변위)'],['why','p = DLo cos L (자오선이 극으로 모임)'],['vs','중분위도 = 근사(60°↓, 600해리↓) ↔ 점장위도 = 오차 없음'],['use','목포 → 독도 계산 (쪽지시험) — 기말은 개념과 조건']],
+ short:MK('def','항정선항법은 일정한 침로로 항정선을 따라 갈 때 침로, 항정과 변위, 변경을 구하는 항법으로,')+' '+MK('cls','평면항법, 거등권항법, 중분위도항법, 점장위도항법이 있다.'),
+ long:MK('def','항정선항법은 모든 자오선과 같은 각으로 만나는 항정선을 따라 일정한 침로로 항해할 때, 변위 l = D cos C, 동서거 p = D sin C의 기본 공식으로 침로와 항정, 도착 위치를 구한다.')+' '+MK('cls','평면항법은 좁은 구역을 평면 직각삼각형으로 보는 보조 계산법이고, 거등권항법은 같은 위도를 정동, 정서로 갈 때 p = DLo cos L을 쓴다.')+' '+MK('cls','중분위도항법은 두 위도의 평균인 중분위도에서의 거등권 길이를 동서거로 가정하며 중분위도 60° 이하, 600해리 이하에서 쓴다.')+' '+MK('vs','점장위도항법은 점장변위 m과 변경으로 침로를 구하고 변위로 항정을 구하는 항법으로 가정이 없어 오차가 없다.')+' '+MK('use','목포에서 독도까지 같은 실제 계산은 쪽지시험에서 다뤘으므로 기말에서는 각 항법의 가정과 조건을 설명할 수 있으면 된다.'),
+ memo:'평 → 거 → 중 → 점. 중분위도 조건 "60, 600".',
+ trap:'점장위도항법에서 항정은 m이 아니라 l로: D = l sec C.',
+ sup:'세부 카드 6-01 ~ 6-05에 공식과 예제.',
+ src:[['교재 p.154 · 6.1','항정선에 관한 기본 공식']],
+ lec:[['11/04 27:04','목포 → 독도 점장위도항법 (쪽지시험)'],['11/23','평면, 거등권, 중분위도, 점장위도항법 이어서'],['9/23 07:56','p를 두 번 계산하기보다 중간 위도가 더 정확, 효율적']]}
+});
+
+Object.assign(EXAM,{
+'N-01':MK('def','항해는 선박을 출발지에서 목적지까지 안전하고 효율적으로 유도하는 기술이며, IMO는 이동을 위한 계획 수립, 과정의 기록, 선박 조정의 과정으로 정의한다.')+' '+MK('cls','좁은 의미의 항해학인 항법은 위치, 방향, 거리를 결정하는 방법으로, 위치 결정 방법에 따라 추측, 추정, 연안, 지문, 레이더, 위성, 천문, 전파항법으로 나뉜다.')+' '+MK('vs','실측위치(Fix)에서 침로, 속력, 시간으로 구한 것이 추측위치(DR), 여기에 바람과 해조류 영향을 더한 것이 추정위치(EP)이다.')+' '+MK('use','목적지까지의 방향과 거리는 항정선항법이나 대권항법으로 구한다.'),
+'N-02':MK('def','연안항법은 육지 가까이에서 지형지물이나 항로표지의 방위, 거리를 재 선위를 정하는 항법이다.')+' '+MK('def','위치선은 관측값을 만족하는 점의 자취로,')+' '+MK('cls','방위에 의한 반방위선, 거리에 의한 원, 중시선, 천체 고도, 로란 쌍곡선 등이 있다.')+' '+MK('why','두 위치선의 교점이 선위이고, 교차방위법은 세 번째 방위로 오차삼각형을 확인한다.')+' '+MK('use','시간차가 있으면 앞 위치선을 항정만큼 옮긴 전위선으로 격시관측위치(Running fix)를 구한다.'),
+'N-03':MK('def','측지계는 지구의 형상과 크기를 정해 위치와 거리를 수리적으로 나타내는 기준으로, 타원체와 좌표계를 총칭한다.')+' '+MK('def','지오이드는 평균해수면을 육지 밑까지 연장한 등중력면이며,')+' '+MK('why','기복과 밀도 차이로 회전타원체와 완전히 일치하지 않는다.')+' '+MK('def','표준타원체는 지오이드에 가장 가까운 회전타원체로 수학적으로 표현하기 쉬워 계산의 기준이 된다.')+' '+MK('use','WGS84는 1984년 만든 지구중심 고정 좌표계로 GPS가 1987년부터 쓰며, 해도와 선위 표시도 이를 기준으로 한다.'),
+'N-04':MK('def','대권(Great circle)은 지구 중심을 지나는 평면이 지구 표면과 만나는 원이며, 중심을 지나지 않으면 소권이다.')+' '+MK('why','두 점을 지나는 대권의 짧은 호가 최단거리이고, 모든 대권은 서로 이등분하며 적도 외의 대권은 남북에 정점을 하나씩 가진다.')+' '+MK('cls','극을 지나는 대권이 자오선(그리니치 = 본초자오선)이고, 적도는 양극에서 같은 거리의 대권, 거등권은 적도에 평행한 소권이다.')+' '+MK('use','거등권은 극으로 갈수록 작아지고, 자오선은 적도와 직교한다.'),
+'N-05':MK('def','위도는 적도에서 자오선을 따라 남북으로 잰 각거리로 0~90°에 N, S를 붙인다.')+' '+MK('cls','지구가 타원체라 지심위도, 지리위도, 천문위도로 나누며 해도와 항해에는 타원체 법선 기준의 지리위도를 쓴다.')+' '+MK('def','경도는 본초자오선과 그 지점 자오선의 각거리로 동, 서로 각각 180°까지 E, W를 붙인다.')+' '+MK('why','위도 차를 변위, 경도 차를 변경이라 하며 같은 부호면 차, 다른 부호면 합으로 구한다.')+' '+MK('use','위도 1′는 1해리라 남북 거리를 바로 알 수 있다.'),
+'N-06':MK('def','항정선은 모든 자오선과 같은 각으로 만나는 곡선으로, 일정한 침로로 간 항적이다.')+' '+MK('why','자오선이 극으로 모이므로 동서남북이 아닌 침로를 유지하면 나선형으로 극에 가까워지며, 적도, 거등권, 자오선도 항정선이다.')+' '+MK('def','동서거는 위도가 같은 두 지점의 자오선 사이 거리를 해리로 나타낸 것이고, 위도가 다르면 항정선을 잘게 나눈 거등권 호의 합이다.')+' '+MK('use','항법 계산에서 동서거는 항행거리의 동서 성분(p = D sin C)이다.'),
+'N-07':MK('def','편차는 진자오선과 자기자오선의 교각으로 장소와 시간에 따라 변하며 해도 나침도에 연변화와 함께 적혀 있다.')+' '+MK('def','자차는 선체의 철과 전기장비 때문에 나침반 남북선이 자기자오선과 어긋난 각으로 선수방향, 위도, 화물 등에 따라 변한다.')+' '+MK('why','컴퍼스 오차는 진자오선과 컴퍼스 남북선의 교각으로 편차와 자차의 합이며, 부호가 같으면 더하고 다르면 큰 값에서 작은 값을 빼 큰 쪽 부호를 붙인다.')+' '+MK('use','연안에서는 중시선(Transit), 대양에서는 천체 방위각으로 측정해 매 당직 기록한다.'),
+'N-08':MK('def','방위는 기준선과 관측자 및 목표를 지나는 대권이 이루는 각을 북 000°에서 시계방향 360°까지 세 자리로 나타낸 것이다.')+' '+MK('cls','기준선에 따라 진방위, 자침방위, 나침방위로 나누고 선수 기준은 상대방위이다.')+' '+MK('def','침로는 선박이 조타하려는 방향으로, 기준 자오선에 따라 시침로, 자침로, 나침로, 진침로로 나눈다.')+' '+MK('why','바람에 의한 풍압차, 해조류에 의한 유압차 때문에 항적과 선수미선이 어긋나며, 외력이 없으면 시침로와 진침로가 같다.')+' '+MK('vs','침로는 방향만, 항로(Track)는 방향과 거리를 함께 뜻한다.'),
+'N-09':MK('def','해리는 자오선 곡률원에서 중심각 1′에 대한 호의 길이, 즉 지리위도 1′의 자오선 길이이다.')+' '+MK('why','지구가 타원체라 곡률이 위도마다 달라 해리는 적도 약 1,843m에서 극 약 1,861m로 고위도일수록 길다.')+' '+MK('use','1929년 국제수로국이 위도 45°의 값인 1,852m를 국제해리로 정했다.')+' '+MK('vs','적도 위 중심각 1′의 호인 지리리(1,855.4m)는 일정하지만 거의 쓰지 않는다.')+' '+MK('def','노트는 1시간에 1해리를 가는 속력으로, 핸드 로그 줄의 매듭에서 유래했다.'),
+'N-10':MK('def','조석은 달과 태양, 지구의 운동으로 생기는 해면의 주기적 승강 운동으로 보통 반일 또는 1일 주기이다.')+' '+MK('why','기조력은 만유인력과 공전 원심력의 합성으로 달 쪽과 그 반대쪽에 동시에 고조가 생기며, 고조는 약 12시간 25분 간격으로 하루 약 50분씩 늦어진다.')+' '+MK('cls','삭, 망 후 1~3일은 조차가 최대인 대조, 상현, 하현 후 1~3일은 최소인 소조이다.')+' '+MK('use','달의 자오선 통과부터 고조까지를 월조간격이라 하며, 조석표로 입출항 수심을 판단한다.'),
+'N-11':MK('cls','해면이 가장 높을 때가 고조(만조), 가장 낮을 때가 저조(간조), 순간 멈출 때가 정조이고 그 높이 차가 조차이다.')+' '+MK('def','저조에서 고조로 오르는 조석이 창조(밀물, Flood tide), 내리는 조석이 낙조(썰물, Ebb tide)이다.')+' '+MK('def','조석에 따른 수평 주기 흐름이 조류로 흘러가는 방향과 노트로 나타내며,')+' '+MK('cls','밀물 중 최강 흐름이 창조류, 썰물 중 최강 흐름이 낙조류, 흐름이 멎은 상태가 게류이다.')+' '+MK('vs','1년 내내 거의 같은 방향으로 흐르는 해류와 구별한다.'),
+'N-12':MK('def','항로표지는 등광, 형상, 색채, 음향, 전파로 선박에 지표가 되는 인공 시설로, 위치 파악, 항로 기준, 위험 경고, 항로 정보를 준다.')+' '+MK('cls','형식에 따라 고정(등대, 입표)과 부유(부표, 등부표)로, 수단에 따라 형상, 광파, 음파, 전파, 특수신호표지로 나눈다.')+' '+MK('vs','등대는 탑 모양으로 멀리, 등주는 기둥 모양으로 항내에 쓴다.')+' '+MK('use','위성항법 시대에도 연안, 입출항에서는 항로표지로 위치를 확인한다.'),
+'N-13':MK('def','명호는 등광이 비추는 범위, 암호는 가려진 범위, 분호는 명호 안 위험구역만 홍색으로 비추는 범위이다.')+' '+MK('def','도등은 높이가 다른 두 등이 겹쳐 보이면 항로 중앙임을 알리고, 지향등은 한 등의 색 구간으로 백 안전, 녹 좌현 측, 홍 우현 측을 알린다.')+' '+MK('cls','교량등은 지역 B에서 좌측단 녹, 우측단 홍, 중앙 백, 교각 황색이다.')+' '+MK('use','다리 높이는 약최고고조면 기준이므로 배가 높으면 조차, 조시를 확인해 통과한다.'),
+'N-14':MK('def','IALA 해상부표식은 부표, 입표의 형태, 색, 등화를 국제 통일한 체계로,')+' '+MK('cls','측방, 방위, 고립장애, 안전수역, 특수, 새 위험물표지가 있다.')+' '+MK('why','측방표지 홍색 위치만 달라 지역 A(좌 홍)와 B(우 홍, 한국)로 나뉜다.')+' '+MK('cls','방위표지는 이름 쪽으로 통과하며 원뿔 두표 2개와 Q 연속, 3, 6, 9회 등화를 쓰고, 고립장애는 위험물 바로 위에 흑홍 띠와 Fl(2)를 쓴다.')+' '+MK('use','외국 입항 시 지역을 먼저 확인한다.'),
+'N-15':MK('def','도법은 지구 표면의 경위선을 일정한 축척으로 평면에 나타내는 방법이다.')+' '+MK('why','구면을 평면에 펴면 왜곡이 필연이라 각, 거리, 면적을 동시에 지킬 수 없다.')+' '+MK('cls','투영면에 따라 원통(점장도), 평면(대권도), 원뿔도법이 있고, 성질에 따라 정각, 정적, 정거도법이 있다.')+' '+MK('vs','점장도는 각이 정확해 항정선이 직선이지만 고위도 면적이 커지고, 몰바이데는 면적이 정확하다.')+' '+MK('use','항해용은 점장도, 대권 계획은 대권도, 항박도는 평면도를 쓴다.'),
+'N-16':MK('cls','항해용 해도는 축척에 따라 총도(1/400만 이하), 항양도(1/100만 이하), 항해도(1/30만 이하), 해안도(1/3만 이하), 항박도(1/3만 이상)로 나눈다.')+' '+MK('def','축척은 실제 거리와 해도 거리의 비로 분자가 1인 분수로 나타내며,')+' '+MK('vs','분모가 작은 대축척은 좁고 자세하고, 분모가 큰 소축척은 넓고 대략적이다.')+' '+MK('use','가장 최근에 간행되고 개보된, 축척이 가장 큰 해도를 쓴다.'),
+'N-17':MK('def','해도도식은 해도의 기호, 약어, 표현 방법을 정한 규정으로 국제해도도식 INT 1에 근거해 우리나라는 해도 제001호를 간행한다.')+' '+MK('cls','해도번호와 표제, 나침도, 자연형상, 육상물표, 조석, 저질, 암초, 시설, 항로 등 항목별로 실려 있다.')+' '+MK('vs','연안은 육지에서, 해안은 바다에서 본 경계이고, 안벽은 밑으로 물이 안 통하는 부두, 잔교는 통하는 부두이다.')+' '+MK('use','기호를 아는 데 그치지 않고 항해 상황에 적용해야 한다.'),
+'N-18':MK('def','항정선항법은 일정한 침로로 항정선을 따라 갈 때 l = D cos C, p = D sin C로 침로, 항정, 도착 위치를 구한다.')+' '+MK('cls','평면항법, 같은 위도의 거등권항법(p = DLo cos L), 평균 위도를 쓰는 중분위도항법, 점장변위를 쓰는 점장위도항법이 있다.')+' '+MK('vs','중분위도항법은 60° 이하, 600해리 이하의 근사이고 점장위도항법은 오차가 없다.')
+});
+
+/* ===== ver11: 개조식 답안 (교수님 10/21: 개조식, 밑줄, 표, 그림으로 한눈에) ===== */
+const GAE={
+'N-01':{d:'항해(Navigation) = 선박을 출발지에서 목적지까지 안전하고 효율적으로 유도하는 기술',p:[
+ ['항법','위치, 방향, 거리를 결정하는 방법 = 좁은 의미의 항해학'],
+ ['위치 결정별 8종','추측, 추정, 연안, 지문, 레이더, 위성, 천문, 전파항법'],
+ ['방향, 거리 결정별','항정선항법, 대권항법'],
+ ['위치 3종','아래 표 — 정확도 Fix > EP > DR']],
+ tb:{h:['위치','구하는 법','정확도'],r:[['실측위치 Fix','물표, 천체, 위성으로 측정','가장 높음'],['추정위치 EP','DR + 바람, 해조류 영향','중간'],['추측위치 DR','Fix에서 침로, 속력, 시간','가장 낮음']]},
+ fig:'Fix → DR(점선) → EP(외력 화살표로 밀린 점) 한 줄 그림'},
+'N-02':{d:'위치선(LOP) = 물표 관측값(방위, 거리, 협각, 고도)을 만족하는 점의 자취 — 선박은 그 선 위',p:[
+ ['종류','방위 → 반방위선(직선), 거리, 협각 → 원, 중시선, 천체 고도, 로란 쌍곡선, 수심, 전위선'],
+ ['선위','두 위치선의 교점 = 교차방위법, 3번째 방위로 확인 → 오차삼각형'],
+ ['시간차','앞 위치선을 항정만큼 옮긴 전위선 + 나중 위치선 = 격시관측위치(Running fix), 보통 30분 이내'],
+ ['중시선','기기 없이 정확 → 피험선, 안내선, 컴퍼스 오차 측정']],
+ fig:'물표 A, B에서 반방위선 두 줄 → 교점에 선박 (070° 관측이면 물표에서 250° 방향으로)'},
+'N-03':{d:'측지계 = 지구 형상(타원체) + 좌표계 → 위치와 거리를 수리적으로 나타내는 기준',p:[
+ ['지오이드','평균해수면을 육지까지 연장한 등중력면 — 실제 지구에 가장 가까움, 울퉁불퉁'],
+ ['표준타원체','지오이드에 가장 가까운 회전타원체 — 수식으로 계산 가능, 적도반지름이 약 21km 큼'],
+ ['WGS84','1984 지구중심 고정 좌표계, GPS 1987~, 해도와 선위 표시의 기준'],
+ ['주의','해도와 GPS의 측지계가 다르면 같은 좌표도 위치가 어긋남']],
+ tb:{h:['구분','정체','쓰임'],r:[['지오이드','평균해수면 연장 (등중력면)','높이의 기준'],['표준타원체','근사 회전타원체','위도, 경도 계산'],['WGS84','지구중심 좌표계','GPS, 해도']]},
+ fig:'지구 단면: 울퉁불퉁 지표 / 점선 지오이드 / 매끈한 타원체 세 겹'},
+'N-04':{d:'대권 = 지구 중심을 지나는 평면과 지구 표면의 교선 (짧은 호 = 최단거리), 소권 = 중심을 안 지남',p:[
+ ['대권 특징 5','① 두 점 지나는 대권은 하나 (대척점이면 무한) ② 서로 이등분 ③ 적도 외엔 남북 반반 ④ 180° 떨어진 점 = 대척점 ⑤ 정점이 남북에 하나씩'],
+ ['자오선','양극을 지나는 대권, 적도와 직교, 그리니치 = 본초자오선'],
+ ['적도','양극에서 같은 거리의 대권'],
+ ['거등권','적도에 평행한 소권, 극으로 갈수록 작아짐']],
+ fig:'구에 적도, 자오선 2개, 거등권 1개, 기울어진 대권을 그리고 이름 표시'},
+'N-05':{d:'위도 = 적도에서 자오선을 따라 남북으로 잰 각거리 (0~90°, N/S), 경도 = 본초자오선에서 동서로 잰 각거리 (0~180°, E/W)',p:[
+ ['위도 3종','아래 표 — 해도와 항해는 지리위도'],
+ ['변위, 변경','위도 차 l, 경도 차 DLo — 같은 부호면 차, 다른 부호면 합'],
+ ['거리','위도 1′ = 1해리 (남북 거리 바로) / 경도 1′ 거리는 cos L배로 줄어듦'],
+ ['시간','경도 15° = 1시간 (한국 표준시 동경 135°)']],
+ tb:{h:['위도','기준','쓰임'],r:[['지심위도','지구 중심과 이은 직선','중심 고려 시'],['지리위도','타원체 법선','해도, 항해'],['천문위도','지오이드 연직선','천체 관측']]},
+ fig:'지구 단면에 적도면과 한 점의 각 L, 위에서 본 그림에 그리니치에서 동쪽 각 λ'},
+'N-06':{d:'항정선(Rhumb line) = 모든 자오선과 같은 각으로 만나는 곡선 = 일정 침로의 항적',p:[
+ ['모양','자오선이 극으로 모임 → 나선형으로 극에 접근 (직선 아님), 적도, 거등권, 자오선도 항정선'],
+ ['동서거 p','같은 위도: 두 자오선 사이 거리(해리) / 다른 위도: 미소 거등권 호의 합'],
+ ['공식','l = D cos C, p = D sin C, 같은 위도면 p = DLo cos L'],
+ ['대비','항정선(침로 일정, 점장도에서 직선) ↔ 대권(최단, 침로 계속 변함)']],
+ fig:'구 위 나선 항정선 + 옆에 직각삼각형 (세로 l, 가로 p, 빗변 D, 각 C)'},
+'N-07':{d:'컴퍼스 오차(CE) = 선내 컴퍼스 남북선과 진자오선의 교각 = 편차 + 자차',p:[
+ ['편차 Var','진북 ~ 자북, 지구 자기(자극이 지축과 11.5° 기울어짐) → 장소, 연도에 따라 변함, 해도 나침도에 연변화와 함께'],
+ ['자차 Dev','자북 ~ 나북, 선체 철, 전기장비 → 선수방향, 위도, 화물, 충격, 경사로 변함 → 자차표'],
+ ['계산','같은 부호 = 합 / 다른 부호 = 큰 값 − 작은 값, 큰 쪽 부호 / 진방위 = 나침방위 + CE (E는 더하고 W는 뺌)'],
+ ['산정','연안 = 중시선(Transit) 해도 방위와 비교, 대양 = 천체 방위각 → 매 당직 기록']],
+ tb:{h:['구분','사이 각','원인'],r:[['편차','진북 ~ 자북','지구 자기'],['자차','자북 ~ 나북','선체 자기'],['컴퍼스 오차','진북 ~ 나북','편차 + 자차']]},
+ fig:'T, M, C 세 북 화살표: T-M 사이 Var, M-C 사이 Dev, T-C 전체 CE'},
+'N-08':{d:'방위 = 기준선과 관측자, 목표를 지나는 대권의 각 (북 000° 시계방향 360°), 침로 = 조타하려는 방향',p:[
+ ['방위 4종','진방위, 자침방위, 나침방위 (기준 = 북), 상대방위 (기준 = 선수, 090°, 270° = 정횡)'],
+ ['침로 4종','아래 표 — 시침로는 선수미선, 진침로는 항적'],
+ ['외력','풍압차(바람), 유압차(해조류) → 항적이 선수미선과 어긋남'],
+ ['구분','침로(방향) ↔ 항로 Track(방향 + 거리) ↔ 항적(실제 자취)']],
+ tb:{h:['침로','기준선','상대'],r:[['시침로','진자오선','선수미선'],['자침로','자기자오선','선수미선'],['나침로','나침반 남북선','선수미선'],['진침로','진자오선','항적']]},
+ fig:'T, M, C 기준선 + 선수미선 + 외력으로 비틀린 항적, 각 이름 표시'},
+'J-05':{d:'정횡(Abeam) = 상대방위 090°(우현), 270°(좌현) 방향',p:[
+ ['상대방위','선수를 000°로 시계방향으로 잰 방위'],
+ ['앞뒤','정횡 전방(Forward of the beam) ↔ 정횡 후방(Abaft the beam)'],
+ ['실무','물표가 정횡일 때 그 물표에 가장 가까움 (정횡거리), 변침 시점, 보고 기준']],
+ fig:'배를 위에서 본 원: 선수 000°, 우현 090°, 선미 180°, 좌현 270°'},
+'N-09':{d:'해리 = 자오선 곡률원에서 중심각 1′에 대한 호 = 지리위도 1′의 자오선 길이',p:[
+ ['위도에 따라','적도 약 1,843m → 극 약 1,861m, 고위도일수록 김 (극 쪽이 평평해 곡률반지름 큼)'],
+ ['국제해리','1,852m = 1929 국제수로국, 위도 45° 값'],
+ ['노트','1시간에 1해리, 핸드 로그 매듭에서 유래'],
+ ['연계','지축 → 지극 → 자오선 → 위도 1′ = 1해리 → 1노트']],
+ tb:{h:['단위','정의','길이'],r:[['해리','자오선 위도 1′ 호','1,852m (국제)'],['지리리','적도 중심각 1′ 호','1,855.4m'],['육리','영국 육상 단위','1,609.3m']]},
+ fig:'납작한 타원 단면: 적도와 극에서 1′ 호 길이 비교 (극 쪽이 더 김)'},
+'N-10':{d:'조석(Tide) = 달, 태양, 지구 운동에 의한 해면의 주기적 승강 (보통 반일 또는 1일 주기)',p:[
+ ['원인','기조력 = 만유인력 + 공전 원심력 → 달 쪽과 반대쪽 동시 고조'],
+ ['주기','고조 간격 약 12시간 25분, 하루 약 50분씩 늦어짐 (달이 자전 방향으로 공전)'],
+ ['대조, 소조','아래 표'],
+ ['기타','일조부등(회귀조 ↔ 분점조), 월조간격(달 자오선 통과 → 고조), 조석표로 입출항 판단']],
+ tb:{h:['구분','달 위상','조차'],r:[['대조 Spring','삭, 망 후 1~3일','최대'],['소조 Neap','상현, 하현 후 1~3일','최소']]},
+ fig:'태양, 달, 지구 일직선(대조) / 직각(소조) 두 그림'},
+'N-11':{d:'조석 = 해면의 높이 변화, 조류 = 그에 따른 수평 흐름',p:[
+ ['높이','고조(만조), 저조(간조), 정조, 조고(기준면 ~ 해면), 조위, 조차'],
+ ['흐름','조류는 흘러가는 방향(유향)과 노트로 표시'],
+ ['짝','아래 표 — 높이와 흐름을 한 쌍으로'],
+ ['기타','해류(1년 내내 같은 방향), 잔차류, 반류, 와류 / 해도: 창조류 꼬리 화살표, 낙조류 꼬리 없음']],
+ tb:{h:['','높이 (조석)','흐름 (조류)'],r:[['오를 때','창조 Flood tide (밀물)','창조류 Flood current'],['내릴 때','낙조 Ebb tide (썰물)','낙조류 Ebb current'],['멈춤','정조 Stand of tide','게류 Slack water']]},
+ fig:'하루 조석 곡선: 고조, 저조, 조차, 창조 구간, 낙조 구간 표시'},
+'J-06':{d:'대양(Ocean) = 고유한 해수 순환(Circulation)을 가진 큰 바다',p:[
+ ['기준','크기가 아니라 자체 순환이 있느냐'],
+ ['예','북태평양, 남태평양, 북대서양, 남대서양, 인도양'],
+ ['대비','부속해(Sea, 지중해 등) = 대양에 딸린 바다, 자체 순환 없음'],
+ ['실무','쿠로시오 같은 해류를 타면 빨라지고 거스르면 느려짐']],
+ fig:'타원 대양 안에 시계방향 순환 화살표 / 옆에 작은 부속해'},
+'N-12':{d:'항로표지(AtoN) = 등광, 형상, 색채, 음향, 전파로 선박에 지표가 되는 인공 시설',p:[
+ ['목적 4','위치 파악, 항로 기준점, 위험 경고, 항로 정보'],
+ ['형식','고정(등대, 등표, 입표) ↔ 부유(부표, 등부표, 등선 — 선회반경만큼 위치 오차)'],
+ ['수단 5','아래 표'],
+ ['구분','등대 = 탑 모양, 멀리 / 등주 = 기둥 모양, 항내']],
+ tb:{h:['수단','언제','예'],r:[['형상','주간','입표, 부표, 도표, 교량표'],['광파','야간','등대, 등주, 등부표, 도등, 지향등'],['음파','시계 불량','무신호(Fog signal)'],['전파','항상','DGPS, 레이더 반사기, 레이콘'],['특수신호','실시간','조류신호, 해양기상, AIS']]},
+ fig:'고정 등대 + 부유 등부표(침추와 체인, 선회 원) 나란히'},
+'2-08':{d:'광달거리 = 선박에서 등화를 인식할 수 있는 최대 거리',p:[
+ ['지리적','지구 곡률, 굴절, 안고, 등고로만 결정 → R = 2.03 (√H + √h) 해리'],
+ ['광학적','빛의 감쇠(흡수, 산란)를 이기고 도달하는 거리'],
+ ['명목적','기상학적 시정 10해리일 때의 광학적 거리 → 해도에 기재'],
+ ['산란','레일리 산란(작은 분자, 파장 4제곱에 반비례, 하늘이 파랑) ↔ 미 산란(구름 입자, 모든 색, 구름이 흼)']],
+ fig:'둥근 수평선 위 등대 H와 눈 h, 두 접선이 만나는 수평선 점'},
+'N-13':{d:'등화로 길 안내: 비추는 범위(명호, 분호), 두 등의 겹침(도등), 한 등의 색(지향등), 다리 아래(교량등)',p:[
+ ['명호, 암호, 분호','비추는 범위 / 가려진 범위 / 명호 안 위험구역만 홍색'],
+ ['도등','높이 다른 두 등(후등 = 먼 등, 높음 / 전등 = 가까운 등)이 겹쳐 보이면 항로 중앙'],
+ ['지향등','한 등의 색 구간: 백 안전, 녹 좌현 측, 홍 우현 측'],
+ ['교량등','아래 표 (지역 B) — 다리 높이는 약최고고조면 기준, 배가 높으면 조차, 조시 확인']],
+ tb:{h:['교량등','표시','색'],r:[['좌측단등 L','항로 왼쪽 끝','녹'],['우측단등 R','항로 오른쪽 끝','홍'],['중앙등 C','항로 중앙','백'],['교각등 P','교각','황']]},
+ fig:'다리 단면: 왼쪽 끝 녹, 오른쪽 끝 홍, 가운데 백, 교각 황 + 아래로 지나는 배'},
+'2-11':{d:'등질 = 등화를 식별하는 특성 = 리듬 특성 + 등색',p:[
+ ['리듬 특성','주기, 그 안의 점등 횟수, 켜짐과 꺼짐 시간으로 나눈 점멸 형태'],
+ ['종류','아래 표 + 급섬광 Q(50~79회), 초급섬광 VQ, 모르스 Mo, 호광 Al'],
+ ['표기','리듬(횟수), 색, 주기 순 → Fl(2)W.10s = 백색 2회 섬광, 10초 주기'],
+ ['쓰임','방위표지 Q 군, 안전수역 LFl 10s, Mo(A), Iso, Oc / 우선항로 Fl(2+1)']],
+ tb:{h:['이름','기호','켜짐과 꺼짐'],r:[['부동등','F','계속 켜짐'],['명암등','Oc','켜짐 > 꺼짐'],['등명암등','Iso','켜짐 = 꺼짐'],['섬광등','Fl','꺼짐 > 켜짐']]},
+ fig:'시간 막대 4줄: F, Oc, Iso, Fl의 켜짐(칠함), 꺼짐(빈칸)'},
+'N-14':{d:'IALA 해상부표식 = 부표, 입표의 형태, 색, 등화를 국제 통일한 체계 (1980)',p:[
+ ['6가지','측방, 방위, 고립장애, 안전수역, 특수, 새 위험물표지'],
+ ['지역','측방표지 홍색 위치만 다름 → 지역 A(좌 홍) / 지역 B(우 홍, 한국)'],
+ ['측방(B)','들어갈 때 좌현 녹 원통, 우현 홍 원뿔 / 우선항로 Fl(2+1)'],
+ ['방위','이름 쪽으로 통과, 두표 북 ▲▲ 남 ▼▼, 등화 Q 연속, 3, 6, 9 (시계)'],
+ ['나머지','아래 표 — 넷 다 지역 A, B 공통']],
+ tb:{h:['표지','위치','모양'],r:[['고립장애','위험물 바로 위','흑홍 띠, 흑구 2, Fl(2)'],['안전수역','주변 모두 가항','홍백 세로, 적구 1'],['특수','특정 구역, 시설','황색, X'],['새 위험물','해도에 없는 새 위험','청황 세로, 황 십자']]},
+ fig:'위험물 중심 십자 4방향에 방위표지 4개, 두표 방향 표시'},
+'N-15':{d:'도법 = 지구 경위선을 일정 축척으로 평면에 나타내는 방법 — 왜곡은 필연',p:[
+ ['왜곡','각, 거리, 면적을 동시에 지킬 수 없음 → 목적에 맞는 성질 선택'],
+ ['투영면','원통(점장도), 평면(대권도), 원뿔'],
+ ['성질','정각(각) / 정적(면적) / 정거(거리)'],
+ ['쓰임','항해용 = 점장도, 대권 계획 = 대권도, 항박도 = 평면도']],
+ tb:{h:['도법','지키는 것','잃는 것'],r:[['점장도','각, 모양 (항정선 직선)','고위도 면적'],['대권도','대권 = 직선','접점에서 먼 모양'],['몰바이데','면적','모양, 방위']]},
+ fig:'원통, 평면, 원뿔이 지구에 닿은 모습 세 개'},
+'J-03':{d:'몰바이데 도법(Mollweide projection) = 면적이 정확한 정적도법, 타원형 세계지도',p:[
+ ['모양','타원 안에 거등권은 직선, 자오선은 타원 곡선'],
+ ['장점','면적 비율이 정확 → 분포도, 통계 지도'],
+ ['단점','가장자리로 갈수록 모양과 방위가 찌그러짐 → 항해 부적합'],
+ ['대비','점장도는 각이 정확하고 면적이 틀림 ↔ 몰바이데는 면적이 정확하고 각이 틀림']],
+ fig:'왼쪽 타원(몰바이데) / 오른쪽 직사각형 격자(점장도)'},
+'3-03':{d:'점장위도(Meridional parts) = 점장도에서 적도부터 위도 L까지 늘어난 자오선 길이를 적도의 경도 1′ 길이로 잰 값',p:[
+ ['이유','자오선을 평행하게 편 만큼 위도 간격도 늘림 → 각 보존 (항정선 직선)'],
+ ['값','위도가 높을수록 커짐, 34° = 2158.5 (경도 1′의 2158.5배)'],
+ ['단위','해리(위도 1′)는 위도마다 달라 기준이 못 됨 → 경도 1′ 사용'],
+ ['쓰임','점장변위 m = 두 점장위도 차 → 작도 간격(m × 경도 1′ 도상 길이), 점장위도항법 침로']],
+ fig:'왼쪽 지구 위도 간격 같음 / 오른쪽 점장도 위도 간격이 위로 갈수록 넓어짐'},
+'N-16':{d:'해도의 분류 = 축척과 목적에 따라 5종, 분모가 작을수록 대축척(좁고 자세)',p:[
+ ['5종','아래 표'],
+ ['축척','실제 거리와 해도 거리의 비, 분자 1인 분수 / 점장도는 위도마다 달라 지정 위도 축척'],
+ ['선택','최신 간행, 개보 완료, 가장 큰 축척'],
+ ['전자해도','IHO S-57 표준 공인 디지털 해도(ENC), ECDIS로 표시']],
+ tb:{h:['해도','축척','쓰임'],r:[['총도','1/400만 이하','항해 계획'],['항양도','1/100만 이하','장거리'],['항해도','1/30만 이하','육지 멀리'],['해안도','1/3만 이하','연안'],['항박도','1/3만 이상','항만']]},
+ fig:'큰 사각형 안에 점점 작은 사각형 5겹 (총도 → 항박도)'},
+'3-11':{d:'해도의 기준면 = 수심과 높이를 재는 기준 — 모두 "안전한 쪽"으로 잡음',p:[
+ ['수심','기본수준면(약최저저조면)부터 — 실제 수심은 대부분 더 깊음, 실제 수심 = 해도 수심 + 조고'],
+ ['높이','등대, 산은 평균해면부터'],
+ ['안선, 교량','약최고고조면부터 — 실제 여유는 대부분 더 큼'],
+ ['적용','목포대교 54m, 배 55m → 통과 불가 → 조석표로 조차, 조시 확인 → 물이 낮을 때 통항 판단 (12/9)']],
+ tb:{h:['기준면','재는 것'],r:[['약최고고조면','안선, 교량, 가공선 높이'],['평균해면','등대, 산 높이'],['기본수준면','수심, 간출 높이, 조고']]},
+ fig:'수면 세 줄(약최고고조면, 평균해면, 기본수준면) + 교량, 등대, 수심 화살표'},
+'N-17':{d:'해도도식 = 해도의 기호, 약어, 표현 방법 규정 (INT 1 → 우리나라 해도 제001호)',p:[
+ ['항목','해도번호, 표제, 위치와 방위(나침도), 자연형상, 육상물표, 조석, 저질, 암초와 침선, 시설, 항로'],
+ ['나침도','바깥 원 진방위, 안쪽 원 자침방위 + 편차, 연변화'],
+ ['시설 용어','아래 표 (안벽 ↔ 잔교 대비가 핵심)'],
+ ['저질','M 머드 > S 모래 > R 암반 → 투묘 장소 선택']],
+ tb:{h:['용어','영문','특징'],r:[['안벽','Quay','해안 따라 쌓음, 밑으로 물 안 통함'],['잔교','Pier','직각 돌출, 밑으로 물 통함'],['돌제','Jetty','전방으로 돌출'],['돌핀','Dolphin','말뚝 계류시설'],['방파제','Breakwater','파랑 막음']]},
+ fig:'나침도 이중 원: 바깥 진북 별, 안쪽 자북 화살표, 사이 편차 글씨'},
+'S-L':{d:'SBM(Single Buoy Mooring, 단일계류시설) = 먼바다 부이 한 점에 유조선을 매고 해저 파이프로 원유를 하역하는 시설',p:[
+ ['이유','초대형 유조선(VLCC)은 흘수가 깊어 부두에 못 들어옴'],
+ ['구조','부이 1개 + 앵커 체인 + 해저 매니폴드 + 해저 파이프라인 → 육상 탱크'],
+ ['특징','선박이 바람, 조류 따라 부이 주위를 돎 (풍향계처럼)'],
+ ['해도','해도도식 L항목 연근해 시설에 기호']],
+ fig:'유조선 → 계류줄 → 부이 → 아래로 체인, 해저 파이프 → 육상'},
+'3-15':{d:'소개정(Small correction) = 항행통보를 보고 사용자가 해도를 직접 고치는 것',p:[
+ ['해도의 개보','발행기관: 개판, 재판, 보도 / 사용자: 소개정'],
+ ['순서','항행통보 받음 → 연필로 먼저 → 붉은 잉크로 기호 기입 → 해도 왼쪽 아래 난외에 통보 연도와 항수 기록'],
+ ['보정도','고칠 부분이 크면 보정도를 오려 붙임'],
+ ['예외','(T) 일시, (P) 예고 통보는 연필로만, 소개정 난에 안 적음']],
+ fig:'흐름 화살표: 변화 발생 → 항행통보 → 연필 → 붉은 잉크 → 난외 기록'},
+'N-18':{d:'항정선항법 = 일정 침로(항정선)로 갈 때 침로, 항정, 도착 위치를 구하는 항법',p:[
+ ['기본 공식','l = D cos C, p = D sin C'],
+ ['사다리','아래 표'],
+ ['조건','중분위도항법 = 중분위도 60° 이하, 600해리 이하 / 점장위도항법 = 가정 없음, 적도 넘어도 됨'],
+ ['주의','점장위도항법의 항정은 m이 아니라 l로 (D = l sec C)']],
+ tb:{h:['항법','핵심','쓰임'],r:[['평면','평면 직각삼각형','좁은 구역, 보조 계산'],['거등권','p = DLo cos L','같은 위도 동서'],['중분위도','평균 위도의 거등권','하루 정도 항정'],['점장위도','tan C = '+FR('DLo','m'),'먼 거리, 정확']]},
+ fig:'직각삼각형 하나: 세로 l(변위), 가로 p(동서거), 빗변 D, 북쪽과의 각 C'},
+'7-01':{d:'대권항법 = 두 지점을 지나는 대권의 호를 따라 최단거리로 가는 항법',p:[
+ ['특성','최단거리 ↔ 침로가 계속 변함 (자오선과 같은 각이 아님)'],
+ ['유리','고위도, 동서 방향, 먼 거리일수록 항정선보다 많이 짧음'],
+ ['실무','대권 위 변침점(경도 5°, 10° 간격) 사이를 항정선으로 → 정점, 출발침로'],
+ ['집성대권','정점이 너무 고위도면 제한위도까지 대권 + 거등권 + 대권']],
+ fig:'점장도 위: 직선 항정선과 극 쪽으로 볼록한 대권 곡선, 정점 표시'},
+'J-04':{d:'제한된 시계(Restricted visibility) = 안개, 눈, 비, 황사 등으로 시계가 막힌 상태',p:[
+ ['준비','선장 보고, 최후 선위 기록, 경계원 배치, 수동조타, 투묘 준비, 수밀문 폐쇄'],
+ ['경계','레이더, 레이콘 적극 활용, 선교 정숙(소리 듣기), 무신호만으로 방위, 거리 단정 금지'],
+ ['속력','안전한 속력, 기관 즉시 사용 준비'],
+ ['판단','위치가 불확실하면 투묘하거나 외해로']],
+ fig:'안개 속 배 + 레이더 원 + 등광이 짧아진 등대'},
+'J-01':{d:'앵커 체인 길이 단위 = 인치 → 피트 → 야드 → 패덤 → 섀클',p:[
+ ['환산','1인치 2.54cm → ×12 = 1피트 30.48cm → ×3 = 1야드 91.44cm → ×2 = 1패덤 1.83m → ×15 = 1섀클 약 27.4m'],
+ ['섀클','체인 이음매 단위 — "원 섀클, 투 섀클 내라"'],
+ ['패덤','양팔 벌린 길이(6피트), 수심 단위로도 씀'],
+ ['실무','수심, 저질(머드가 좋음)에 따라 내는 섀클 수 결정']],
+ tb:{h:['단위','배수','길이'],r:[['인치','','2.54cm'],['피트','× 12','30.48cm'],['야드','× 3','91.44cm'],['패덤','× 2','1.83m'],['섀클','× 15','약 27.4m']]},
+ fig:'상자 다섯 개를 화살표로 잇고 위에 ×12, ×3, ×2, ×15'},
+'J-07':{d:'모멘트(Moment) = 물체를 회전시키는 힘의 효과 = 힘 × 회전축까지의 수직거리 (추정 답안)',p:[
+ ['식','M = F × d, 단위 N·m'],
+ ['의미','같은 힘이라도 축에서 멀리 걸수록 크게 돌림'],
+ ['선박','복원 모멘트(배를 바로 세움), 경사 모멘트, 트림 모멘트'],
+ ['주의','족보 맥락이 불확실 — 정의, 식, 선박 예 순서로 쓰기']],
+ fig:'지렛대: 받침점, 수직거리 d, 끝의 힘 F, 회전 화살표'}
+};
+
 </script>
 <script>
 (()=>{
@@ -2158,7 +3236,7 @@ const ic=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">$
 const TY={def:'정의',cls:'분류',why:'원리',vs:'대비',use:'실무'};
 function fmtAns(h){const f=h.indexOf('<mark');if(f<0)return h;const re=/<mark class="(\w+)">([\s\S]*?)<\/mark>([^<]*)/g;let lead=h.slice(0,f),out='',last=f,m;const tail=x=>{out=out.replace(/<\/span><\/div>$/,'')+x+'</span></div>'};re.lastIndex=f;while((m=re.exec(h))){if(m.index!==last)tail(h.slice(last,m.index));out+=`<div class="ln"><span class="ty ty-${m[1]}">${TY[m[1]]||''}</span><span>${lead}${m[2]}${m[3].trimEnd()}</span></div>`;lead='';last=re.lastIndex}if(last<h.length&&h.slice(last).trim())tail(h.slice(last));return out}
 const TYD={def:'무엇인가 — 한 문장',cls:'무엇의 일종, 어떤 종류가 있나',why:'왜 그런가, 숫자로 무엇인가',vs:'헷갈리는 짝과 무엇이 다른가',use:'배에서 언제, 왜 쓰나'};
-const TAB=[{k:'c',t:'개념서',i:'book'},{k:'m',t:'연결지도',i:'map'},{k:'a',t:'애니메이션',i:'play'},{k:'q',t:'퀴즈',i:'quiz'},{k:'w',t:'오답노트',i:'note'}];
+const TAB=[{k:'c',t:'개념서',i:'book'},{k:'m',t:'흐름',i:'map'},{k:'a',t:'애니메이션',i:'play'},{k:'q',t:'퀴즈',i:'quiz'},{k:'w',t:'오답노트',i:'note'}];
 const byId=Object.fromEntries(C.map(c=>[c.id,c]));
 const gOf=k=>GROUPS.find(g=>g.k===k);
 const RORD=['S','A','B','C'];
@@ -2167,7 +3245,7 @@ let lastKey='';
 const store={get(k,d){try{const v=localStorage.getItem('jmh_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('jmh_'+k,JSON.stringify(v))}catch(e){}}};
 let CS=store.get('cs',{});      // 카드 학습 상태: ok 외움 · h 헷갈림 · x 모름
 let REC=store.get('rec',{});    // 퀴즈 기록: {r,w,last,mis}
-let PREF=Object.assign({group:'rank',en:false},store.get('pref',{}));
+let PREF=Object.assign({group:'rank',en:false,ex:'gae'},store.get('pref',{}));
 const saveCS=()=>store.set('cs',CS),saveREC=()=>store.set('rec',REC),savePREF=()=>store.set('pref',PREF);
 const BACK={};C.forEach(c=>c.L.forEach(([to,t,n])=>{if(to){(BACK[to]=BACK[to]||[]).push({from:c.id,t,n})}}));
 const strip=h=>String(h).replace(/<span class="fr"><i>(.*?)<\/i><i>(.*?)<\/i><\/span>/g,'$1 $2').replace(/<[^>]+>/g,'');
@@ -2202,10 +3280,11 @@ window.addEventListener('hashchange',()=>{parse();render()});
 /* ---------- chrome ---------- */
 function renderChrome(){
  const nav=TAB.map(t=>`<button data-tab="${t.k}" ${ST.tab===t.k?'aria-current="page"':''}>${ic(t.i)}${t.t}${t.k==='w'&&noteItems().length?`<span class="badge">${noteItems().length}</span>`:''}</button>`).join('');
- const toc=GROUPS.map(g=>`<div class="gh">${esc(g.t)}</div>`+C.filter(c=>c.g===g.k).map(c=>`<button data-go="${c.id}" ${ST.id===c.id?'aria-current="true"':''}><span class="tid">${c.id}</span><span class="tn">${esc(c.t)}</span><span class="rkm rk-${RANK[c.id]}">${RANK[c.id]}</span>${CS[c.id]?`<i class="csd cs-${CS[c.id]}" aria-label="${CSW[CS[c.id]][0]}"></i>`:''}</button>`).join('')).join('');
- $('#side').innerHTML=`<div class="brand"><div class="logo">${ic('map')}</div><div><b>지문항해학 기말</b><span>2장 ~ 현재 진도, ver10</span></div></div>
+ const curTop=ST.id&&(byId[ST.id].top?ST.id:byId[ST.id].par);
+ const toc=STAGES.map(g=>`<div class="gh">${g.n}. ${esc(g.t)}</div>`+g.ids.map(id=>byId[id]).map(c=>`<button data-go="${c.id}" ${curTop===c.id?'aria-current="true"':''}><span class="tid">${c.id}</span><span class="tn">${esc(c.t)}</span><span class="rkm rk-${RANK[c.id]}">${RANK[c.id]}</span>${CS[c.id]?`<i class="csd cs-${CS[c.id]}" aria-label="${CSW[CS[c.id]][0]}"></i>`:''}</button>`).join('')).join('');
+ $('#side').innerHTML=`<div class="brand"><div class="logo">${ic('map')}</div><div><b>지문항해학 기말</b><span>2학기 전 범위, ver11</span></div></div>
   <nav class="nav" aria-label="주 메뉴">${nav}</nav>
-  <div class="sec">개념 목차</div><div class="toc">${toc}</div><div class="grow"></div>${themeSeg()}`;
+  <div class="sec">주제 목차</div><div class="toc">${toc}</div><div class="grow"></div>${themeSeg()}`;
  $('#top').innerHTML=`<div class="brand"><div class="logo">${ic('map')}</div></div><div class="seg" role="tablist">${TAB.map(t=>`<button data-tab="${t.k}" aria-pressed="${ST.tab===t.k}">${t.t}</button>`).join('')}</div><button class="themebtn" id="tcyc" aria-label="테마 바꾸기">${ic('sys')}</button>`;
  $('#bottom').innerHTML=TAB.map(t=>`<button data-tab="${t.k}" ${ST.tab===t.k?'aria-current="page"':''}>${ic(t.i)}${t.t}</button>`).join('');
  applyTheme(store.get('theme','system'));
@@ -2213,29 +3292,35 @@ function renderChrome(){
 }
 
 /* ---------- 학습 경로 ---------- */
-const studyOrder=()=>RORD.flatMap(r=>C.filter(c=>RANK[c.id]===r));
+const TOPC=C.filter(c=>c.top);
+const score=c=>(c.jb||[]).length*3+((c.mk||'').includes('빨강')?2:0)+(c.min||0)/30;
+const studyOrder=()=>RORD.flatMap(r=>TOPC.filter(c=>RANK[c.id]===r).sort((a,b)=>score(b)-score(a)));
+const flowOrder=()=>TOPS.map(id=>byId[id]);
+const navOrder=c=>{if(!c.top&&c.par){return byId[c.par].kids.map(id=>byId[id])}return PREF.group==='rank'?studyOrder():flowOrder()};
 const nextCard=()=>{const o=studyOrder();return o.find(c=>CS[c.id]==='x')||o.find(c=>!CS[c.id])||o.find(c=>CS[c.id]==='h')||null};
 
 /* ---------- concept list ---------- */
-const FILTERS=[['all','전체'],['S','S 족보'],['A','A 핵심'],['B','B 기본'],['C','C 참고'],['weak','모름, 헷갈림'],['g2','2장'],['g3','3장'],['g6','6·7장'],['gS','해도도식'],['gJ','진도 밖']];
-function passF(c){const f=ST.filter;if(f==='all')return true;if(RORD.includes(f))return RANK[c.id]===f;if(f==='weak')return CS[c.id]==='x'||CS[c.id]==='h';return c.g===f}
+const FILTERS=[['all','전체'],['S','S 최우선'],['A','A 핵심'],['B','B 기본'],['weak','모름, 헷갈림'],['red','빨강 강조'],['mid','중간 범위 (1~5단계)'],['fin','기말 진도 (6~10단계)']];
+function passF(c){const f=ST.filter;if(f==='all')return true;if(RORD.includes(f))return RANK[c.id]===f;if(f==='weak')return CS[c.id]==='x'||CS[c.id]==='h';if(f==='red')return (c.mk||'').includes('빨강');const n=stageOf(c.id).n;return f==='mid'?n<=5:n>=6}
+const topChips=c=>`${(c.mk||'').includes('빨강')?`<span class="tag t-red">${ic('flag')}빨강</span>`:''}${(c.jb||[]).length?`<span class="tag t-jbn">${ic('quiz')}족보 ${c.jb.length}회</span>`:''}`;
 const pgTxt=c=>/^\d/.test(c.p)?'p.'+c.p:c.p;
 function rowHtml(c){
  const a=PREF.en?enPrompt(c):c.t,b=PREF.en?c.t:c.en;
- return `<button class="row" data-go="${c.id}"><span class="rid">${c.id}</span><span class="rb"><span class="rn">${esc(a)} ${rankTag(c.id)}${c.tags.filter(t=>t!=='족보').map(tagHtml).join('')}</span><span class="rm">${esc(b)} · ${esc(pgTxt(c))}${FIG[c.id]?' · 그림':''}</span></span>${csTag(c.id)}<span class="chev">${ic('chev')}</span></button>`;
+ const kn=(c.kids||[]).length,tn=(TT[c.id]||[]).length;
+ return `<button class="row" data-go="${c.id}"><span class="rid">${c.id}</span><span class="rb"><span class="rn">${esc(a)} ${rankTag(c.id)}${c.top?topChips(c):''}</span><span class="rm">${esc(b)} · ${esc(pgTxt(c))}${c.min?' · 강의 약 '+c.min+'분':''}${kn?' · 세부 '+kn:''}${tn?' · 소용어 '+tn:''}</span></span>${csTag(c.id)}<span class="chev">${ic('chev')}</span></button>`;
 }
 function groupsHtml(){
  if(PREF.group==='rank')return RORD.map(r=>{const cs=studyOrder().filter(c=>RANK[c.id]===r&&passF(c));if(!cs.length)return '';
   return `<section class="card"><div class="chead"><h3>${rankTag(cs[0].id)} ${cs.length}개</h3><span class="meta hm">${esc(RANKS[r].d)}</span></div><div class="rows">${cs.map(rowHtml).join('')}</div></section>`}).join('');
- return GROUPS.map(g=>{const cs=C.filter(c=>c.g===g.k&&passF(c));if(!cs.length)return '';
-  return `<section class="card"><div class="chead"><h3>${esc(g.t)}</h3><span class="meta">p.${esc(g.p)} · ${esc(g.lec)}</span></div><div class="rows">${cs.map(rowHtml).join('')}</div></section>`}).join('');
+ return STAGES.map(g=>{const cs=g.ids.map(id=>byId[id]).filter(passF);if(!cs.length)return '';
+  return `<section class="card"><div class="chead"><h3>${g.n}. ${esc(g.t)}</h3><span class="meta hm">${esc(g.q)}</span></div><div class="rows">${cs.map(rowHtml).join('')}</div></section>`}).join('');
 }
 function listView(){
- const n=C.length,cnt=k=>C.filter(c=>CS[c.id]===k).length,ok=cnt('ok'),h=cnt('h'),x=cnt('x'),no=n-ok-h-x;
+ const n=TOPC.length,cnt=k=>TOPC.filter(c=>CS[c.id]===k).length,ok=cnt('ok'),h=cnt('h'),x=cnt('x'),no=n-ok-h-x;
  const nx=nextCard();
- const rrows=RORD.map(r=>{const cs=C.filter(c=>RANK[c.id]===r),o=cs.filter(c=>CS[c.id]==='ok').length;
+ const rrows=RORD.filter(r=>TOPC.some(c=>RANK[c.id]===r)).map(r=>{const cs=TOPC.filter(c=>RANK[c.id]===r),o=cs.filter(c=>CS[c.id]==='ok').length;
   return `<div class="rrow"><div class="rrt">${rankTag(cs[0].id)}<span class="meta">${esc(RANKS[r].d)}</span></div><div class="rrb"><div class="bar thin"><i style="flex:${o||0.0001};background:var(--ok)"></i><i style="flex:${cs.length-o};background:var(--line)"></i></div><span class="rrn">${o} / ${cs.length}</span></div></div>`}).join('');
- return `<div class="phead"><div class="eyebrow">개념서 · 2장 ~ 12/2 진도</div><h1>개념 ${n}개</h1><p>S → A → B → C 순서로. 카드마다 시험용 5줄판, 외울 키워드, 학습 상태 체크, 그림 ${Object.keys(FIG).length}장.</p></div>
+ return `<div class="phead"><div class="eyebrow">개념서 · 2학기 전 범위 (9/2 ~ 12/9)</div><h1>큰 주제 ${n}개</h1><p>주제 안에 세부 카드 ${C.filter(c=>!c.top).length}개, 소용어 ${Object.values(TT).reduce((a,b)=>a+b.length,0)}개. S → A → B 순서로. 답안은 문장형과 개조식 둘 다.</p></div>
  <div class="grid two">
   <section class="card full"><div class="chead"><h3>학습 경로</h3>${nx?`<button class="btn pri sm" data-go="${nx.id}">이어서 공부 · ${nx.id} ${esc(nx.t)}${ic('chev','s')}</button>`:`<span class="tag t-ok">${ic('check')}전부 외움</span>`}</div>
    <div class="rrows">${rrows}</div>
@@ -2245,11 +3330,11 @@ function listView(){
    <div class="bar" role="img" aria-label="외움 ${ok}, 헷갈림 ${h}, 모름 ${x}, 미학습 ${no}"><i style="flex:${ok||0.0001};background:var(--ok)"></i><i style="flex:${h};background:var(--m)"></i><i style="flex:${x};background:var(--u)"></i><i style="flex:${no};background:var(--line)"></i></div>
    <div class="legend"><span><i style="background:var(--ok)"></i>외움 ${ok}</span><span><i style="background:var(--m)"></i>헷갈림 ${h}</span><span><i style="background:var(--u)"></i>모름 ${x}</span><span><i style="background:var(--line)"></i>미학습 ${no}</span></div></section>
   <section class="card"><div class="chead"><h3>기말 정보</h3><span class="tag t-ck">${ic('info')}녹음 · 족보 기준</span></div>
-   <dl class="kv"><dt>형식</dt><dd>영문 용어 서술 (1~2줄, 5~6줄)</dd><dt>족보</dt><dd>2학기 중간 = 2025 족보 그대로</dd><dt>계산</dt><dd>쪽지시험 전용</dd><dt>일정</dt><dd>12/14(월) 7교시 16:00, 강의실 6204</dd></dl></section>
+   <dl class="kv"><dt>형식</dt><dd>영문 용어 서술: 짧은 1~2줄, 긴 5~6줄 — 긴 문제는 개조식, 표, 그림</dd><dt>범위</dt><dd>2학기 강의 전체 (중간 범위 포함)</dd><dt>족보</dt><dd>올해 중간 = 2025 중간 족보 그대로 → 2025 기말 10문항 = S</dd><dt>계산</dt><dd>쪽지시험 전용</dd><dt>일정</dt><dd>12/14(월) 7교시 16:00, 강의실 6204</dd></dl></section>
  </div>
  <div class="lctl">
   <div class="chips" role="group" aria-label="필터">${FILTERS.map(([k,t])=>`<button class="chip" data-filter="${k}" aria-pressed="${ST.filter===k}">${t}</button>`).join('')}</div>
-  <div class="lseg"><div class="seg" role="group" aria-label="묶기"><button data-pref="group:rank" aria-pressed="${PREF.group==='rank'}">등급별</button><button data-pref="group:ch" aria-pressed="${PREF.group==='ch'}">장별</button></div>
+  <div class="lseg"><div class="seg" role="group" aria-label="묶기"><button data-pref="group:rank" aria-pressed="${PREF.group==='rank'}">등급별</button><button data-pref="group:ch" aria-pressed="${PREF.group==='ch'}">흐름 순</button></div>
   <div class="seg" role="group" aria-label="제목 언어"><button data-pref="en:0" aria-pressed="${!PREF.en}">한글 먼저</button><button data-pref="en:1" aria-pressed="${PREF.en}">영문 먼저</button></div></div>
  </div>
  <div id="glist">${groupsHtml()||'<section class="card"><div class="empty">'+ic('check')+'<b>해당 카드 없음</b>필터를 바꿔 보세요</div></section>'}</div>`;
@@ -2259,11 +3344,19 @@ function listView(){
 function linkRow(to,n){const tgt=to&&byId[to];return `<div class="link"><div class="ln">${esc(n)}</div>${tgt?`<button class="go" data-go="${to}">${esc(to)} ${esc(tgt.t)}${ic('chev','s')}</button>`:''}</div>`}
 let hideAns=store.get('hide',false);
 function csSeg(id){return `<div class="csbox"><span class="meta">이 카드 학습 상태</span><div class="seg" role="group" aria-label="학습 상태">${[['ok','외움','check'],['h','헷갈림','q'],['x','모름','x']].map(([k,t,i])=>`<button data-cs="${k}" aria-pressed="${CS[id]===k}" class="cs-${k}">${ic(i,'s')}${t}</button>`).join('')}</div></div>`}
+const FLG={R:['빨강','t-red'],B:['파랑','t-blue'],J:['족보','t-jbn']};
+function ttRow([ko,en,def,f]){return `<div class="ttr"><div class="ttk"><b>${esc(ko)}</b><span>${esc(en)}</span></div><div class="ttd" data-reveal>${esc(def)}</div>${f?`<div class="ttf">${[...f].map(k=>`<span class="tag ${FLG[k][1]}">${FLG[k][0]}</span>`).join('')}</div>`:''}</div>`}
+const CIR='①②③④⑤⑥';
+function gaeHtml(G){if(!G)return '';
+ return `<div class="answer gae" data-reveal><div class="gd"><span class="ty ty-def">정의</span><span>${G.d}</span></div>
+  <ol class="gp">${G.p.map(([k,v],i)=>`<li><span class="gn">${CIR[i]}</span><span><b class="gk">${k}</b> ${v}</span></li>`).join('')}</ol>
+  ${G.tb?`<div class="gtb"><table><thead><tr>${G.tb.h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${G.tb.r.map(rw=>`<tr>${rw.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}
+  ${G.fig?`<div class="gfig">${ic('pen','s')}<span><b>그림</b> ${G.fig}</span></div>`:''}</div>`}
 function ansBody(c,A){
  const kw=A.kw.map(([t,x])=>`<div class="kwi"><span class="ty ty-${t}">${TY[t]}</span><span>${x}</span></div>`).join('');
  const leg=['def','cls','why','vs','use'].map(t=>`<span><span class="ty ty-${t}">${TY[t]}</span></span>`).join('');
  const ex=EXAM[c.id],exn=strip(ex).length;
- const F=FIG[c.id],scn=SCENES.find(x=>x.c===c.id);
+ const F=c.top?figOf(c.id):FIG[c.id],scn=SCENES.find(x=>x.c===c.id||(c.kids||[]).includes(x.c));const G=GAE[c.id],exMode=G&&PREF.ex!=='sen'?'gae':'sen';const tt=TT[c.id]||[];
  return `<div class="${hideAns?'hid':''}" id="answ">
   <div class="one">${A.one}</div>
   ${F?`<figure class="fig">${F.h}<figcaption>${ic('bulb','s')}<span>${F.cap}</span>${scn?`<button class="btn ghost sm" data-scene="${scn.k}">${ic('play','s')}애니메이션</button>`:''}</figcaption></figure>`:''}
@@ -2271,8 +3364,10 @@ function ansBody(c,A){
   <div class="kwl">${kw}</div>
   <div class="ahead"><h3>짧은판 <span class="meta">1~2줄${hideAns?' · 눌러서 열기':''}</span></h3><button class="btn quiet" data-hide aria-pressed="${hideAns}">${ic(hideAns?'sun':'moon','s')}${hideAns?'답안 보이기':'답안 가리기'}</button></div>
   <div class="answer short" data-reveal>${fmtAns(A.short)}</div>
-  <div class="ahead"><h3>시험용 5줄판 <span class="meta">약 ${exn}자 · 손글씨 약 ${Math.max(2,Math.ceil(exn/38))}줄</span></h3></div>
-  <div class="answer exam" data-reveal>${fmtAns(ex)}</div>
+  <div class="ahead"><h3>시험 답안 <span class="meta hm2">${exMode==='gae'?'개조식 · 밑줄, 표, 그림으로 한눈에':'문장형 5줄판 · 약 '+exn+'자, 손글씨 약 '+Math.max(2,Math.ceil(exn/38))+'줄'}</span></h3>${G?`<div class="seg sm" role="group" aria-label="답안 형식"><button data-pref="ex:gae" aria-pressed="${exMode==='gae'}">개조식</button><button data-pref="ex:sen" aria-pressed="${exMode==='sen'}">문장형</button></div>`:''}</div>
+  ${exMode==='gae'?gaeHtml(G):`<div class="answer exam" data-reveal>${fmtAns(ex)}</div>`}
+  ${tt.length?`<div class="ahead"><h3>소용어 ${tt.length}개 <span class="meta">짧은 문항(1~2줄) 대비 · 영어 용어로 출제</span></h3></div><div class="tt">${tt.map(ttRow).join('')}</div>`:''}
+  ${(c.kids||[]).length?`<button class="btn sec sm" data-sub="kids" style="margin:6px 0 4px">${ic('book','s')}세부 카드 ${c.kids.length}개 보기${ic('chev','s')}</button>`:''}
   <details class="more" open><summary>${ic('chev','s')}설명판 <span class="meta">약 ${strip(A.long).length}자 · 이해용, 외울 필요 없음</span></summary><div class="answer" data-reveal style="margin-top:8px">${fmtAns(A.long)}</div></details>
   <div class="cos">
    ${A.memo?`<div class="co tip">${ic('bulb')}<div><b>외우기.</b> ${A.memo}</div></div>`:''}
@@ -2285,60 +3380,81 @@ function ansBody(c,A){
 }
 function subBody(c){
  const A=ANS[c.id];
+ if(ST.sub==='kids'&&(c.kids||[]).length){return `<div class="co gray" style="margin-bottom:14px">${ic('info')}<div><b>세부 카드.</b> 큰 주제 답안을 먼저, 세부는 이해와 짧은 문항 대비용.</div></div><div class="rows">${c.kids.map(id=>byId[id]).map(k=>`<button class="row" data-go="${k.id}"><span class="rid">${k.id}</span><span class="rb"><span class="rn">${esc(k.t)}</span><span class="rm">${esc(strip(ANS[k.id].one))}</span></span>${csTag(k.id)}<span class="chev">${ic('chev')}</span></button>`).join('')}</div>`}
  if(ST.sub==='link'){
   let h=`<div class="co gray" style="margin-bottom:14px">${ic('info')}<div><b>둘러보기용.</b> 외울 것은 답안 탭의 "외울 키워드"와 시험용 5줄판.</div></div>`;
   ['cls','why','vs','use'].forEach(t=>{const ls=c.L.filter(l=>l[1]===t);if(!ls.length)return;
    h+=`<div class="lgrp"><div class="lh"><span class="ty ty-${t}">${TY[t]}</span><span class="meta">${TYD[t]}</span></div>${ls.map(([to,,n])=>linkRow(to,n)).join('')}</div>`});
   const bl=(BACK[c.id]||[]).filter(b=>!c.L.some(l=>l[0]===b.from));
-  const lecs=LECTURES.filter(l=>l.ids.includes(c.id));
+  
   h+=`<div class="lgrp"><div class="lh"><span class="ty ty-def">앞뒤 연결</span><span class="meta">이 개념을 가리키는 카드 · 다룬 강의</span></div>`;
   if(bl.length)h+=`<div class="minis" style="margin-bottom:10px">${bl.map(b=>`<button class="mini" data-go="${b.from}"><span class="mid">${b.from}</span>${esc(byId[b.from].t)}<span class="ty ty-${b.t}" style="font-size:11px;padding:0 6px">${TY[b.t]}</span></button>`).join('')}</div>`;
-  h+=lecs.length?`<div class="minis">${lecs.map(l=>`<button class="mini" data-tab="m">${ic('mic','s')}${l.d} ${esc(l.t)}</button>`).join('')}</div>`:`<p class="meta">강의 진도표에 없음</p>`;
+  const lid=c.top?c.id:c.par;const lecs2=LECT25.filter(l=>l.ids.includes(lid));
+  h+=lecs2.length?`<div class="minis">${lecs2.map(l=>`<button class="mini" data-tab="m">${ic('mic','s')}${l.d} ${esc(l.t)}</button>`).join('')}</div>`:`<p class="meta">강의 진도표에 없음</p>`;
   return h+'</div>';
  }
  if(ST.sub==='src')return A.src.length?A.src.map(([r,q])=>`<div class="quote"><div class="eyebrow">${esc(r)}</div><p>${q}</p></div>`).join(''):`<div class="co gray">${ic('info')}<div><b>교재 원문 없음.</b> ${esc(A.sup||'강의 · 보충 기준으로 작성')}</div></div>`;
- if(ST.sub==='lec')return A.lec.length?A.lec.map(([t,n])=>`<div class="lrow"><span class="tm">${ic('mic','s')}${esc(t)}</span><p>${n}</p></div>`).join(''):`<div class="co gray">${ic('info')}<div><b>강의에서 다루지 않음.</b> 남은 강의(12/7 · 12/9)에서 나오면 추가.</div></div>`;
+ if(ST.sub==='lec')return A.lec.length?A.lec.map(([t,n])=>`<div class="lrow"><span class="tm">${ic('mic','s')}${esc(t)}</span><p>${n}</p></div>`).join(''):`<div class="co gray">${ic('info')}<div><b>강의에서 다루지 않음.</b> 교재 또는 족보 기준.</div></div>`;
  return ansBody(c,A);
 }
 function cardView(){
- const c=byId[ST.id],g=gOf(c.g);
- const ord=PREF.group==='rank'?studyOrder():C,ix=ord.indexOf(c),pv=ord[ix-1],nx=ord[ix+1];
+ const c=byId[ST.id],g=gOf(c.g)||{t:''};
+ const ord=navOrder(c),ix=ord.indexOf(c),pv=ord[ix-1],nx=ord[ix+1];
  if(ST.wantSub)ST.sub=ST.wantSub;
+ if(ST.sub==='kids'&&!(c.kids||[]).length)ST.sub='ans';
+ const st=c.top?stageOf(c.id):null,par=c.par&&byId[c.par];
  const h2=PREF.en?enPrompt(c):c.t,sub=PREF.en?c.t:c.en;
- return `<button class="back" data-tab="c">${ic('left','s')}개념 목록</button>
+ return `${par?`<button class="back" data-go="${par.id}">${ic('left','s')}상위 주제 · ${esc(par.t)}</button>`:`<button class="back" data-tab="c">${ic('left','s')}주제 목록</button>`}
  <article class="card">
-  <div class="eyebrow">${c.id} · ${esc(g.t)} · ${esc(/^\d/.test(c.p)?'교재 p.'+c.p:c.p)}${c.lec.length?' · 강의 '+c.lec.join(' · '):''}</div>
-  <div class="ctitle"><h2>${esc(h2)}</h2>${rankTag(c.id)}${c.tags.filter(t=>t!=='족보').map(tagHtml).join('')}<span id="cstag">${csTag(c.id)}</span></div>
+  <div class="eyebrow">${c.id} · ${st?esc(st.n+'. '+st.t):'세부 카드 · '+esc(par?par.t:g.t)} · ${esc(/^\d/.test(c.p)?'교재 p.'+c.p:c.p)}${c.lec.length?' · 강의 '+c.lec.join(' · '):''}</div>
+  <div class="ctitle"><h2>${esc(h2)}</h2>${rankTag(c.id)}${c.top?topChips(c):''}<span id="cstag">${csTag(c.id)}</span></div>
   <div class="cen">${esc(sub)}</div>
   <div class="rwhy">${ic(RKI[RANK[c.id]],'s')}${RANK[c.id]}등급 이유 · ${esc(rankWhy(c.id))}</div>
-  <div class="utabs" role="tablist">${[['ans','답안'],['link','연결'],['src','원문'],['lec','강의']].map(([k,t])=>`<button role="tab" data-sub="${k}" aria-selected="${ST.sub===k}">${t}</button>`).join('')}</div>
+  ${c.top&&((c.jb||[]).length||c.mk)?`<div class="jbline">${(c.jb||[]).map(j=>`<span class="tag t-jbn">${ic('quiz')}${esc(j)}</span>`).join('')}${c.mk?`<span class="tag t-red">${ic('flag')}${esc(c.mk)}</span>`:''}</div>`:''}
+  <div class="utabs" role="tablist">${[['ans','답안'],...((c.kids||[]).length?[['kids','세부 '+c.kids.length]]:[]),['link','연결'],['src','원문'],['lec','강의']].map(([k,t])=>`<button role="tab" data-sub="${k}" aria-selected="${ST.sub===k}">${t}</button>`).join('')}</div>
   <div id="subbody">${subBody(c)}</div>
  </article>
- <div class="pnav"><button class="btn sec sm" ${pv?`data-go="${pv.id}"`:'disabled'}>${ic('left','s')}${pv?esc(pv.id):'처음'}</button><span class="meta">${PREF.group==='rank'?'등급 순서':'장 순서'} ${ix+1} / ${ord.length}</span><button class="btn sec sm" ${nx?`data-go="${nx.id}"`:'disabled'}>${nx?esc(nx.id):'끝'}${ic('chev','s')}</button></div>`;
+ <div class="pnav"><button class="btn sec sm" ${pv?`data-go="${pv.id}"`:'disabled'}>${ic('left','s')}${pv?esc(pv.id):'처음'}</button><span class="meta">${c.par?'세부 카드':PREF.group==='rank'?'등급 순서':'흐름 순서'} ${ix+1} / ${ord.length}</span><button class="btn sec sm" ${nx?`data-go="${nx.id}"`:'disabled'}>${nx?esc(nx.id):'끝'}${ic('chev','s')}</button></div>`;
 }
 
 /* ---------- map ---------- */
 function node(id){const c=byId[id];return `<button class="node" data-go="${id}"><span>${id} · ${RANK[id]}</span><b>${esc(c.t)}</b></button>`}
+const chipT=id=>{const c=byId[id];return `<button class="mini${RANK[id]==='S'?' jb':''}" data-go="${id}"><span class="mid">${RANK[id]}</span>${esc(c.t)}</button>`};
 function mapView(){
- const frame=['def','cls','why','vs','use'].map((t,i)=>`<div class="fs"><span class="ty ty-${t}">${i+1} ${TY[t]}</span><p>${TYD[t]}${t==='def'?'<span class="meta">필수 · 짧은 문항은 여기에 하나만 더 붙이고 끝</span>':''}</p></div>`).join('');
- const tl=LECTURES.map(l=>`<div class="ti"><div class="td">${l.d}</div><div class="tr"><i></i></div><div class="tb"><div class="tt">${esc(l.t)}</div><div class="tp">교재 ${esc(l.p)}쪽</div>${l.jump?`<div class="jump">${ic('jump','s')}${esc(l.jump)}</div>`:''}<div class="minis">${l.ids.map(id=>`<button class="mini${RANK[id]==='S'?' jb':''}" data-go="${id}"><span class="mid">${id}</span>${esc(byId[id].t)}</button>`).join('')}</div></div></div>`).join('');
+ const stg=STAGES.map((g,i)=>`${i===5?`<div class="stdiv"><span>여기부터 기말 진도 (10/19 ~)</span></div>`:''}<div class="stg">
+  <div class="stn"><b>${g.n}</b>${i<STAGES.length-1?'<i></i>':''}</div>
+  <div class="stb"><div class="stt"><h3>${esc(g.t)}</h3><span class="stq">${esc(g.q)}</span></div>
+   <p class="stw">${esc(g.why)}</p>
+   <div class="minis">${g.ids.map(chipT).join('')}</div>
+   ${i<STAGES.length-1?`<p class="stl">${ic('arrow','s')}${esc(g.link)}</p>`:''}</div></div>`).join('');
+ const cnt={};JBHIST.forEach(j=>j.ids.forEach(id=>cnt[id]=(cnt[id]||0)+1));
+ const top=Object.entries(cnt).filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]);
+ const jb=`<div class="tbl"><table><thead><tr><th>시험</th><th>문항</th><th class="hm">주제</th></tr></thead><tbody>${JBHIST.map(j=>`<tr><td><b>${esc(j.y)}</b></td><td>${esc(j.q)}</td><td class="hm"><div class="minis">${[...new Set(j.ids)].map(chipT).join('')}</div></td></tr>`).join('')}</tbody></table></div>`;
+ const tl=LECT25.map(l=>`<div class="ti"><div class="td">${l.d}<span class="tmin">${l.min}분</span></div><div class="tr"><i></i></div><div class="tb"><div class="tt">${esc(l.t)}</div><div class="tp">${esc(l.s)}</div>${l.jump?`<div class="jump">${ic('jump','s')}${esc(l.jump)}</div>`:''}${l.ids.length?`<div class="minis">${l.ids.map(chipT).join('')}</div>`:''}</div></div>`).join('');
  const chains=CHAINS.map(ch=>{let h='';ch.c.forEach((x,i)=>{if(i%2===0)h+=node(x);else h+=`<span class="arr"><span class="ty ty-${x}">${TY[x]}</span>${ic('arrow','s')}</span>`});
   return `<section class="card chcard"><div class="chead"><h3>${esc(ch.t)}</h3><span class="meta">${esc(ch.s)}</span></div><div class="chain">${h}</div></section>`}).join('');
- const jb=`<div class="tbl"><table><thead><tr><th>족보 문항</th><th>개념</th><th class="hm">근거</th></tr></thead><tbody>${JOKBO.map(j=>`<tr class="click" data-go="${j.id}" tabindex="0"><td>${esc(j.q)}</td><td><span class="meta">${j.id}</span> ${esc(byId[j.id].t)}</td><td class="hm"><span class="tag ${j.st.includes('확인')?'t-ck':j.st.includes('진도 전')||j.st.includes('밖')?'t-hw':'t-ok'}">${j.st.includes('확인')?ic('q'):j.st.includes('진도 전')||j.st.includes('밖')?ic('info'):ic('quiz')}${esc(j.st)}</span></td></tr>`).join('')}</tbody></table></div>`;
- return `<div class="phead"><div class="eyebrow">연결지도</div><h1>키워드를 잇는 법</h1><p>정의를 고정하고, 연결은 네 가지 유형으로만. 강의가 앞뒤로 오간 곳은 사슬로 묶음.</p></div>
- <div class="grid two">
-  <section class="card"><div class="chead"><h3>답안 쓰는 틀</h3><span class="meta">5단</span></div><div class="frame">${frame}</div>
-   <div class="co hi" style="margin-top:14px">${ic('bulb')}<div><b>짧은 문항(1~2줄):</b> 정의 + 분류나 원리 하나. <b>긴 문항(5~6줄):</b> 시험용 5줄판 — 약 200자.</div></div></section>
-  <section class="card"><div class="chead"><h3>예시 · Meridional parts</h3>${rankTag('3-03')}</div>
-   <div class="legend" style="margin-top:0">${['def','cls','why','vs','use'].map(t=>`<span><span class="ty ty-${t}">${TY[t]}</span></span>`).join('')}</div>
-   <div class="answer exam">${fmtAns(EXAM['3-03'])}</div>
-   <div class="co tip" style="margin-top:12px">${ic('bulb')}<div><b>외우기.</b> 색 덩어리 순서 = 쓰는 순서. 숫자 하나(2158.5)는 꼭 넣기.</div></div><button class="btn ghost sm" data-go="3-03" style="margin-top:8px">카드에서 보기${ic('chev','s')}</button></section>
-  <section class="card full"><div class="chead"><h3>등급 기준</h3><span class="meta">S → A → B → C 순서로 공부</span></div>
-   <div class="rrows">${RORD.map(r=>{const cs=C.filter(c=>RANK[c.id]===r);return `<div class="rrow"><div class="rrt">${rankTag(cs[0].id)}<span class="meta">${esc(RANKS[r].d)} · ${cs.length}개</span></div></div>`}).join('')}</div></section>
-  <section class="card full"><div class="chead"><h3>2025 기말 족보 → 개념 위치</h3><span class="meta">10문항 = S등급</span></div>${jb}
-   <div class="co trap" style="margin-top:12px">${ic('info')}<div><b>진도 밖 4개</b>(소개정, 시계 제한, Abeam, Mollweide)는 남은 강의에서 다룰 가능성. OCEAN은 10/14 강의(대양 정의)로 확인. <b>moment만 단서 없음</b> — 추정 답안.</div></div></section>
-  <section class="card full"><div class="chead"><h3>진도 흐름</h3><span class="meta">강의 12회 · 앞뒤로 오간 곳 표시</span></div><div class="tl">${tl}</div></section>
+ return `<div class="phead"><div class="eyebrow">흐름</div><h1>한 학기를 한 장으로</h1><p>문제 풀기 전에 전체 흐름부터. 단계마다 무엇을 묻는지, 왜 배우는지, 다음 단계와 어떻게 이어지는지.</p></div>
+ <section class="card full"><div class="chead"><h3>흐름 10단계</h3><span class="meta">항해 = 위치, 방향, 거리를 정하는 일</span></div><div class="stgs">${stg}</div></section>
+ <div class="grid two" style="margin-top:18px">
+  <section class="card"><div class="chead"><h3>교수님이 좋아하는 것</h3><span class="meta">족보 5회분 + 강의 발언</span></div>
+   <div class="likes">${LIKES.map(([k,v])=>`<div class="lk"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div></section>
+  <section class="card"><div class="chead"><h3>답안 쓰는 법</h3><span class="meta">10/21 강의 17:33 ~ 28:52</span></div>
+   <div class="likes">
+    <div class="lk"><b>구성</b><span>짧게 1~2줄 3문제 + 길게 5~6줄 2문제 (대문제)</span></div>
+    <div class="lk"><b>원칙</b><span>"글씨를 많이 쓴다고 이기는 게 아니다" — 많은 내용을 줄여 한눈에</span></div>
+    <div class="lk"><b>방법</b><span>①, ② 개조식, 특징, 장점, 단점에 밑줄, 표, 그림, 색</span></div>
+    <div class="lk"><b>이 앱</b><span>카드마다 개조식 답안(표, 그림 안내 포함) + 문장형 5줄판 둘 다</span></div></div></section>
+  <section class="card full"><div class="chead"><h3>족보 5회분</h3><span class="meta">문제는 모두 영어 용어 · 주제를 누르면 카드로</span></div>${jb}
+   <div class="co hi" style="margin-top:12px">${ic('bulb')}<div><b>여러 번 나온 주제.</b> ${top.map(([id,n])=>`<button class="mini" data-go="${id}">${esc(byId[id].t)} <b>${n}회</b></button>`).join(' ')}</div></div>
+   <div class="co gray" style="margin-top:10px">${ic('info')}<div><b>족보는 참고, 강의가 우선.</b> 올해 중간은 2025 족보와 같았음 → 2025 기말 10문항을 S로. 다만 범위가 학기 전체로 늘었으니 중간 범위의 반복 주제(컴퍼스 오차, 해리, 조석)도 함께.</div></div></section>
+  <section class="card"><div class="chead"><h3>족보 정리본 빨강</h3><span class="meta">선배정리본 1, 정리.hwpx</span></div>
+   <div class="rows">${REDS.map(([id,s])=>`<button class="row" data-go="${id}"><span class="rid">${id}</span><span class="rb"><span class="rn">${esc(byId[id].t)}</span><span class="rm">${esc(s)}</span></span><span class="tag t-red">빨강</span><span class="chev">${ic('chev')}</span></button>`).join('')}</div></section>
+  <section class="card"><div class="chead"><h3>족보 정리본 파랑</h3><span class="meta">빨강 다음</span></div>
+   <div class="rows">${BLUES.map(([id,s])=>`<button class="row" data-go="${id}"><span class="rid">${id}</span><span class="rb"><span class="rn">${esc(byId[id].t)}</span><span class="rm">${esc(s)}</span></span><span class="tag t-blue">파랑</span><span class="chev">${ic('chev')}</span></button>`).join('')}</div></section>
+  <section class="card full"><div class="chead"><h3>12/9 실무 예시 · 목포대교 통과</h3><span class="meta">기준면 + 조석 + 교량표지를 한 번에 엮기</span></div>
+   <div class="flowrow">${[['배 높이 55m vs 목포대교 54m','3-11'],['교량 높이는 약최고고조면 기준','3-11'],['조석표로 조차, 조시 확인','N-10'],['물이 낮을 때, 중앙등(백) 사이로 통과','N-13']].map(([s,id],i)=>`${i?`<span class="fa">${ic('arrow','s')}</span>`:''}<button class="fb" data-go="${id}">${esc(s)}<span class="meta">${id}</span></button>`).join('')}</div></section>
  </div>
+ <section class="card full" style="margin-top:18px"><div class="chead"><h3>강의 타임라인 ${LECT25.length}회</h3><span class="meta">강의 시간 = 다룬 비중 · 한 줄 = 그날 강조</span></div><div class="tl">${tl}</div></section>
  <h2 style="margin:28px 0 14px">연결 사슬 ${CHAINS.length}개</h2>
  <div class="grid">${chains}</div>`;
 }
@@ -2363,15 +3479,17 @@ const ITEMS={};
 const norm=s=>String(s).replace(/\(.*?\)|[\s·\-—,.()]/g,'').toLowerCase();
 C.forEach(c=>{
  const acc=c.t.replace(/\(.*?\)/g,'').split(/[·,]|(?<=[가-힣])[과와] /).map(s=>s.trim()).filter(s=>s.length>=2);
- ITEMS['e:'+c.id]={id:'e:'+c.id,ty:1,c:c.id,acc};
+ if(!/^N-/.test(c.id))ITEMS['e:'+c.id]={id:'e:'+c.id,ty:1,c:c.id,acc};
  ITEMS['r:'+c.id]={id:'r:'+c.id,ty:5,c:c.id};
  ANS[c.id].kw.forEach(([t,x],j)=>{if(t!=='def')ITEMS[`k:${c.id}:${j}`]={id:`k:${c.id}:${j}`,ty:3,c:c.id,t,x}});
 });
 QB.forEach(([c,q,a,...w],i)=>ITEMS['b:'+i]={id:'b:'+i,ty:2,c,q,a,w});
 QW.forEach(([c,seg,bad,fix],i)=>ITEMS['w:'+i]={id:'w:'+i,ty:4,c,seg,bad,fix});
+Object.entries(TT).forEach(([c,rows])=>rows.forEach(([ko,en,def],j)=>{const acc=ko.split(/,\s*/).map(s=>s.trim()).filter(s=>s.length>=2);if(acc.length&&/[가-힣]/.test(ko))ITEMS[`t:${c}:${j}`]={id:`t:${c}:${j}`,ty:1,c,ko,en,acc}}));
+{const have=new Set(TERMS.map(x=>x[1]));Object.entries(TT).forEach(([c,rows])=>rows.forEach(([ko,en,def])=>{if(have.has(ko)||/,/.test(ko)||!/^[가-힣 ]+$/.test(ko))return;have.add(ko);let h=def;ko.split(' ').forEach(w=>{if(w.length>=2)h=h.split(w).join('○○')});TERMS.push([c,ko,en,h])}))}
 TERMS.forEach(([c,ko,en,hint],i)=>ITEMS['s:'+i]={id:'s:'+i,ty:6,c,ko,en,hint});
-const answerText=it=>it.ty===6?it.ko:it.ty===1?byId[it.c].t:it.ty===2?it.a:it.ty===3?TY[it.t]:it.ty===4?it.fix:'5줄판';
-const promptHtml=it=>it.ty===6?`${esc(chosung(it.ko))} — ${esc(it.en)}`:it.ty===1?esc(enPrompt(byId[it.c])):it.ty===2?esc(it.q):it.ty===3?`${esc(byId[it.c].t)} — ${it.x}`:it.ty===4?esc(it.seg.join(' ')):`${esc(enPrompt(byId[it.c]))} — 답안 떠올리기`;
+const answerText=it=>it.ty===6?it.ko:it.ty===1?(it.ko||byId[it.c].t):it.ty===2?it.a:it.ty===3?TY[it.t]:it.ty===4?it.fix:'5줄판';
+const promptHtml=it=>it.ty===6?`${esc(chosung(it.ko))} — ${esc(it.en)}`:it.ty===1?esc(it.en||enPrompt(byId[it.c])):it.ty===2?esc(it.q):it.ty===3?`${esc(byId[it.c].t)} — ${it.x}`:it.ty===4?esc(it.seg.join(' ')):`${esc(enPrompt(byId[it.c]))} — 답안 떠올리기`;
 function noteItems(){return Object.entries(REC).filter(([id,r])=>ITEMS[id]&&r.w>=2&&r.last==='x').map(([id])=>ITEMS[id])}
 const onceWrong=()=>Object.entries(REC).filter(([id,r])=>ITEMS[id]&&r.w===1&&r.last==='x').length;
 let QCFG=Object.assign({scope:'SA',type:'ladder',n:10},store.get('qcfg',{}));
@@ -2426,7 +3544,7 @@ function qBody(it){
  const r=QS.res[it.id],c=byId[it.c];
  let h='';
  if(it.ty===1){
-  h=`<div class="qterm">${esc(enPrompt(c))}</div><p class="meta" style="margin:-4px 0 14px">한글 용어를 써 보세요 · ${esc(c.id)}</p>
+  h=`<div class="qterm">${esc(it.en||enPrompt(c))}</div><p class="meta" style="margin:-4px 0 14px">한글 용어를 써 보세요 · ${esc(c.id)} ${esc(c.t)}</p>
   ${r?`<div class="typed">${esc(r.typed||'(빈칸)')}</div>`:`<form class="qin" data-qform><input id="qtxt" type="text" autocomplete="off" autocapitalize="off" placeholder="예: 점장위도" aria-label="답 입력"><button class="btn pri sm" type="submit">확인</button></form>`}`;
  }else if(it.ty===6){
   const k=(QS.hint&&QS.hint[it.id])||0,syl=[...it.ko.replace(/ /g,'')];
@@ -2441,7 +3559,7 @@ function qBody(it){
   ${r?`<div class="fixed">${it.seg.map((s,i)=>i===it.bad?`<b class="fixw">${esc(it.fix)}</b>`:esc(s)).join(' ')}</div>`:''}`;
  }else{
   h=`<div class="qterm">${esc(enPrompt(c))}</div><p class="meta" style="margin:-4px 0 14px">${esc(c.t)} · 5줄판을 머릿속으로(또는 종이에) 쓴 뒤 열기</p>
-  ${QS.show===it.id||r?`<div class="answer exam">${fmtAns(EXAM[c.id])}</div><div class="kwl" style="margin-top:12px">${ANS[c.id].kw.map(([t,x])=>`<div class="kwi"><span class="ty ty-${t}">${TY[t]}</span><span>${x}</span></div>`).join('')}</div>
+  ${QS.show===it.id||r?`${GAE[c.id]?gaeHtml(GAE[c.id]):''}<div class="answer exam"${GAE[c.id]?' style="margin-top:10px"':''}>${fmtAns(EXAM[c.id])}</div><div class="kwl" style="margin-top:12px">${ANS[c.id].kw.map(([t,x])=>`<div class="kwi"><span class="ty ty-${t}">${TY[t]}</span><span>${x}</span></div>`).join('')}</div>
    ${r?'':`<p class="meta" style="margin:14px 0 8px">스스로 채점 — 카드 학습 상태에도 반영</p><div class="seg grade" role="group">${[['ok','외움','check'],['h','헷갈림','q'],['x','모름','x']].map(([k,t,i])=>`<button data-qself="${k}" class="cs-${k}">${ic(i,'s')}${t}</button>`).join('')}</div>`}`
    :`<button class="btn sec" data-qshow style="width:100%">5줄판 열기</button>`}`;
  }
@@ -2528,7 +3646,7 @@ document.addEventListener('click',e=>{
  if(t.hasAttribute('data-hide')){hideAns=!hideAns;store.set('hide',hideAns);rerenderSub();return}
  if(t.hasAttribute('data-reveal')){t.classList.toggle('show');return}
  if(d.filter){ST.filter=d.filter;rerenderList();return}
- if(d.pref){const [k,v]=d.pref.split(':');PREF[k]=k==='en'?v==='1':v;savePREF();rerenderList();return}
+ if(d.pref){const [k,v]=d.pref.split(':');PREF[k]=k==='en'?v==='1':v;savePREF();if(k==='ex'){rerenderSub();return}rerenderList();return}
  if(d.cs){setCS(ST.id,d.cs);document.querySelectorAll('[data-cs]').forEach(b=>b.setAttribute('aria-pressed',CS[ST.id]===b.dataset.cs));$('#cstag').innerHTML=csTag(ST.id);renderChrome();return}
  if(d.qcfg){const [k,v]=d.qcfg.split(':');QCFG[k]=k==='n'?+v:v;store.set('qcfg',QCFG);rerenderMain(false);return}
  if(t.hasAttribute('data-qstart')){startQuiz();return}
@@ -2559,7 +3677,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft'&&QS.i){document.querySelector('[data-qnav="-1"]').click();return}
  }
  if(ST.tab==='a'){if(e.key==='ArrowRight'&&SCENES[ST.scene+1])go('a',SCENES[ST.scene+1].k);if(e.key==='ArrowLeft'&&SCENES[ST.scene-1])go('a',SCENES[ST.scene-1].k)}
- if(ST.tab==='c'&&ST.id){const ord=PREF.group==='rank'?studyOrder():C,ix=ord.findIndex(c=>c.id===ST.id);
+ if(ST.tab==='c'&&ST.id){const ord=navOrder(byId[ST.id]),ix=ord.findIndex(c=>c.id===ST.id);
   if(e.key==='ArrowRight'&&ord[ix+1])go('c',ord[ix+1].id);if(e.key==='ArrowLeft'&&ord[ix-1])go('c',ord[ix-1].id)}
 });
 ST.sub='ans';ST.wantSub=store.get('sub','ans');ST.filter=store.get('filter','all');if(!FILTERS.some(f=>f[0]===ST.filter))ST.filter='all';
