@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>조선학개론 기말 통합 ver8</title>
+<title>조선학개론 기말 통합 ver9</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -556,7 +556,7 @@ details.lq .lrow{background:transparent;padding:6px 0;margin:0}
 </div>
 <script>
 /* ===== 조선학개론 기말 DATA ===== */
-const VER='ver8';
+const VER='ver9';
 const FR=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
 const SQ=x=>`√<span class="ov">${x}</span>`;
 
@@ -2614,7 +2614,7 @@ function groupsHtml(){
 function listView(){
  const n=C.length,cnt=k=>C.filter(c=>CS[c.id]===k).length,ok=cnt('ok'),h=cnt('h'),x=cnt('x'),no=n-ok-h-x,tot=n+TODO2.length;
  const nx=nextCard();
- const vn=+VER.replace('ver',''),steps=[['ver1','저항 R1–R12'],['ver2','추진 P1–P11'],['ver3','운동 · 조종 M1–C7'],['ver4','4장 구조 · 5장 보조 · 모의고사'],['ver5','규격 v2 최종 검토'],['ver6','기호 설명 추가'],['ver7','퀴즈 전체 풀기'],['ver8','6장 의장 · 강의 개념서 · 연결지도 · 기출 원문']].map((s,i)=>[...s,i<vn?1:0]);
+ const vn=+VER.replace('ver',''),steps=[['ver1','저항 R1–R12'],['ver2','추진 P1–P11'],['ver3','운동 · 조종 M1–C7'],['ver4','4장 구조 · 5장 보조 · 모의고사'],['ver5','규격 v2 최종 검토'],['ver6','기호 설명 추가'],['ver7','퀴즈 전체 풀기'],['ver8','6장 의장 · 강의 개념서 · 연결지도 · 기출 원문'],['ver9','1번 틀려도 오답노트']].map((s,i)=>[...s,i<vn?1:0]);
  return `<div class="phead"><div class="eyebrow">개념서 · 교수님 용어표 3–4장 기준</div><h1>${TODO2.length?`용어 ${tot}개 중 ${n}개 작성`:`용어표 ${C.filter(c=>c.tags.includes('용')).length}개 + 보조 ${C.filter(c=>!c.tags.includes('용')).length}개 완성`}</h1><p>중간고사는 용어표에서 거의 다 출제. 카드마다 핵심 → 객관식 포인트 → 서술 3줄 → 근거.</p></div>
  <div class="arow" style="margin:-6px 0 16px"><button class="btn sec sm" data-go="sheet">${ic('flag','s')}시험 직전 1장</button><button class="btn sec sm" data-mock>${ic('clock','s')}실전 모의고사 20문항</button></div>
  <div class="grid two">
@@ -3117,8 +3117,8 @@ PASTW.forEach((p,i)=>{const id='w:'+i;ITEMS[id]=Object.assign({id,ty:8},p)});
 const oneTxt=c=>strip(c.one);
 const answerText=(it,sess)=>it.ty===7?(it.o?(it.a+1)+'번 '+it.o[it.a]:it.a):it.ty===8?'모범답안 참고':it.ty===1?(it.t?'O':'X — '+it.fix):it.ty===2?byId[it.c].t:it.ty===3?(sess&&sess.ans?strip(sess.ans):'—'):it.ty===4?it.a:it.ty===5?(sess&&sess.gen?nf(sess.gen.a,sess.gen.d)+' '+strip(sess.gen.u):'풀이 참고'):'서술 3줄';
 const promptTxt=it=>it.ty>=7?`[${it.y}${it.n?' '+it.n+'번':''}] ${it.q}`:it.ty===1?it.s:it.ty===2?oneTxt(byId[it.c]):it.ty===3?`${byId[it.c].t} — ${it.mode==='right'?'옳은':'틀린'} 것은?`:it.ty===4?it.q:it.ty===5?strip(KG[it.k].t):`${byId[it.c].t} — 서술`;
-function noteItems(){return Object.entries(REC).filter(([id,r])=>ITEMS[id]&&r.w>=2&&r.last==='x').map(([id])=>ITEMS[id])}
-const onceWrong=()=>Object.entries(REC).filter(([id,r])=>ITEMS[id]&&r.w===1&&r.last==='x').length;
+function noteItems(){return Object.entries(REC).filter(([id,r])=>ITEMS[id]&&r.w>=1&&r.last==='x').map(([id])=>ITEMS[id])}
+const onceWrong=()=>Object.entries(REC).filter(([id,r])=>ITEMS[id]&&r.w>=2&&r.last==='x').length;
 let QCFG=Object.assign({scope:'all',type:'ladder',n:15,lec:'all'},store.get('qcfg',{}));
 let QS=null;
 const SCOPES=[['all','작성된 전체'],...GROUPS.filter(g=>C.some(c=>c.g===g.k)).map(g=>[g.k,g.t.replace(/^3장 . /,'')]),['past','기출 원문'],['wrong','오답만']];
@@ -3162,7 +3162,7 @@ function record(it,ok,extra={}){if(QS.res[it.id])return;QS.res[it.id]=Object.ass
 function qHome(){
  const p=pool(),tot=Object.values(REC).reduce((s,r)=>s+r.r+r.w,0),right=Object.values(REC).reduce((s,r)=>s+r.r,0),wc=Object.values(REC).filter(r=>r.last==='x').length;
  const chips=(arr,key)=>arr.map(([k,t])=>`<button class="chip" data-qcfg="${key}:${k}" aria-pressed="${String(QCFG[key])===String(k)}">${t}</button>`).join('');
- return `<div class="phead"><div class="eyebrow">퀴즈 · 시험 형식(4지선다 + 단답)</div><h1>퀴즈</h1><p>사다리 = OX → 용어 고르기 → 옳은 · 틀린 것 → 빈칸 → 계산 → 서술 순서. 2번 이상 틀린 문항은 오답노트로.</p></div>
+ return `<div class="phead"><div class="eyebrow">퀴즈 · 시험 형식(4지선다 + 단답)</div><h1>퀴즈</h1><p>사다리 = OX → 용어 고르기 → 옳은 · 틀린 것 → 빈칸 → 계산 → 서술 순서. 한 번이라도 틀린 문항은 오답노트로.</p></div>
  <div class="grid two">
   <section class="card"><div class="chead"><h3>범위</h3><span class="meta">${VER} 기준</span></div><div class="chips" style="margin:0">${chips(SCOPES.map(([k,t])=>[k,k==='wrong'?`${t} ${wc}`:t]),'scope')}</div>
    <div class="chead" style="margin-top:18px"><h3>강의 범위</h3><span class="meta">12/7 "수업한 거 위주로"</span></div>
@@ -3175,7 +3175,7 @@ function qHome(){
    <button class="btn sec" data-mock style="margin-top:10px;width:100%">${ic('clock','s')}실전 모의고사 · 20문항 (4지선다 18 + 계산 2)</button></section>
   <section class="card"><div class="chead"><h3>기록</h3><span class="meta">이 기기 브라우저에 저장</span></div>
    <div class="stat"><b>${tot?Math.round(right/tot*100):0}</b><span>% 정답</span></div>
-   <dl class="kv"><dt>푼 횟수</dt><dd>${tot}</dd><dt>오답노트</dt><dd>${noteItems().length}문항 (2번 이상 틀림)</dd><dt>1번 틀림</dt><dd>${onceWrong()}문항</dd><dt>외운 카드</dt><dd>${C.filter(c=>CS[c.id]==='ok').length} / ${C.length}</dd></dl>
+   <dl class="kv"><dt>푼 횟수</dt><dd>${tot}</dd><dt>오답노트</dt><dd>${noteItems().length}문항 (1번이라도 틀림)</dd><dt>그중 2번 이상</dt><dd>${onceWrong()}문항</dd><dt>외운 카드</dt><dd>${C.filter(c=>CS[c.id]==='ok').length} / ${C.length}</dd></dl>
    <div class="frame" style="margin-top:14px">${[1,2,3,4,5,6,7,8].map(t=>`<div class="fs"><span class="ty ty-def">${t}</span><p><b>${QT[t]}</b><span class="meta">${QTD[t]}</span></p></div>`).join('')}</div></section>
  </div>`;
 }
@@ -3237,8 +3237,8 @@ function noteView(){
     <div class="nhint">${ic('bulb','s')}<span>${fmt(oneTxt(c))}</span></div>
     <details class="nans"><summary>정답 보기</summary><div>${it.ty>=7?`<b>${fmt(answerText(it))}</b> ${fmt(it.x||'')}`:it.ty===1?`<b>${it.t?'O':'X'}</b>${it.t?'':' — '+fmt(it.fix)}`:it.ty===2?`<b>${esc(c.t)}</b>`:it.ty===4?`<b>${fmt(it.a)}</b>`:it.ty===5?'숫자가 바뀌는 문항 — 다시 풀며 풀이 확인':it.ty===3?'카드의 객관식 포인트 확인':`<div class="answer exam">${fmt(c.ans.txt)}</div>`}</div></details>
     <div class="arow" style="margin:8px 0 0"><button class="btn sec sm" data-qone="${it.id}">${ic('redo','s')}다시 풀기</button><button class="btn ghost sm" data-go="${it.c}">카드 보기</button></div></div>`}).join('')}</div></section>`
-  :`<section class="card"><div class="empty">${ic('check')}<b>오답노트가 비어 있음</b>2번 이상 틀린 문항이 여기에 모임${one?` · 지금 1번 틀린 문항 ${one}개`:''}</div></section>`;
- return `<div class="phead"><div class="eyebrow">오답노트</div><h1>${items.length}문항</h1><p>2번 이상 틀린 문항만. 힌트 먼저, 정답은 눌러서. 다시 풀어 맞히면 빠짐.</p></div>
+  :`<section class="card"><div class="empty">${ic('check')}<b>오답노트가 비어 있음</b>한 번이라도 틀린 문항이 여기에 모임</div></section>`;
+ return `<div class="phead"><div class="eyebrow">오답노트</div><h1>${items.length}문항</h1><p>한 번이라도 틀린 문항 전부 · 많이 틀린 순${one?` · 2번 이상 ${one}개`:''}. 힌트 먼저, 정답은 눌러서. 다시 풀어 맞히면 빠짐.</p></div>
  <section class="card"><div class="chead"><h3>실수 종류</h3><span class="meta">틀렸을 때 직접 고름</span></div>
   <div class="mis" style="margin:0"><span class="mchip mc-c" aria-pressed="true"><i></i>개념 — 뜻을 잘못 앎</span><span class="mchip mc-m" aria-pressed="true"><i></i>계산 · 단위 — 환산 · 숫자 실수</span><span class="mchip mc-r" aria-pressed="true"><i></i>읽기 — 문제 · 보기를 잘못 읽음</span></div>
   <div class="arow" style="margin-top:14px"><button class="btn pri sm" data-qnote ${items.length?'':'disabled'}>${ic('redo','s')}오답만 다시 풀기</button><span class="meta">1번 틀린 문항 ${one}개</span></div></section>${body}`;
