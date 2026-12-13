@@ -476,6 +476,67 @@ details.refbox>summary{list-style:none;cursor:pointer;display:flex;align-items:c
 details.refbox>summary::-webkit-details-marker{display:none}details.refbox[open]>summary .i{transform:rotate(90deg)}
 .refh{margin:0 0 8px;font-size:14px;color:var(--fg2)}
 .rkrows{display:grid;gap:14px}.rkh{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+
+/* ===== ver15 1페이지 ===== */
+.op{max-width:1180px}
+.ophead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ophead h2{font-size:22px;font-weight:800;margin:0 0 2px}
+.opbtns{display:flex;gap:6px}
+.opbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.opbar>div{background:var(--card);border-radius:var(--r-sm);padding:10px 12px;font-size:13px;color:var(--fg2);line-height:1.5}
+.opbar b{display:block;color:var(--fg);font-size:13px;margin-bottom:2px}
+.opgrid{columns:2 380px;column-gap:14px}
+.ops{break-inside:avoid;background:var(--card);border-radius:var(--r);padding:12px 14px 6px;margin:0 0 14px}
+.opsh{font-size:13px;font-weight:700;color:var(--fg3);margin:0 0 6px;display:flex;align-items:center;gap:6px}
+.opsh span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--ac-soft);color:var(--ac);font-size:12px}
+.opi{padding:8px 0;border-top:1px solid var(--line)}
+.opsh+.opi{border-top:0}
+.oph{display:flex;align-items:flex-start;gap:8px}.oph .opr{margin-top:1px}
+.opn{all:unset;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.opn b{font-size:15px;font-weight:700;color:var(--fg)}
+.opn span{font-size:13px;color:var(--fg3)}
+.opr{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:6px;font-size:11px;font-weight:800;flex:none;vertical-align:middle;margin-right:2px}
+.opr-S{background:var(--u-soft);color:var(--u)}.opr-A{background:var(--m-soft);color:var(--m)}.opr-B{background:var(--ac-soft);color:var(--ac)}
+.opo{font-size:14px;line-height:1.55;color:var(--fg);margin:4px 0 6px 28px}
+.opws{display:flex;flex-wrap:wrap;gap:4px;margin-left:28px}
+.opw{font-size:12px;background:var(--soft);border-radius:6px;padding:2px 7px;color:var(--fg3)}
+.opw b{color:var(--fg2);font-weight:600;margin-right:4px}
+.ophid .opo:not(.show){filter:blur(6px);cursor:pointer;user-select:none}
+.opc{margin:4px 2px 20px}
+@media (max-width:760px){.opbar{grid-template-columns:1fr}.opo,.opws{margin-left:0}}
+@media print{
+ #side,#top,#bottom,.opbtns{display:none!important}
+ html,body{background:#fff!important}
+ #main{margin:0!important;padding:0!important;max-width:none!important}
+ @page{size:A4;margin:8mm}
+ .op{font-size:9px}
+ .ophead h2{font-size:14px}.ophead .meta{font-size:9px}
+ .opbar{gap:4px;margin-bottom:6px}.opbar>div{padding:4px 6px;font-size:8px;border:1px solid #ddd}.opbar b{font-size:8.5px}
+ .opgrid{columns:2;column-gap:8px}
+ .ops{padding:4px 6px 2px;margin:0 0 6px;border:1px solid #ddd;border-radius:6px}
+ .opsh{font-size:9px;margin-bottom:2px}.opsh span{width:14px;height:14px;font-size:8px}
+ .opi{padding:3px 0}
+ .opn b{font-size:9.5px}.opn span{font-size:8.5px}
+ .opr{min-width:14px;height:14px;font-size:8px;border-radius:4px}
+ .opo{font-size:8.5px;line-height:1.35;margin:1px 0 2px 20px;filter:none!important}
+ .opws{margin-left:20px;gap:2px}.opw:nth-child(n+5){display:none}.opw{font-size:7.5px;padding:0 4px}
+ .opc{font-size:8px;margin:2px}
+}
+
+/* ===== ver15 예상 문제 ===== */
+.predc{margin-bottom:16px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px}
+.prow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--r-sm);background:var(--soft)}
+.prow:hover{background:var(--soft2)}
+.pn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:7px;font-size:12px;font-weight:800;background:var(--card);color:var(--fg3);flex:none}
+.pn.top{background:var(--ac);color:var(--on-ac)}
+.pb{display:flex;flex-direction:column;min-width:0;flex:1}
+.pb b{font-size:14px;font-weight:700;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pb span{font-size:12px;color:var(--fg3)}
+.plen{font-size:11px;color:var(--fg3);flex:none}
+.pshort{display:flex;gap:8px;align-items:flex-start;padding:0 0 10px;margin-bottom:10px;border-bottom:1px solid var(--line);line-height:1.6}
+.pwhy{display:flex;gap:6px;align-items:flex-start;font-size:13px;color:var(--fg2);margin-top:8px;line-height:1.5}
+.pwhy .i{flex:none;margin-top:3px}
 </style>
 </head>
 <body>
@@ -2924,7 +2985,7 @@ Object.assign(ANS,{
  src:[['교재 p.13 · (5) 방위와 방위각','지표면에서 기준선과 관측자와 목표를 지나는 대권이 이루는 각을 북을 000°로 하여 시계방향으로 360°까지 각도로 표현한 것을 방위(Bearing, Brg)라고 한다.'],['교재 p.14 · (6) 침로','침로(Course, Co)란 선박을 조타하고자 하는 방향 또는 선박이 조타되고 있는 방향이며, 북을 000°로 하여 시계방향으로 360°까지 각도로 표현한다.'],['교재 p.16 · (9) 풍압차 및 유압차','선박이 항행할 때 바람 때문에 떠밀려 그 항적이 선수미선과 이루는 교각을 풍압차(Leeway)라고 한다.']],
  lec:[['9/30 09:08','방위 = 기준선(자오선)과 목표를 잇는 대권의 각'],['9/30 20:39','침로 = 선박이 향해야 할, 또는 가고 있는 방향'],['9/30 24:17','진침로 = 자차와 편차를 모두 적용한 진북 기준 침로'],['9/30 32:58','항로 = 방향과 거리를 모두 포함'],['9/30 40:19','방향과 거리 용어를 헷갈리면 안 됨']]},
 'N-09':{
- one:'해리 = 위도 1′의 자오선 길이(국제 1,852m), 노트 = 1시간에 1해리',
+ one:'1m = 자오선 호(적도 ~ 북극)의 천만 분의 1, 해리 = 위도 1′의 자오선 길이(국제 1,852m), 노트 = 1시간에 1해리',
  kw:[['def','1m = 적도 ~ 북극 자오선 호의 천만 분의 1, 1해리 = 같은 호의 5,400분의 1 (약 1,852m)'],['def','해리 = 자오선 곡률원에서 중심각 1′에 대한 호 = 지리위도 1′의 자오선 길이'],['why','타원체 → 곡률이 위도마다 다름 → 적도 약 1,843m ~ 극 약 1,861m'],['use','국제해리 1,852m = 1929 국제수로국, 위도 45° 값'],['vs','지리리 1,855.4m(적도 1′, 일정) ↔ 육리 1,609.3m'],['def','노트 = 1시간에 1해리, 핸드 로그 매듭에서 유래']],
  short:MK('def','해리(Nautical mile)는 자오선 곡률원에서 위도 1′에 대한 호의 길이로 국제적으로 1,852m로 정했고,')+' '+MK('def','노트(Knot)는 1시간에 1해리를 가는 속력이다.'),
  long:MK('def','길이의 기준은 자오선으로, 적도에서 북극까지 자오선 호 길이의 천만 분의 1이 1m이고, 같은 호를 90° = 5,400′로 나눈 1′의 길이가 1해리이므로 천만 m를 5,400으로 나눈 약 1,852m가 된다.')+' '+MK('def','해리는 지구 표면의 임의 점을 지나는 자오선의 곡률원에서 중심각 1′에 대한 호의 길이로, 지리위도의 차가 1′인 두 지점 사이 자오선의 길이와 같다.')+' '+MK('why','지구는 극 쪽이 납작한 타원체여서 곡률반지름이 위도마다 다르므로 해리는 적도 약 1,843m에서 극 약 1,861m로 고위도일수록 길어진다.')+' '+MK('use','1929년 국제수로국은 위도 45°에서의 값인 1,852m를 1해리로 정해 권장했고, 우리나라를 포함한 대부분 국가가 이를 국제해리로 쓴다.')+' '+MK('vs','지구 중심각 1′에 대한 적도 위 호의 길이인 지리리(Geographical mile)는 1,855.4m로 일정하지만 지금은 거의 쓰지 않고, 영국, 미국의 육리(Statute mile)는 1,609.3m로 자연의 어떤 치수와도 관계가 없다.')+' '+MK('def','노트는 선박의 속력 단위로 1시간에 1해리를 항해하는 속력이며, 핸드 로그 줄에 묶은 매듭(Knot)에서 유래했다.')+' '+MK('use','자전축(지축)이 지극과 자오선을 정하고, 자오선 위 위도 1′가 1해리, 1시간에 1해리가 1노트이므로 지구의 모양에서 거리와 속력 단위가 함께 나온다.'),
@@ -3261,6 +3322,173 @@ const GAE={
  fig:'지렛대: 받침점, 수직거리 d, 끝의 힘 F, 회전 화살표'}
 };
 
+/* ===== ver15: 기말 예상 15 (강의 기준) ===== */
+const PRED=[
+{n:1,c:'N-14',q:'Cardinal marks',ko:'방위표지',len:'긴',
+ why:'11/2 IALA 한 주제로 77분, "가장 중요하고 가장 실무적인 것"을 낸다고 함. 중간(1장)에 안 나온 2장',
+ d:'방위표지 = 위험물을 기준으로 동서남북에 설치해, 표지 이름 쪽으로 지나가면 안전하다고 알리는 IALA 표지',
+ p:[['통과','북방위표지면 그 북쪽으로 통과 — 표지 이름 = 안전한 쪽'],
+  ['두표','흑색 원뿔 2개: 북 ▲▲, 남 ▼▼, 동 ▲▼(마름모), 서 ▼▲(모래시계)'],
+  ['색','흑과 황 — 원뿔 끝이 가리키는 쪽이 흑 (북 = 위 흑, 남 = 아래 흑, 동 = 흑 황 흑, 서 = 황 흑 황)'],
+  ['등화','백색 급섬광 Q(VQ), 시계 문자판으로 기억: 북 연속, 동 3회, 남 6회 + 장섬광, 서 9회'],
+  ['지역','지역 A, B 공통 (색이 다른 건 측방표지뿐)']],
+ tb:{h:['표지','통과','두표','등화'],r:[['북','북쪽','▲▲','Q 연속'],['동','동쪽','▲▼','Q(3)'],['남','남쪽','▼▼','Q(6) + LFl'],['서','서쪽','▼▲','Q(9)']]},
+ pt:'"이름 쪽으로 통과"를 반대로 쓰는 실수가 흔함. 두표, 색, 등화를 표나 그림 하나로 정리하면 5~6줄을 채우면서 점수 차이가 남',
+ s:'Cardinal marks(방위표지)는 위험물을 기준으로 동서남북에 설치해 표지 이름 쪽(북방위표지면 북쪽)으로 통과하라고 알리는 IALA 표지이다. 흑황 색, 원뿔 두표 2개, 백색 급섬광(북 연속, 동 3, 남 6 + 장섬광, 서 9)으로 구별한다.'},
+
+{n:2,c:'2-11',q:'Light characteristics',ko:'등질',len:'긴',
+ why:'10/21 등질 강의 31분, 10/19 "등질 식별이 제일 중요". 2장이라 중간 미출제',
+ d:'등질 = 등화를 다른 등과 구별하는 특성 = 등색 + 리듬 특성(주기 안의 점등 횟수, 켜짐과 꺼짐 시간)',
+ p:[['종류','부동등 F, 섬광등 Fl, 명암등 Oc, 등명암등 Iso, 급섬광 Q, 모르스 Mo, 호광 Al'],
+  ['구별','켜짐과 꺼짐 길이 비교: Fl 꺼짐이 더 김 / Oc 켜짐이 더 김 / Iso 같음'],
+  ['주기','한 번의 점멸 형태가 반복되는 시간(초)'],
+  ['표기','리듬(횟수), 색, 주기 순 → Fl(2)W 10s = 10초마다 백색 섬광 2회'],
+  ['쓰임','방위표지 Q, 안전수역 LFl 10s 또는 Mo(A), 고립장애 Fl(2), 우선항로 Fl(2+1)']],
+ tb:{h:['이름','기호','켜짐과 꺼짐'],r:[['부동등','F','계속 켜짐'],['명암등','Oc','켜짐 > 꺼짐'],['등명암등','Iso','켜짐 = 꺼짐'],['섬광등','Fl','꺼짐 > 켜짐']]},
+ pt:'Fl, Oc, Iso를 켜짐과 꺼짐 길이로 구별하고, 표기 예시 하나를 해석까지 쓰면 변별',
+ s:'Light characteristics(등질)는 등색과 리듬(주기 안의 점등 횟수, 켜짐과 꺼짐 시간)으로 등화를 식별하는 특성이다. 예를 들어 Fl(2)W 10s는 10초 주기로 백색 섬광 2회이다.'},
+
+{n:3,c:'3-11',q:'Chart datum',ko:'기본수준면 (해도의 기준면)',len:'긴',
+ why:'12/9 마지막 강의: 목포대교 54m, 배 55m 통항 판단 — "기호를 아는 것만으로 부족, 상황에 적용". 실무 적용형으로 변별하기 좋음',
+ d:'Chart datum(기본수준면) = 해도 수심의 기준면 = 약최저저조면 (조석으로 이보다 내려가는 일이 거의 없는 낮은 수면)',
+ p:[['수심','기본수준면부터 잼 → 실제 수심 = 해도 수심 + 그때의 조고, 대부분 해도보다 깊음'],
+  ['높이','등대, 산 = 평균해면부터'],
+  ['안선, 교량','약최고고조면부터 → 실제 다리 아래 여유는 대부분 더 큼'],
+  ['원칙','모든 기준면을 위험하지 않은 쪽으로 잡음'],
+  ['적용','목포대교 54m(약최고고조면 기준), 배 55m → 조석표로 조시, 조고 확인 → 물이 낮을 때 통항 판단']],
+ tb:{h:['기준면','재는 것'],r:[['약최고고조면','안선, 교량, 가공선 높이'],['평균해면','등대, 산 높이'],['기본수준면','수심, 간출 높이, 조고']]},
+ pt:'수심 기준과 높이 기준을 섞지 않기, "왜 이렇게 잡나 = 안전" 이유 문장, 목포대교 같은 적용 예까지',
+ s:'Chart datum(기본수준면)은 해도 수심의 기준이 되는 약최저저조면으로, 실제 수심은 해도 수심에 그때의 조고를 더한 값이라 대부분 해도보다 깊어 안전 쪽이 된다.'},
+
+{n:4,c:'3-03',q:'Meridional parts',ko:'점장위도',len:'긴',
+ why:'11/9 "핵심 중에 핵심", "점장위도 1400의 의미". 11/4~11/16 네 번 다룸. 계산은 끝났어도 의미를 묻는 서술은 변별용',
+ d:'점장위도 = 점장도에서 적도부터 위도 L까지 늘어난 자오선 길이를, 적도의 경도 1′ 길이를 단위로 나타낸 값',
+ p:[['왜 늘리나','점장도는 자오선을 평행하게 펴서 고위도일수록 경도 방향이 늘어남 → 같은 비율로 위도 간격도 늘려야 모양(각) 보존, 항정선이 직선'],
+  ['단위','해리(위도 1′)는 위도마다 길이가 달라 기준이 못 됨 → 어디서나 같은 적도의 경도 1′ 사용 (11/9)'],
+  ['값의 의미','점장위도 1400 = 적도 경도 1′ 길이의 1400배, 34° = 2158.5'],
+  ['성질','위도가 높을수록 커짐 (고위도 확대)'],
+  ['점장변위','두 지점 점장위도 차 m → 점장도 위도 눈금 간격, 점장위도항법 침로']],
+ pt:'"왜 경도 1′을 단위로 쓰나"와 "왜 고위도로 갈수록 커지나"를 이유까지 쓰면 변별',
+ s:'Meridional parts(점장위도)는 점장도에서 적도부터 그 위도까지 늘어난 자오선 길이를 적도의 경도 1′ 길이 단위로 나타낸 값으로, 위도가 높을수록 커진다.'},
+
+{n:5,c:'N-15',q:'Mercator projection',ko:'점장도법',len:'긴',
+ why:'9/7 "메르카토르, 점장도, 프로젝션, 대권도는 정의와 특징 숙지", 11/4 고위도 왜곡 38분. 항해용 해도 대부분이 점장도',
+ d:'점장도법 = 지구에 원통을 씌워 투영한 정각 원통도법 — 자오선은 평행 직선, 위도 간격은 고위도로 갈수록 넓어짐',
+ p:[['격자','자오선과 거등권이 서로 직교하는 직선'],
+  ['장점','항정선이 직선 → 두 점을 잇고 침로를 바로 읽음 (항해에 가장 많이 씀)'],
+  ['정각','좁은 범위의 모양, 방위가 정확'],
+  ['단점','고위도일수록 면적 확대, 극은 표현 불가, 대권은 곡선'],
+  ['거리','그 위도 부근의 위도 눈금(1′ = 1해리)으로 잼 — 경도 눈금은 안 됨']],
+ pt:'장점(항정선 직선)과 단점(고위도 확대, 대권 곡선)을 짝으로, 거리를 위도 눈금으로 재는 이유까지',
+ s:'Mercator projection(점장도법)은 자오선과 거등권이 직교하는 직선이고 항정선이 직선으로 나타나는 정각 원통도법으로, 고위도로 갈수록 면적이 확대된다.'},
+
+{n:6,c:'N-14',q:'Lateral marks',ko:'측방표지 (지역 B)',len:'짧은',
+ why:'11/2 IALA 강의, 우리나라 = 지역 B. 입출항마다 보는 표지라 실무형',
+ d:'측방표지 = 항로의 좌우 끝을 알리는 표지',
+ p:[['좌현표지 (B)','녹색 원통형, 두표 원통, 녹색 등'],
+  ['우현표지 (B)','홍색 원뿔형, 두표 원뿔, 홍색 등'],
+  ['기준 방향','관습적 방향 = 바다에서 항구(상류)로 들어가는 방향'],
+  ['지역 A','색만 반대 (좌 홍, 우 녹), 모양은 같음'],
+  ['우선항로','항로가 갈라질 때 주 항로 쪽 표시, Fl(2+1)']],
+ pt:'지역 A, B 차이 = 색만 반대, 모양 같음. 기준 방향(입항)까지 써야 완성',
+ s:'Lateral marks(측방표지)는 항로 좌우 끝을 알리는 표지로, 우리나라(지역 B)는 입항 방향 기준 왼쪽이 녹색 원통형, 오른쪽이 홍색 원뿔형이다.'},
+
+{n:7,c:'2-08',q:'Luminous range (Geographical, Optical, Nominal)',ko:'광달거리 3종',len:'짧은',
+ why:'10/19 "광달거리 3종 구분". 2장 중간 미출제, 등대가 언제 보이는지 = 실무',
+ d:'광달거리 = 선박에서 등화를 인식할 수 있는 최대 거리',
+ p:[['지리적','지구 곡률, 굴절, 안고(눈 높이), 등고(등 높이)로만 정해짐 = 수평선에 가려지기 전까지'],
+  ['광학적','빛의 세기와 대기 상태(흡수, 산란)로 정해짐'],
+  ['명목적','기상학적 시정 10해리일 때의 광학적 광달거리 → 해도, 등대표에 기재'],
+  ['실제','지리적과 광학적 중 짧은 쪽까지 보임']],
+ pt:'세 가지를 "무엇으로 정해지나"로 구별, 해도에 적힌 값 = 명목적',
+ s:'광달거리는 등화를 인식할 수 있는 최대 거리로, 지리적(곡률, 안고, 등고), 광학적(빛의 세기, 대기), 명목적(시정 10해리일 때의 광학적, 해도 기재)으로 나뉜다.'},
+
+{n:8,c:'N-17',q:'Chart symbols and abbreviations (INT 1)',ko:'해도도식',len:'짧은',
+ why:'11/30 해도 도식 82분 + 12/2 "모르는 단어 정리" 과제, 12/9 "기호를 상황에 적용"',
+ d:'해도도식 = 해도에 쓰는 기호, 약어, 표현 방법을 정한 규정 — 국제 INT 1, 우리나라 해도 제001호',
+ p:[['내용','해도번호, 표제, 나침도, 자연형상, 육상물표, 조석, 저질, 암초와 침선, 항만시설, 항로'],
+  ['나침도','바깥 원 진방위, 안쪽 원 자침방위 + 편차와 연변화'],
+  ['저질','M 머드, S 모래, R 암반 → 투묘지 선택'],
+  ['시설','안벽(Quay, 밑으로 물 안 통함) ↔ 잔교(Pier, 밑으로 물 통함)'],
+  ['쓰임','실습선에서 헷갈리는 기호는 해도도식에서 찾기 (12/2)']],
+ pt:'정의 + INT 1, 제001호 이름 + 예시 기호 2~3개',
+ s:'Chart symbols and abbreviations(해도도식)는 해도에 쓰는 기호, 약어, 표현 방법을 정한 규정으로 국제 기준은 INT 1, 우리나라는 해도 제001호이다.'},
+
+{n:9,c:'N-13',q:'Leading lights, Sector light',ko:'도등, 명호와 분호',len:'짧은',
+ why:'10/19, 11/2 항로표지, 12/9 목포대교 교량등. 좁은 수로 실무',
+ d:'도등 = 높이와 거리가 다른 두 등(전등, 후등)이 겹쳐 보이는 선으로 좁은 수로의 항로를 알리는 등',
+ p:[['구성','전등 = 가깝고 낮음 / 후등 = 멀고 높음'],
+  ['사용','두 등이 위아래 한 줄로 겹치면 항로 중앙'],
+  ['명호, 분호','등광이 비추는 범위 = 명호, 그 안에서 위험 구역만 다른 색(홍)으로 비추는 범위 = 분호'],
+  ['지향등','한 등의 색 구간: 백 안전 항로, 녹 좌현 쪽, 홍 우현 쪽'],
+  ['교량등','다리 아래 항로: 좌측단 녹, 우측단 홍, 중앙 백 (지역 B)']],
+ pt:'후등 = 먼 등, 전등 = 가까운 등을 바꾸지 않기, 명호와 분호를 함께 구별',
+ s:'Leading lights(도등)는 높이와 거리가 다른 전등과 후등이 한 줄로 겹쳐 보이면 항로 중앙임을 알리는 등이고, 분호는 명호 안에서 위험 구역만 다른 색으로 비추는 범위이다.'},
+
+{n:10,c:'N-12',q:'Aids to Navigation (AtoN)',ko:'항로표지',len:'짧은',
+ why:'10/19 항로표지 39분 "목적, 분류", 2장 첫 주제. 10/19 "GPS만 보지 말고 표지를 봐라"',
+ d:'AtoN = 등광, 형상, 색채, 음향, 전파로 선박의 위치, 항로, 위험을 알려 안전 항해를 돕는 인공 시설',
+ p:[['목적','위치 파악, 항로 기준, 위험 경고, 항로 정보'],
+  ['형식','고정식(등대, 등표, 입표) ↔ 부유식(부표, 등부표 — 선회 반경만큼 위치 오차)'],
+  ['수단','형상(주간), 광파(야간), 음파(시계 불량), 전파(DGPS, 레이콘), 특수신호(AIS 등)'],
+  ['실무','GPS만 믿지 말고 표지를 눈으로 확인 (10/19)']],
+ pt:'정의에 "인공 시설"과 수단 나열, 고정식과 부유식 차이(위치 오차)',
+ s:'Aids to Navigation(항로표지)는 등광, 형상, 색채, 음향, 전파로 선박에 위치, 항로, 위험을 알려 안전 항해를 돕는 인공 시설이다.'},
+
+{n:11,c:'N-09',q:'Nautical mile',ko:'해리 (1m 정의 포함)',len:'짧은',
+ why:'11/4, 11/9 "핵심 중에 핵심", 11/11 세 번 반복. 중간 범위지만 1m 정의와 엮어 다시 낼 수 있음',
+ d:'해리 = 자오선 곡률원에서 중심각 1′에 대한 호의 길이 = 지리위도 1′의 자오선 길이',
+ p:[['1m와 해리','적도 ~ 북극 자오선 호 = 90° = 5,400′ → 그 천만 분의 1 = 1m, 5,400분의 1 = 1해리 ≈ 1,852m'],
+  ['위도에 따라','고위도일수록 김 (극 쪽이 평평해 곡률이 작고 곡률반지름이 큼)'],
+  ['국제해리','1,852m = 1929 국제수로국, 위도 45° 값'],
+  ['노트','1시간에 1해리를 가는 속력']],
+ pt:'"고위도에서 더 길다"와 그 이유(곡률반지름), 1m와의 연결',
+ s:'Nautical mile(해리)은 자오선 곡률원에서 위도 1′에 대한 호의 길이로 국제적으로 1,852m로 정했고, 고위도일수록 길어진다.'},
+
+{n:12,c:'N-04',q:'Great circle, Rhumb line',ko:'대권과 항정선',len:'긴',
+ why:'9/21 "대권 = 최단거리", 11/23 대권항법. 둘을 비교하는 원리 문제는 변별용',
+ d:'대권 = 지구 중심을 지나는 평면과 지표의 교선 (최단거리) / 항정선 = 모든 자오선과 같은 각으로 만나는 선 (침로 일정)',
+ p:[['대권','두 점 사이 최단거리, 침로가 계속 바뀜'],
+  ['항정선','침로 일정, 거리는 대권보다 김, 극으로 나선형 접근'],
+  ['도법','점장도: 항정선 직선, 대권 곡선 / 대권도: 대권 직선'],
+  ['실무','대양 항해 = 대권(거리 절약)을 점장도에 여러 항정선으로 나눠 감 (변침점)'],
+  ['둘 다','적도와 자오선은 대권이면서 항정선']],
+ tb:{h:['구분','대권','항정선'],r:[['거리','최단','더 김'],['침로','계속 변함','일정'],['점장도','곡선','직선'],['대권도','직선','곡선']]},
+ pt:'비교표 하나 + "실제로는 대권을 항정선 여러 개로 나눠 간다"는 실무 문장',
+ s:'Great circle(대권)은 지구 중심을 지나는 평면과 지표의 교선으로 최단거리이고, Rhumb line(항정선)은 모든 자오선과 같은 각으로 만나 침로가 일정한 선이다.'},
+
+{n:13,c:'N-15',q:'Gnomonic projection',ko:'대권도법',len:'짧은',
+ why:'9/7 "대권도 정의와 특징 숙지", 점장도법과 짝으로 출제 가능',
+ d:'대권도법 = 지구 중심에 시점을 두고 한 점에 접한 평면에 투영한 도법 → 모든 대권이 직선',
+ p:[['장점','두 점을 직선으로 이으면 최단 항로(대권)'],
+  ['단점','접점에서 멀수록 모양, 거리 왜곡이 큼, 항정선은 곡선이라 침로를 바로 못 읽음'],
+  ['쓰임','대권도에 직선으로 항로를 긋고 → 그 위 점들을 점장도로 옮겨 항정선으로 이어 항해']],
+ pt:'"대권이 직선"과 "점장도와 함께 쓰는 법"을 같이',
+ s:'Gnomonic projection(대권도법)은 지구 중심에서 접평면에 투영해 모든 대권이 직선으로 나타나는 도법으로, 최단 항로를 정한 뒤 점장도로 옮겨 쓴다.'},
+
+{n:14,c:'N-14',q:'Isolated danger, Safe water, Special, New danger marks',ko:'고립장애, 안전수역, 특수, 새 위험물표지',len:'짧은',
+ why:'11/2 IALA 6종 중 나머지 4종, 지역 A, B 공통',
+ d:'IALA 표지 중 측방, 방위표지 외 네 가지 — 모두 지역 A, B 공통',
+ p:[['고립장애','위험물 바로 위, 흑 바탕 홍 띠, 흑구 2개, Fl(2)'],
+  ['안전수역','주변 모두 가항 (항로 중앙, 입구), 홍백 세로 줄, 적구 1개, LFl 10s 또는 Mo(A)'],
+  ['특수','특정 구역, 시설 표시, 황색, X 두표, 황색 등'],
+  ['새 위험물','해도에 없는 새 위험, 청황 세로 줄, 황색 십자 두표']],
+ tb:{h:['표지','색','두표'],r:[['고립장애','흑 + 홍 띠','흑구 2'],['안전수역','홍백 세로','적구 1'],['특수','황색','X'],['새 위험물','청황 세로','황 십자']]},
+ pt:'두표(흑구 2, 적구 1) 혼동 주의',
+ s:'고립장애표지는 주위가 가항인 위험물 바로 위에 두는 흑 바탕 홍 띠, 흑구 2개, Fl(2) 표지이고, 안전수역표지는 주변 모두 가항임을 알리는 홍백 세로 줄, 적구 1개 표지이다.'},
+
+{n:15,c:'N-10',q:'Spring tide, Neap tide',ko:'대조와 소조',len:'짧은',
+ why:'10/7 "대조, 소조 출제 가능성", 12/9 목포대교 조차 판단과 연결',
+ d:'대조 = 조차가 가장 큰 때 / 소조 = 조차가 가장 작은 때',
+ p:[['대조','삭, 망(태양, 달, 지구 일직선) 후 1~3일 → 조차 최대'],
+  ['소조','상현, 하현(태양과 달이 직각) 후 1~3일 → 조차 최소'],
+  ['원인','기조력 = 만유인력 + 공전 원심력'],
+  ['실무','다리 통과, 얕은 수로는 조석표로 조차, 조시 확인']],
+ tb:{h:['구분','달 위상','조차'],r:[['대조 Spring','삭, 망 후 1~3일','최대'],['소조 Neap','상현, 하현 후 1~3일','최소']]},
+ pt:'"spring = 봄"이 아니라는 점, 달 위상과 1~3일 늦음',
+ s:'Spring tide(대조)는 삭과 망 후 1~3일에 조차가 가장 큰 때이고, Neap tide(소조)는 상현과 하현 후 1~3일에 조차가 가장 작은 때이다.'}
+];
+
 </script>
 <script>
 (()=>{
@@ -3289,7 +3517,7 @@ const ic=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">$
 const TY={def:'정의',cls:'분류',why:'원리',vs:'대비',use:'실무'};
 function fmtAns(h){const f=h.indexOf('<mark');if(f<0)return h;const re=/<mark class="(\w+)">([\s\S]*?)<\/mark>([^<]*)/g;let lead=h.slice(0,f),out='',last=f,m;const tail=x=>{out=out.replace(/<\/span><\/div>$/,'')+x+'</span></div>'};re.lastIndex=f;while((m=re.exec(h))){if(m.index!==last)tail(h.slice(last,m.index));out+=`<div class="ln"><span class="ty ty-${m[1]}">${TY[m[1]]||''}</span><span>${lead}${m[2]}${m[3].trimEnd()}</span></div>`;lead='';last=re.lastIndex}if(last<h.length&&h.slice(last).trim())tail(h.slice(last));return out}
 const TYD={def:'무엇인가 — 한 문장',cls:'무엇의 일종, 어떤 종류가 있나',why:'왜 그런가, 숫자로 무엇인가',vs:'헷갈리는 짝과 무엇이 다른가',use:'배에서 언제, 왜 쓰나'};
-const TAB=[{k:'c',t:'개념서',i:'book'},{k:'m',t:'흐름',i:'map'},{k:'a',t:'애니메이션',i:'play'},{k:'q',t:'퀴즈',i:'quiz'},{k:'w',t:'오답노트',i:'note'}];
+const TAB=[{k:'c',t:'개념서',i:'book'},{k:'m',t:'흐름',i:'map'},{k:'p',t:'1페이지',i:'pen'},{k:'a',t:'애니메이션',i:'play'},{k:'q',t:'퀴즈',i:'quiz'},{k:'w',t:'오답노트',i:'note'}];
 const byId=Object.fromEntries(C.map(c=>[c.id,c]));
 const gOf=k=>GROUPS.find(g=>g.k===k);
 const RORD=['S','A','B','C'];
@@ -3335,7 +3563,7 @@ function renderChrome(){
  const nav=TAB.map(t=>`<button data-tab="${t.k}" ${ST.tab===t.k?'aria-current="page"':''}>${ic(t.i)}${t.t}${t.k==='w'&&noteItems().length?`<span class="badge">${noteItems().length}</span>`:''}</button>`).join('');
  const curTop=ST.id&&(byId[ST.id].top?ST.id:byId[ST.id].par);
  const toc=STAGES.map(g=>`<div class="gh">${g.n}. ${esc(g.t)}</div>`+g.ids.map(id=>byId[id]).map(c=>`<button data-go="${c.id}" ${curTop===c.id?'aria-current="true"':''}><span class="tid">${c.id}</span><span class="tn">${esc(c.t)}</span><span class="rkm rk-${RANK[c.id]}">${RANK[c.id]}</span>${CS[c.id]?`<i class="csd cs-${CS[c.id]}" aria-label="${CSW[CS[c.id]][0]}"></i>`:''}</button>`).join('')).join('');
- $('#side').innerHTML=`<div class="brand"><div class="logo">${ic('map')}</div><div><b>지문항해학 기말</b><span>2학기 전 범위, ver13</span></div></div>
+ $('#side').innerHTML=`<div class="brand"><div class="logo">${ic('map')}</div><div><b>지문항해학 기말</b><span>2학기 전 범위, ver15</span></div></div>
   <nav class="nav" aria-label="주 메뉴">${nav}</nav>
   <div class="sec">주제 목차</div><div class="toc">${toc}</div><div class="grow"></div>${themeSeg()}`;
  $('#top').innerHTML=`<div class="brand"><div class="logo">${ic('map')}</div></div><div class="seg" role="tablist">${TAB.map(t=>`<button data-tab="${t.k}" aria-pressed="${ST.tab===t.k}">${t.t}</button>`).join('')}</div><button class="themebtn" id="tcyc" aria-label="테마 바꾸기">${ic('sys')}</button>`;
@@ -3529,8 +3757,8 @@ function animView(){
 }
 
 /* ========== QUIZ ========== */
-const QT={1:'영→한 단답',2:'키워드 빈칸',3:'연결 유형',4:'틀린 부분 고르기',5:'답안 떠올리기',6:'초성 퀴즈'};
-const QTD={1:'영문 용어를 보고 한글 용어 쓰기',2:'문장 속 빈칸에 맞는 말 고르기',3:'외울 키워드가 어떤 연결인지 고르기',4:'문장에서 틀린 구간 고르기',5:'5줄판을 떠올린 뒤 스스로 채점',6:'초성 · 영문 · 힌트를 보고 용어 쓰기'};
+const QT={7:'예상 문제',1:'영→한 단답',2:'키워드 빈칸',3:'연결 유형',4:'틀린 부분 고르기',5:'답안 떠올리기',6:'초성 퀴즈'};
+const QTD={7:'기말 예상 문제를 종이에 써 본 뒤 모범 답안과 비교',1:'영문 용어를 보고 한글 용어 쓰기',2:'문장 속 빈칸에 맞는 말 고르기',3:'외울 키워드가 어떤 연결인지 고르기',4:'문장에서 틀린 구간 고르기',5:'5줄판을 떠올린 뒤 스스로 채점',6:'초성 · 영문 · 힌트를 보고 용어 쓰기'};
 const ITEMS={};
 const norm=s=>String(s).replace(/\(.*?\)|[\s·\-—,.()]/g,'').toLowerCase();
 C.forEach(c=>{
@@ -3539,13 +3767,14 @@ C.forEach(c=>{
  ITEMS['r:'+c.id]={id:'r:'+c.id,ty:5,c:c.id};
  ANS[c.id].kw.forEach(([t,x],j)=>{if(t!=='def')ITEMS[`k:${c.id}:${j}`]={id:`k:${c.id}:${j}`,ty:3,c:c.id,t,x}});
 });
+PRED.forEach(P=>ITEMS['p:'+P.n]={id:'p:'+P.n,ty:7,c:P.c,P});
 QB.forEach(([c,q,a,...w],i)=>ITEMS['b:'+i]={id:'b:'+i,ty:2,c,q,a,w});
 QW.forEach(([c,seg,bad,fix],i)=>ITEMS['w:'+i]={id:'w:'+i,ty:4,c,seg,bad,fix});
 Object.entries(TT).forEach(([c,rows])=>rows.forEach(([ko,en,def],j)=>{const acc=ko.split(/,\s*/).map(s=>s.trim()).filter(s=>s.length>=2);if(acc.length&&/[가-힣]/.test(ko))ITEMS[`t:${c}:${j}`]={id:`t:${c}:${j}`,ty:1,c,ko,en,acc}}));
 {const have=new Set(TERMS.map(x=>x[1]));Object.entries(TT).forEach(([c,rows])=>rows.forEach(([ko,en,def])=>{if(have.has(ko)||/,/.test(ko)||!/^[가-힣 ]+$/.test(ko))return;have.add(ko);let h=def;ko.split(' ').forEach(w=>{if(w.length>=2)h=h.split(w).join('○○')});TERMS.push([c,ko,en,h])}))}
 TERMS.forEach(([c,ko,en,hint],i)=>ITEMS['s:'+i]={id:'s:'+i,ty:6,c,ko,en,hint});
-const answerText=it=>it.ty===6?it.ko:it.ty===1?(it.ko||byId[it.c].t):it.ty===2?it.a:it.ty===3?TY[it.t]:it.ty===4?it.fix:'5줄판';
-const promptHtml=it=>it.ty===6?`${esc(chosung(it.ko))} — ${esc(it.en)}`:it.ty===1?esc(it.en||enPrompt(byId[it.c])):it.ty===2?esc(it.q):it.ty===3?`${esc(byId[it.c].t)} — ${it.x}`:it.ty===4?esc(it.seg.join(' ')):`${esc(enPrompt(byId[it.c]))} — 답안 떠올리기`;
+const answerText=it=>it.ty===7?'모범 답안':it.ty===6?it.ko:it.ty===1?(it.ko||byId[it.c].t):it.ty===2?it.a:it.ty===3?TY[it.t]:it.ty===4?it.fix:'5줄판';
+const promptHtml=it=>it.ty===7?`${it.P.n}. ${esc(it.P.q)} (${esc(it.P.ko)})`:it.ty===6?`${esc(chosung(it.ko))} — ${esc(it.en)}`:it.ty===1?esc(it.en||enPrompt(byId[it.c])):it.ty===2?esc(it.q):it.ty===3?`${esc(byId[it.c].t)} — ${it.x}`:it.ty===4?esc(it.seg.join(' ')):`${esc(enPrompt(byId[it.c]))} — 답안 떠올리기`;
 function noteItems(){return Object.entries(REC).filter(([id,r])=>ITEMS[id]&&r.w>=2&&r.last==='x').map(([id])=>ITEMS[id])}
 const onceWrong=()=>Object.entries(REC).filter(([id,r])=>ITEMS[id]&&r.w===1&&r.last==='x').length;
 let QCFG=Object.assign({scope:'SA',type:'ladder',n:10},store.get('qcfg',{}));
@@ -3553,18 +3782,19 @@ let QS=(()=>{const q=store.get('qs',null);return q&&Array.isArray(q.ids)&&q.ids.
 const QN=()=>QCFG.n>0?QCFG.n:Infinity;
 const saveQS=()=>store.set('qs',QS&&QS.i<QS.ids.length?QS:null);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveQS()});addEventListener('pagehide',saveQS);
-const SCOPES=[['S','S만'],['SA','S + A'],['SAB','S + A + B'],['all','전체'],['wrong','오답만']];
+const SCOPES=[['S','S만'],['SA','S + A'],['SAB','S + A + B'],['all','전체'],['P10','예상 10'],['P15','예상 15'],['wrong','오답만']];
 function pool(){
  if(QCFG.scope==='wrong'){const ids=Object.entries(REC).filter(([id,r])=>ITEMS[id]&&r.last==='x').sort((a,b)=>b[1].w-a[1].w).map(([id])=>id);return ids.map(id=>ITEMS[id])}
+ if(QCFG.scope==='P10'||QCFG.scope==='P15')return PRED.slice(0,QCFG.scope==='P10'?10:15).map(P=>ITEMS['p:'+P.n]);
  const rs=QCFG.scope==='all'?RORD:QCFG.scope.split('');
- return Object.values(ITEMS).filter(it=>rs.includes(RANK[it.c])&&(QCFG.type==='ladder'||it.ty===+QCFG.type));
+ return Object.values(ITEMS).filter(it=>it.ty!==7&&rs.includes(RANK[it.c])&&(QCFG.type==='ladder'||it.ty===+QCFG.type));
 }
 function startQuiz(list){
  let items;
  if(list)items=list;
  else{const p=pool();
   const N=QN();
-  if(QCFG.scope==='wrong')items=p.slice(0,N);
+  if(QCFG.scope==='wrong'||QCFG.scope[0]==='P')items=p.slice(0,N);
   else if(QCFG.type==='ladder'){const per=Math.ceil(N/6);items=[1,2,3,4,5,6].flatMap(t=>shuffle(p.filter(it=>it.ty===t)).slice(0,per));items=items.slice(0,N).sort((a,b)=>a.ty-b.ty)}
   else items=shuffle(p).slice(0,N)}
  if(!items.length)return;
@@ -3580,7 +3810,8 @@ function qHome(){
  const p=pool(),tot=Object.values(REC).reduce((s,r)=>s+r.r+r.w,0),right=Object.values(REC).reduce((s,r)=>s+r.r,0),nn=noteItems().length;
  const chips=(arr,key)=>arr.map(([k,t])=>`<button class="chip" data-qcfg="${key}:${k}" aria-pressed="${String(QCFG[key])===String(k)}">${t}</button>`).join('');
  const wc=Object.values(REC).filter(r=>r.last==='x').length;
- return `<div class="phead"><div class="eyebrow">퀴즈 · 서술형 없음</div><h1>퀴즈</h1><p>범위와 유형을 고르고 시작. 2번 이상 틀린 문항은 오답노트로.</p></div>
+ return `<div class="phead"><div class="eyebrow">퀴즈 · 예상 문제만 서술 연습</div><h1>퀴즈</h1><p>범위와 유형을 고르고 시작. 2번 이상 틀린 문항은 오답노트로.</p></div>
+ ${predCard()}
  <div class="grid two">
   <section class="card"><div class="chead"><h3>범위</h3><span class="meta">등급 기준</span></div><div class="chips" style="margin:0">${chips(SCOPES.map(([k,t])=>[k,k==='wrong'?`${t} ${wc}`:t]),'scope')}</div>
    <div class="chead" style="margin-top:18px"><h3>유형</h3><span class="meta">사다리 = 1 → 6 순서로 섞기</span></div>
@@ -3596,6 +3827,25 @@ function qHome(){
  </div>`;
 }
 function optBtn(i,label,state,data){return `<button class="opt ${state||''}" ${data} ${state?'disabled':''}><span class="on">${i+1}</span><span>${label}</span>${state==='right'?ic('check','s'):state==='wrong'?ic('x','s'):''}</button>`}
+function predHtml(P){
+ return `<div class="answer gae pred"><div class="pshort"><span class="ty ty-use">2줄판</span><span>${P.s}</span></div>
+  <div class="gd"><span class="ty ty-def">정의</span><span>${P.d}</span></div>
+  <ol class="gp">${P.p.map(([k,v],i)=>`<li><span class="gn">${CIR[i]}</span><span><b class="gk">${k}</b> ${v}</span></li>`).join('')}</ol>
+  ${P.tb?`<div class="gtb"><table><thead><tr>${P.tb.h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${P.tb.r.map(rw=>`<tr>${rw.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}</div>
+  <div class="co gray" style="margin-top:10px">${ic('bulb')}<div><b>변별 포인트</b> ${P.pt}</div></div>
+  <div class="pwhy">${ic('mic','s')}<span><b>왜 후보</b> ${P.why}</span></div>
+  <div class="arow" style="margin:8px 0 0"><button class="btn ghost sm" data-go="${P.c}">카드 보기 · ${P.c} ${esc(byId[P.c].t)}</button></div>`}
+function predCard(){
+ const row=P=>{const rc=REC['p:'+P.n];const st=rc?(rc.last==='ok'?'<span class="tag t-ok">외움</span>':'<span class="tag t-jb">다시</span>'):'';
+  return `<button class="prow" data-qpone="${P.n}"><span class="pn ${P.n<=10?'top':''}">${P.n}</span><span class="pb"><b>${esc(P.q)}</b><span>${esc(P.ko)}</span></span><span class="plen">${P.len}</span>${st}</button>`};
+ return `<section class="card full predc"><div class="chead"><h3>기말 예상 15</h3><span class="meta">6문제 가정 · 강의만 근거로 고른 추정</span></div>
+  <p class="meta" style="margin:0 0 10px">중간(1장)에 안 나온 2장 이후, 오래 다룬 강의, 실무 적용형 위주. 1~10이 우선, 11~15는 예비</p>
+  <div class="plist">${PRED.map(row).join('')}</div>
+  <div class="arow" style="margin-top:12px"><button class="btn pri" data-qpred="10">예상 10 순서대로</button><button class="btn sec" data-qpred="15">예상 15 순서대로</button></div></section>`}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-qpred]');if(a){QCFG.scope='P'+a.dataset.qpred;QCFG.n=0;store.set('qcfg',QCFG);startQuiz();return}
+ const b=e.target.closest('[data-qpone]');if(b){startQuiz([ITEMS['p:'+b.dataset.qpone]]);return}
+});
 function qBody(it){
  const r=QS.res[it.id],c=byId[it.c];
  let h='';
@@ -3613,6 +3863,9 @@ function qBody(it){
  }else if(it.ty===4){
   h=`<p class="meta" style="margin:0 0 10px">틀린 구간을 고르세요</p><div class="segs">${it.seg.map((s,i)=>`<button class="sgb ${r?(i===it.bad?'right':(r.pick===i?'wrong':'dim')):''}" data-qseg="${i}" ${r?'disabled':''}>${esc(s)}</button>`).join(' ')}</div>
   ${r?`<div class="fixed">${it.seg.map((s,i)=>i===it.bad?`<b class="fixw">${esc(it.fix)}</b>`:esc(s)).join(' ')}</div>`:''}`;
+ }else if(it.ty===7){
+  const P=it.P;h=`<p class="meta" style="margin:0 0 6px">예상 ${P.n} / ${P.len} 문항 (${P.len==='긴'?'5~6줄':'1~2줄'}) 예상 · 다음 용어를 설명하시오</p><div class="qterm">${esc(P.q)}</div><p class="meta" style="margin:-4px 0 14px">${esc(P.ko)} · 종이에 써 본 뒤 열기</p>
+  ${QS.show===it.id||r?`${predHtml(P)}${r?'':`<p class="meta" style="margin:14px 0 8px">스스로 채점</p><div class="seg grade" role="group">${[['ok','외움','check'],['h','헷갈림','q'],['x','모름','x']].map(([k,t,i])=>`<button data-qself="${k}" class="cs-${k}">${ic(i,'s')}${t}</button>`).join('')}</div>`}`:`<button class="btn sec" data-qshow style="width:100%">모범 답안 열기</button>`}`;
  }else{
   h=`<div class="qterm">${esc(enPrompt(c))}</div><p class="meta" style="margin:-4px 0 14px">${esc(c.t)} · 5줄판을 머릿속으로(또는 종이에) 쓴 뒤 열기</p>
   ${QS.show===it.id||r?`${GAE[c.id]?gaeHtml(GAE[c.id]):''}<div class="answer exam"${GAE[c.id]?' style="margin-top:10px"':''}>${fmtAns(EXAM[c.id])}</div><div class="kwl" style="margin-top:12px">${ANS[c.id].kw.map(([t,x])=>`<div class="kwi"><span class="ty ty-${t}">${TY[t]}</span><span>${x}</span></div>`).join('')}</div>
@@ -3621,7 +3874,7 @@ function qBody(it){
  }
  if(r){
   const A=ANS[it.c];
-  h+=`<div class="co ${r.ok?'ok':'trap'}" style="margin-top:16px">${ic(r.ok?'check':'x')}<div><b>${r.ok?'정답.':(it.ty===5?(r.self==='h'?'헷갈림.':'모름.'):'오답.')}</b> ${it.ty===5?'':'정답: '+answerText(it)+'. '}${A.memo?'<span class="meta">힌트 · '+A.memo+'</span>':''}</div></div>`;
+  h+=`<div class="co ${r.ok?'ok':'trap'}" style="margin-top:16px">${ic(r.ok?'check':'x')}<div><b>${r.ok?(it.ty===7?'외움.':'정답.'):(it.ty===5||it.ty===7?(r.self==='h'?'헷갈림.':'모름.'):'오답.')}</b> ${it.ty===5||it.ty===7?'':'정답: '+answerText(it)+'. '}${A.memo?'<span class="meta">힌트 · '+A.memo+'</span>':''}</div></div>`;
   if(!r.ok)h+=`<div class="mis"><span class="meta">실수 종류</span>${[['c','개념','u'],['m','암기','ac'],['r','읽기','fg']].map(([k,t,cl])=>`<button class="mchip mc-${k}" data-qmis="${k}" aria-pressed="${r.mis===k}"><i></i>${t}</button>`).join('')}</div>`;
  }
  return h;
@@ -3657,7 +3910,7 @@ function noteView(){
    return `<div class="nitem"><div class="nh"><span class="ty ty-def">${QT[it.ty]}</span><span class="meta">${it.c} ${esc(byId[it.c].t)} · ${rc.w}번 틀림</span>${rc.mis?`<span class="mchip mc-${rc.mis} sm" aria-pressed="true"><i></i>${MIS[rc.mis][0]}</span>`:''}</div>
     <div class="nq">${promptHtml(it)}</div>
     <div class="nhint">${ic('bulb','s')}<span>${A.memo?A.memo:'카드의 외울 키워드 확인'}</span></div>
-    <details class="nans"><summary>정답 보기</summary><div><b>${esc(strip(answerText(it)))}</b>${it.ty===5?`<div class="answer exam" style="margin-top:8px">${fmtAns(EXAM[it.c])}</div>`:''}</div></details>
+    <details class="nans"><summary>정답 보기</summary><div><b>${esc(strip(answerText(it)))}</b>${it.ty===5?`<div class="answer exam" style="margin-top:8px">${fmtAns(EXAM[it.c])}</div>`:it.ty===7?`<div style="margin-top:8px">${predHtml(it.P)}</div>`:''}</div></details>
     <div class="arow" style="margin:8px 0 0"><button class="btn sec sm" data-qone="${it.id}">${ic('redo','s')}다시 풀기</button><button class="btn ghost sm" data-go="${it.c}">카드 보기</button></div></div>`}).join('')}</div></section>`}).join('')
   :`<section class="card"><div class="empty">${ic('check')}<b>오답노트가 비어 있음</b>2번 이상 틀린 문항이 여기에 모임${one?` · 지금 1번 틀린 문항 ${one}개`:''}</div></section>`;
  return `<div class="phead"><div class="eyebrow">오답노트</div><h1>${items.length}문항</h1><p>2번 이상 틀린 문항만. 힌트 먼저, 정답은 눌러서. 다시 풀어 맞히면 빠짐.</p></div>
@@ -3676,6 +3929,7 @@ function render(){
  let h='';
  if(ST.tab==='c')h=ST.id?cardView():listView();
  else if(ST.tab==='m')h=mapView();
+ else if(ST.tab==='p')h=onePageView();
  else if(ST.tab==='a')h=animView();
  else if(ST.tab==='q')h=quizView();
  else h=noteView();
@@ -3711,7 +3965,7 @@ document.addEventListener('click',e=>{
  if(d.qpick!==undefined){qAnswer(it=>record(it,d.qpick===(it.ty===2?it.a:it.t),{pick:d.qpick}));return}
  if(d.qseg!==undefined){qAnswer(it=>record(it,+d.qseg===it.bad,{pick:+d.qseg}));return}
  if(t.hasAttribute('data-qshow')){QS.show=QS.ids[QS.i];$('#qbody').innerHTML=qBody(ITEMS[QS.ids[QS.i]]);return}
- if(d.qself){qAnswer(it=>{record(it,d.qself==='ok',{self:d.qself});CS[it.c]=d.qself;saveCS()});return}
+ if(d.qself){qAnswer(it=>{record(it,d.qself==='ok',{self:d.qself});if(it.ty===5){CS[it.c]=d.qself;saveCS()}});return}
  if(d.qover){const it=ITEMS[QS.ids[QS.i]],r=QS.res[it.id],rc=REC[it.id];const ok=d.qover==='ok';if(r.ok!==ok){if(ok){rc.w--;rc.r++;rc.last='ok'}else{rc.r--;rc.w++;rc.last='x'}r.ok=ok;saveREC()}$('#qbody').innerHTML=qBody(it);renderChrome();return}
  if(d.qmis){const it=ITEMS[QS.ids[QS.i]];QS.res[it.id].mis=d.qmis;REC[it.id].mis=d.qmis;saveREC();$('#qbody').innerHTML=qBody(it);return}
  if(d.qnav){QS.i=Math.max(0,Math.min(QS.ids.length,QS.i+ +d.qnav));rerenderMain(false);window.scrollTo(0,0);return}
@@ -3736,6 +3990,39 @@ document.addEventListener('keydown',e=>{
  if(ST.tab==='c'&&ST.id){const ord=navOrder(byId[ST.id]),ix=ord.findIndex(c=>c.id===ST.id);
   if(e.key==='ArrowRight'&&ord[ix+1])go('c',ord[ix+1].id);if(e.key==='ArrowLeft'&&ord[ix-1])go('c',ord[ix-1].id)}
 });
+/* ===== ver14: 시험 직전 1페이지 ===== */
+let OPHIDE=store.get('ophide',false);
+function onePageView(){
+ const KN={S:6,A:5,B:4};
+ const words=id=>(TT[id]||[]).slice(0,KN[RANK[id]]||4).map(([ko,en])=>`<span class="opw"><b>${esc(en.split(/\s\(|, /)[0])}</b>${esc(ko)}</span>`).join('');
+ const row=id=>{const c=byId[id],A=ANS[id]||{},r=RANK[id];
+  return `<div class="opi" data-op="${id}"><div class="oph"><span class="opr opr-${r}">${r}</span><button class="opn" data-go="${id}"><b>${esc(c.en)}</b><span>${esc(c.t)}</span></button></div>
+  <div class="opo" data-opr>${esc(A.one||'')}</div>
+  <div class="opws">${words(id)}</div></div>`};
+ const ord={S:0,A:1,B:2};
+ const st=STAGES.map(g=>{const ids=g.ids.filter(id=>RANK[id]!=='C').sort((a,b)=>ord[RANK[a]]-ord[RANK[b]]);
+  if(!ids.length)return '';
+  return `<section class="ops"><h3 class="opsh"><span>${g.n}</span>${esc(g.t)}</h3>${ids.map(row).join('')}</section>`}).join('');
+ const cs=TOPC.filter(c=>RANK[c.id]==='C');
+ return `<div class="op ${OPHIDE?'ophid':''}">
+ <div class="ophead"><div><h2>시험 직전 1페이지</h2><p class="meta">12/14(월) 16:00, 6204 / 영문 용어 서술 / 계산 없음</p></div>
+  <div class="opbtns"><button class="btn quiet" data-ophide aria-pressed="${OPHIDE}">${ic(OPHIDE?'sun':'moon','s')}${OPHIDE?'한 줄 보이기':'한 줄 가리기'}</button><button class="btn quiet" data-opprint>${ic('note','s')}인쇄</button></div></div>
+ <div class="opbar">
+  <div><b>짧은 문항 (1~2줄)</b>영문 용어 → 한글 이름 + 정의 한 문장</div>
+  <div><b>긴 문항 (5~6줄)</b>정의 → 원리 → 종류, 비교 → 실무, 개조식에 표나 그림 하나</div>
+  <div><b>등급</b><span class="opr opr-S">S</span>최우선 <span class="opr opr-A">A</span>핵심 <span class="opr opr-B">B</span>기본</div>
+ </div>
+ <div class="opgrid">${st}</div>
+ ${cs.length?`<p class="opc meta">강의에서 다루지 않음 (참고만): ${cs.map(c=>esc(c.t)).join(', ')}</p>`:''}
+ </div>`;
+}
+document.addEventListener('click',e=>{
+ const h=e.target.closest('[data-ophide]');
+ if(h){OPHIDE=!OPHIDE;store.set('ophide',OPHIDE);const op=document.querySelector('.op');op.classList.toggle('ophid',OPHIDE);h.setAttribute('aria-pressed',OPHIDE);h.innerHTML=ic(OPHIDE?'sun':'moon','s')+(OPHIDE?'한 줄 보이기':'한 줄 가리기');return}
+ if(e.target.closest('[data-opprint]')){window.print();return}
+ const o=e.target.closest('.ophid [data-opr]');if(o)o.classList.toggle('show');
+});
+
 ST.sub='ans';ST.wantSub=store.get('sub','ans');ST.filter=store.get('filter','all');if(!FILTERS.some(f=>f[0]===ST.filter))ST.filter='all';
 parse();render();
 })();
