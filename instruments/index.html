@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>항해계기학 기말 통합 ver4</title>
+<title>항해계기학 기말 통합 ver5</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -447,6 +447,38 @@ button.tag{cursor:pointer}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-r:#3A1C2A;--f-r:#FF9AC1}}
 :root[data-theme="dark"]{--c-r:#3A1C2A;--f-r:#FF9AC1}
 .ty-r{background:var(--c-r);color:var(--f-r)}.gd-r{background:var(--f-r)}
+/* ver5: 볼드 힌트 · 시험 직전 */
+.hintbox{background:var(--pf-soft);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.hbh{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--pf)}
+.hbh b{color:var(--fg);font-size:15px}
+.hbh .meta{margin-left:auto}
+.hrow{display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+.hrow+.hrow{border-top:1px solid var(--line2)}
+.hlist .hrow{padding:12px 0}
+.hs{flex:none;min-width:40px;font-size:13px;font-weight:700;color:var(--fg3);font-variant-numeric:tabular-nums;padding-top:3px}
+.hbd{flex:1;min-width:0}
+.hbd p{margin:0;font-size:16px;line-height:1.65;color:var(--fg2)}
+.hbd p+p{margin-top:2px}
+.hst{font-size:13px;color:var(--fg3);margin-bottom:2px}
+.bd{font-weight:800;color:var(--fg)}
+.hgo{flex:none;display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--ac);padding:4px 6px;border-radius:10px}
+.hgo:hover{background:var(--ac-soft)}
+.blank{font:inherit;font-weight:800;color:transparent;background:transparent;border:none;border-bottom:2px solid var(--fg3);padding:0 2px;cursor:pointer;border-radius:0;line-height:inherit}
+.blank.on{color:var(--fg);border-bottom-color:transparent}
+.t-bd{background:var(--pf-soft);color:var(--pf)}
+.t-out{background:var(--soft);color:var(--fg3)}
+.t-lo{background:var(--soft);color:var(--fg3);font-size:11px}
+.pts li.lo>span{color:var(--fg3)}
+.toc .bdot{width:6px;height:6px;border-radius:50%;background:var(--pf);flex:none;margin-left:auto}
+.toc .bdot+.csd{margin-left:6px}
+.outd{margin-top:10px}
+.outd summary{font-size:13px;font-weight:700;color:var(--fg3);padding:8px 10px;cursor:pointer;list-style:none}
+.outd summary::-webkit-details-marker{display:none}
+.outd summary::before{content:'▸ ';}
+.outd[open] summary::before{content:'▾ ';}
+.outd button{opacity:.7}
+.fmv{font-size:15.5px;line-height:1.65;color:var(--fg2)}
+.fmv .bd{color:var(--fg)}
 </style>
 </head>
 <body>
@@ -486,19 +518,18 @@ const C=[
  tr:[['SOG는 주변 해수에 대한 선박의 속도이다','SOG는 지면(땅) 기준 속도 — 해수 기준은 STW'],['STW와 SOG는 서로 대체할 수 있는 값이다','STW와 SOG는 기준이 달라 서로 대체할 수 없음'],['순조류에서는 SOG가 STW보다 작아진다','순조류에서는 SOG가 커짐 (10 + 2 = 12 kn)'],['기관을 정지하면 선박은 지면에 대해 움직이지 않는다','기관을 정지해도 조류에 떠밀려 SOG가 생길 수 있음']],
  sq:[['15주 S33','얼마나 빠른가에는 두 답 — 물 기준 STW · 땅 기준 SOG · 서로 대체 불가'],['15주 S34–35','STW: 선체와 주변 해수의 상대 운동 / SOG: GPS/GNSS 이동 정보, 항적과 ETA 판단'],['15주 S36–37','STW 10 + 순조 2 = SOG 12 · STW 10 − 역조 3 = SOG 7'],['15주 S38','STW 10.0 / SOG 7.0 동시 표시 — 역조류라면 정상']],
  lq:[['11/02 21:32','대수 = 물 기준 · 대지 = 땅 기준, 서로 대체할 수 없는 값'],['11/02 22:31','두 숫자 차이로 조류 세기와 방향을 판단할 수 있어야 함'],['11/09 05:21','대수 10노트 · 역조 2노트 → 대지 8노트']]},
-{id:'S-03',g:'gS',t:'노트 · 해리 · 케이블',en:'Knot · Nautical mile · Cable · Fathom',src:'15주 S39 · S79',tags:[],
- one:'1 kn = 1 NM/h. 1 NM = 1,852 m ≈ 위도 1′. 1 케이블 = 0.1 NM.',
- big:[['1 해리','1,852','m'],['1 케이블','185.2','m'],['1 패덤','약 1.8','m']],
- pts:['노트(kn) = 시간당 해리로 나타낸 속력 단위','위도 1분 길이 ≈ 1 NM → 해도 위도 눈금으로 거리 측정','레이더 거리는 케이블 자주 사용 (1 케이블 = 해리의 10분의 1)','1 패덤 = 6피트 ≈ 1.83 m (수용측심 줄 눈금)','knot라는 이름 = 칩로그 줄의 매듭에서 유래'],
+{id:'S-03',lo:[1],g:'gS',t:'노트 · 해리 · 케이블',en:'Knot · Nautical mile · Cable · Fathom',src:'15주 S39 · S79',tags:[],
+ one:'1 kn = 1 NM/h. 1 NM = 1,852 m ≈ 위도 1′.',
+ big:[['1 해리','1,852','m'],['1 노트','1','NM/h']],
+ pts:['노트(kn) = 시간당 해리로 나타낸 속력 단위','위도 1분 길이 ≈ 1 NM → 해도 위도 눈금으로 거리 측정','(강의) 레이더 거리는 케이블 자주 사용 (1 케이블 = 해리의 10분의 1)','(강의) 1 패덤 = 6피트 ≈ 1.83 m (수용측심 줄 눈금)','knot라는 이름 = 칩로그 줄의 매듭에서 유래'],
  cos:[['u','<b>함정.</b> 1 kn ≠ 1 km/h · 1 NM = 1,852 m (1,609 m는 육상 마일).']],
  tr:[['1노트는 1시간에 1킬로미터를 가는 속도이다','1노트 = 1시간에 1해리(1,852 m)를 가는 속도'],['1케이블은 1해리의 100분의 1이다','1케이블 = 해리의 10분의 1 ≈ 185.2 m']],
  sq:[['15주 S39','1 kn = 1 NM/h · 1 NM = 1,852 m · knot는 오래된 로그 장치의 흔적'],['15주 S79','위도 1분의 길이 ≈ 1 NM · 10 kn으로 30분 → 약 5 NM']],
  lq:[['11/09 10:09','노트 = 시간당 해리로 나타내는 속력 단위'],['11/16 07:26','1 패덤 ≈ 1.8 m · 1 케이블 ≈ 185.2 m · 1 해리 ≈ 1,852 m'],['10/12 10:13','레이더 거리 단위로 케이블 사용 (1케이블 = 10분의 1 해리)']]},
-{id:'S-04',g:'gS',t:'칩로그 · 트래버스 보드 · 추측항법',en:'Chip Log · Traverse Board · Dead Reckoning',src:'15주 S42–44',tags:[],
- one:'칩을 던져 28초 동안 풀린 매듭 수 = 노트. 30분마다 침로 · 속력을 기록해 추측위치(DR) 계산.',
- big:[['28초 동안 풀린 매듭 5개','5','kn']],
- pts:['칩: 나무판 아래 납 → 물에 수직으로 서서 제자리 유지 · 모서리 3곳에 줄','모래시계 28초 · 매듭 간격은 28초에 1 kn이 되도록 미리 계산','바다에 대한 상대 이동 측정 → 원리상 STW','한계: 날씨 · 숙련도 영향, 연속 · 자동 측정 불가 → 전자화된 장비 필요','트래버스 보드: 30분마다(4시간 당직에 8회) 침로 · 속력을 못(peg)으로 기록','추측항법(DR): 출발점 + 침로 + 속력 → 현재 위치 추정. GPS 고장 때도 쓰지만 시간이 갈수록 오차 누적'],
- cos:[['m','<b>외우기.</b> 28초 · 매듭 수 = 노트 수.']],
+{id:'S-04',lo:[1],g:'gS',t:'칩로그 · 트래버스 보드 · 추측항법',en:'Chip Log · Traverse Board · Dead Reckoning',src:'15주 S42–44',tags:[],
+ one:'칩을 흘려 정해진 시간 동안 통과한 매듭을 셈 → kn 단위의 유래. 바다에 대한 상대 이동(STW).',
+ pts:['칩: 나무판 아래 납 → 물에 수직으로 서서 제자리 유지 · 모서리 3곳에 줄','(강의) 모래시계 28초 · 매듭 간격은 28초에 1 kn이 되도록 미리 계산','바다에 대한 상대 이동 측정 → 원리상 STW','한계: 날씨 · 숙련도 영향, 연속 · 자동 측정 불가 → 전자화된 장비 필요','(강의) 트래버스 보드: 30분마다(4시간 당직에 8회) 침로 · 속력을 못(peg)으로 기록','(강의) 추측항법(DR): 출발점 + 침로 + 속력 → 현재 위치 추정. GPS 고장 때도 쓰지만 시간이 갈수록 오차 누적'],
+ cos:[['m','<b>외우기.</b> 정해진 시간 동안 통과한 매듭 수 = 속력(kn).']],
  tr:[['칩로그는 지면에 대한 속도(SOG)를 측정하는 방식이다','칩로그는 바다(물)에 대한 상대 이동 → STW'],['추측항법은 시간이 지나도 오차가 누적되지 않는다','추측항법은 기록 시간이 길수록 오차가 누적됨']],
  sq:[['15주 S42','Chip Log: 바다에 대한 상대 이동을 재는 방식'],['15주 S43','정해진 시간 동안 통과한 매듭을 셈 · 현대 kn도 이름 유지'],['15주 S44','날씨 · 숙련도 영향, 매 순간 자동으로 못 읽음 → 전자화 필요']],
  lq:[['11/09 08:10','칩 아랫면에 납 → 물에 수직으로 떠서 제자리'],['11/09 09:09','모래시계 28초 동안 풀린 매듭 수로 속력 · 5개면 5노트'],['11/09 10:50','트래버스 보드: 30분마다 기록, 4시간 당직 8회'],['11/09 12:49','추측항법 = 출발점 · 속력 · 침로로 현재 위치 추정']]},
@@ -511,7 +542,7 @@ const C=[
  lq:[['11/02 25:20','관으로 정압 · 동압 차이 측정 (베르누이)'],['11/02 26:19','관 막힘 · 녹 · 누설 · 오염 · 공기 유입으로 압력 값이 틀어짐']]},
 {id:'S-06',g:'gS',t:'전자기식 선속계 (EM Log)',en:'Electromagnetic Log',src:'15주 S48–50',tags:[],
  one:'자기장 속을 지나는 해수(전도체)에 생기는 전압으로 STW 측정.',
- pts:['구성: 측정봉(센서) · 증폭기 · 속력 발신기 — 측정봉은 선저에서 해수 쪽으로 돌출','센서 주변 자기장 → 해수가 통과하며 전압 발생 → 전압 변화를 속도로','<b>대수속력(STW)만</b> 측정','장점: 이론상 정확도 높음 (유압식보다 정확)','약점: 해수 농도(전도도) 변화 · 고속 때 기포로 센서 주변에 물이 없음 · 선체 가까운 물만 잼(경계층) · 설치 위치 민감 · 유목 충돌','설치: 돌출형 · 매립형 구분, 높이 · 위치가 유지보수에 영향'],
+ pts:['(강의) 구성: 측정봉(센서) · 증폭기 · 속력 발신기 — 측정봉은 선저에서 해수 쪽으로 돌출','센서 주변 자기장 → 해수가 통과하며 전압 발생 → 전압 변화를 속도로','<b>대수속력(STW)만</b> 측정','장점: 이론상 정확도 높음 (유압식보다 정확)','약점: 해수 농도(전도도) 변화 · 고속 때 기포로 센서 주변에 물이 없음 · 선체 가까운 물만 잼(경계층) · 설치 위치 민감 · 유목 충돌','설치: 돌출형 · 매립형 구분, 높이 · 위치가 유지보수에 영향'],
  cos:[['u','<b>함정.</b> EM 로그로 SOG도 잴 수 있다? → 아님. 물 기준(STW)만.']],
  tr:[['전자기식 선속계는 대수속력과 대지속력을 모두 측정한다','전자기식은 대수속력(STW)만 측정'],['전자기식 선속계는 해수의 농도 변화에 영향을 받지 않는다','전자기식은 해수 전도도가 달라지면 오차 — 영향을 안 받는 건 초음파식']],
  sq:[['15주 S48','자기장 안 해수 = 전도성 매질 · 전극의 작은 전압 변화 · 해수에 대한 상대 속도(STW)'],['15주 S49','선저의 해수 접촉 위치에 설치 · 돌출형 · 매립형'],['15주 S50','선체 주위 경계층 · 기포 · 오염 영향']],
@@ -519,7 +550,7 @@ const C=[
 {id:'S-07',g:'gS',t:'도플러 선속계',en:'Doppler Speed Log',src:'15주 S51–58',tags:['강조'],
  one:'초음파 송신음과 반사음의 주파수 차이(도플러 효과)로 속도 측정. 물 기준(WT)과 해저 기준(BT) 모두 가능한 방식이 있음.',
  tbl:{h:['모드','반사 대상','재는 속도'],r:[['Water Tracking','물속 부유물 · 해수층','STW'],['Bottom Tracking','해저','SOG']]},
- pts:['도플러 효과: 다가오면 주파수 높아짐 · 멀어지면 낮아짐 (구급차 사이렌)','구성: 송수파기(Transducer, 선저) · 송수신기 · 주 표시기','듀얼 빔(야누스 구조): 선수 · 선미 쪽으로 동시에 발사 → 횡동요(Rolling) · 트림 변화 오차를 크게 줄임','빔 · 소자 여러 개 → 센서 2개가 1개보다 신뢰도 높음 · 횡방향 속도 · 선회 중에도 측정','초음파라 해수 농도 · 전도도 영향 없음','약점: 기포가 초음파를 산란 · 감쇠, 해수층 반사 특성 변화 → 다른 센서와 대조','모든 도플러 장비가 두 모드를 다 주는 것은 아님','조류에 어디로 얼마나 밀리는지 아는 거의 유일한 센서 — 조류 판단엔 GPS 속력보다 센서값(BT)'],
+ pts:['도플러 효과: 다가오면 주파수 높아짐 · 멀어지면 낮아짐 (구급차 사이렌)','(강의) 구성: 송수파기(Transducer, 선저) · 송수신기 · 주 표시기','듀얼 빔(야누스 구조): 선수 · 선미 쪽으로 동시에 발사 → 횡동요(Rolling) · 트림 변화 오차를 크게 줄임','빔 · 소자 여러 개 → 센서 2개가 1개보다 신뢰도 높음 · 횡방향 속도 · 선회 중에도 측정','초음파라 해수 농도 · 전도도 영향 없음','약점: 기포가 초음파를 산란 · 감쇠, 해수층 반사 특성 변화 → 다른 센서와 대조','모든 도플러 장비가 두 모드를 다 주는 것은 아님','(강의) 조류에 어디로 얼마나 밀리는지 아는 거의 유일한 센서 — 조류 판단엔 GPS 속력보다 센서값(BT)'],
  cos:[['pf','<b>핵심 개념.</b> 반사 대상이 바뀌면 측정 기준도 바뀜: 물 → STW, 해저 → SOG.'],['u','<b>함정.</b> 도플러 로그는 전도도 영향을 받는다? → 그건 전자기식.']],
  tr:[['도플러 선속계는 해수의 전도성을 이용해 속도를 구한다','도플러는 초음파 주파수 차이 — 전도성은 전자기식'],['도플러 로그는 대수속력만 측정할 수 있다','도플러는 해저 반사(Bottom Tracking)로 대지속력도 잴 수 있는 방식이 있음'],['듀얼 빔 방식은 횡동요와 트림에 의한 오차를 키운다','듀얼 빔은 선수 · 선미 두 빔으로 횡동요 · 트림 오차를 줄임'],['반사체가 다가오면 수신 주파수가 낮아진다','반사체가 다가오면 수신 주파수가 높아지고 멀어지면 낮아짐']],
  sq:[['15주 S51','초음파를 보냄 → 해수 · 해저에서 반사 → 송신음과 수신음의 주파수 차이'],['15주 S53–54','앞 · 뒤 빔 · 야누스 구조 · 소자 배열 — 신뢰할 수 있는 선속이 목적'],['15주 S55','기포는 초음파를 산란 · 감쇠 · 비정상이면 다른 센서와 대조'],['15주 S58','물속 산란체 기준 = STW · 해저 기준 = SOG 가능 · 모든 장비가 두 모드를 주진 않음']],
@@ -543,14 +574,14 @@ const C=[
 {id:'D-01',g:'gD',t:'흘수 · 조석 · 선저여유(UKC)',en:'Draft · Tide · Under Keel Clearance',src:'15주 S2–4 · S27 · S91',tags:['강조'],
  one:'중요한 건 깊이 자체보다 선저 아래 남은 여유. 정적인 UKC = 해도 수심 + 조고 − 흘수.',
  big:[['해도 8.0 + 조고 2.0 − 흘수 6.0','4.0','m UKC']],
- pts:['흘수(Draft): 수면에서 선저까지 잠긴 깊이 — 적재가 바뀌면 흘수도 바뀜','흘수가 클수록 항행 가능 구간이 급격히 줄어듦 (컨테이너선 약 13~15 m · 대형 탱커 20 m 가까이)','조석: 만조 · 간조로 같은 장소의 수심이 변함 → 측정 시점이 중요','UKC: 선저와 해저 사이 여유. 조석 외에 선체 침하(스쿼트) · 동요 · 자료 오차까지','수심계 12 m 숫자 하나로 안전 판단 불가 — 흘수 · 기준점 · 스쿼트 · 동요 확인'],
+ pts:['흘수(Draft): 수면에서 선저까지 잠긴 깊이 — 적재가 바뀌면 흘수도 바뀜','(강의) 흘수가 클수록 항행 가능 구간이 급격히 줄어듦 (컨테이너선 약 13~15 m · 대형 탱커 20 m 가까이)','조석: 만조 · 간조로 같은 장소의 수심이 변함 → 측정 시점이 중요','UKC: 선저와 해저 사이 여유. 조석 외에 선체 침하(스쿼트) · 동요 · 자료 오차까지','수심계 12 m 숫자 하나로 안전 판단 불가 — 흘수 · 기준점 · 스쿼트 · 동요 확인'],
  cos:[['u','<b>함정.</b> 수면이 평온하면 안전? → 흘수가 크면 같은 수심도 위험.'],['m','<b>외우기.</b> UKC = 해도 수심 + 조고 − 흘수 (8 + 2 − 6 = 4 m).']],
  tr:[['흘수는 해저에서 수면까지의 깊이이다','흘수 = 수면에서 선저까지 잠긴 깊이'],['수심계에 12 m가 표시되면 흘수와 관계없이 안전하다','수심계 숫자 하나로는 판단 불가 — 흘수 · 기준점 · 스쿼트 · 동요를 함께'],['UKC는 조석만 고려하면 충분하다','UKC는 조석 외에 스쿼트 · 동요 · 자료 오차까지 고려']],
  sq:[['15주 S1','깊이를 아는 것보다 선저 아래에 얼마나 남아 있는지가 중요'],['15주 S3','적재가 바뀌면 흘수도 바뀜 · 항해사는 남는 여유를 계산'],['15주 S27','수심계 12 m만으로 판단 불가 — 흘수 · 기준점 · 스쿼트 · 동요'],['15주 S91','해도 8.0 + 조고 2.0 − 흘수 6.0 = 정적인 UKC 4.0 m']],
  lq:[['11/16 05:23','수면이 평온해도 흘수가 커지면 바닥에 닿을 수 있음'],['11/16 08:24','흘수가 클수록 항행 가능 구간이 급격히 줄어듦']]},
-{id:'D-02',g:'gD',t:'수용측심 (Hand Lead)',en:'Hand Lead · Lead line',src:'15주 S5–6',tags:[],
+{id:'D-02',lo:[1],g:'gD',t:'수용측심 (Hand Lead)',en:'Hand Lead · Lead line',src:'15주 S5–6',tags:[],
  one:'납추와 줄로 수심 측정. 추 밑 그리스(밀랍)에 묻은 저질로 해저 성질까지 확인.',
- pts:['목적: 전자 측심기 값 검증 · 의심 지점 직접 확인 · 저질(모래 · 자갈 · 진흙) 판별','추 아랫부분에 기름 · 그리스(밀랍, Tallow)','줄의 패덤 마크로 수심 판독 (1 패덤 ≈ 1.8 m)','바닥 닿음: 줄 장력 감소 · 진동 감각','조류로 줄이 기울면 실제 수심과 차이 → 숙련도 중요 (같은 지점도 측정자마다 값이 다름)'],
+ pts:['목적: 전자 측심기 값 검증 · 의심 지점 직접 확인 · 저질(모래 · 자갈 · 진흙) 판별','추 아랫부분에 기름 · 그리스(밀랍, Tallow)','(강의) 줄의 패덤 마크로 수심 판독 (1 패덤 ≈ 1.8 m)','(강의) 바닥 닿음: 줄 장력 감소 · 진동 감각','(강의) 조류로 줄이 기울면 실제 수심과 차이 → 숙련도 중요 (같은 지점도 측정자마다 값이 다름)'],
  tr:[['수용측심은 수심만 알 수 있고 해저 성질은 알 수 없다','추에 묻은 저질로 해저 성질도 확인'],['수용측심은 측정자의 숙련도와 관계없이 같은 값이 나온다','수용측심 값은 줄 기울기 · 잡는 법에 따라 달라짐 → 숙련도 중요']],
  sq:[['15주 S5','수용측심기: Hand Lead'],['15주 S6','추 아랫부분에 기름 · 그리스 · 모래 · 진흙 등 해저 성질 확인']],
  lq:[['11/16 16:46','납추에 밀랍(Tallow)을 채워 저질이 묻어나게'],['11/16 19:40','조류로 줄이 기울면 실제 수심과 차이 · 같은 지점도 측정자마다 값이 다름']]},
@@ -588,7 +619,7 @@ const C=[
 {id:'D-07',g:'gD',t:'주파수와 Range 설정',en:'Frequency · Range',src:'15주 S18–19',tags:[],
  one:'저주파는 깊은 수심 · 고주파는 세부 반응에 유리. Range는 단순 확대가 아니라 신호 간격과 관계된 설정.',
  tbl:{h:['주파수','유리한 경우'],r:[['낮은 주파수','상대적으로 깊은 수심'],['높은 주파수','상대적으로 세부 반응']]},
- pts:['효과는 출력 · 빔 폭 · 환경에 따라 달라짐','깊은 바닥 반사는 늦게 돌아옴 → 다음 신호를 보내는 간격을 충분히','Range를 맞추지 않으면 수심이 측정되지 않는 상태 발생','입항 시 얕게 · 출항 후 깊어지면 Range 올림 (Auto 모드는 자동 변경)','그 밖의 조작: 흘수 입력 · 수심 알람 · 밝기 · 대비 · 색상'],
+ pts:['효과는 출력 · 빔 폭 · 환경에 따라 달라짐','깊은 바닥 반사는 늦게 돌아옴 → 다음 신호를 보내는 간격을 충분히','(강의) Range를 맞추지 않으면 수심이 측정되지 않는 상태 발생','(강의) 입항 시 얕게 · 출항 후 깊어지면 Range 올림 (Auto 모드는 자동 변경)','(강의) 그 밖의 조작: 흘수 입력 · 수심 알람 · 밝기 · 대비 · 색상'],
  tr:[['높은 주파수는 깊은 수심 측정에 유리하다','깊은 수심은 낮은 주파수 · 높은 주파수는 세부 반응'],['수심계의 Range 설정은 화면을 확대하는 기능일 뿐이다','수심계 Range는 신호 간격과 관계 — 단순 화면 확대 아님']],
  sq:[['15주 S18','낮은 주파수: 깊은 수심 · 높은 주파수: 세부 반응 · 출력 · 빔 폭 · 환경에 따라'],['15주 S19','깊을수록 늦게 돌아옴 · 다음 신호 간격 충분히 · 수심 범위 설정은 단순 확대가 아님']],
  lq:[['11/16 13:13','Range 조정 안 하면 수심 측정 안 됨 · 입항 얕게, 출항 후 상향'],['11/16 11:25','깊이 표시 · 흘수 입력 · 수심 알람 설정 · 음소거']]},
@@ -621,9 +652,9 @@ const C=[
  tr:[['래스터 차트는 수심 · 해안선을 항목별로 켜고 끌 수 있다','항목별 켜고 끄기는 벡터(ENC) — 래스터는 이미지 한 장']],
  sq:[['15주 S86','객체를 선택해 이름 · 수심 · 등질 등 생략된 속성 조회 (벡터 해도 기능)']],
  lq:[['11/30 13:30','래스터 = 이미지 · 개별 데이터 못 켜고 끔 / ENC = 항목별 벡터, 실무에서 주로 사용']]},
-{id:'E-03',g:'gE',t:'해도 소개정 · 수로통보',en:'Chart correction · Notices to Mariners',src:'15주 S74–75',tags:[],
+{id:'E-03',lo:[1],g:'gE',t:'해도 소개정 · 수로통보',en:'Chart correction · Notices to Mariners',src:'15주 S74–75',tags:[],
  one:'소개정 = 새 항해정보를 반영해 해도를 최신으로 유지. 종이해도는 항행통보 보고 수정 · ENC는 공식 업데이트 적용.',
- pts:['종이해도 시절 업무: 방위 · 거리로 선위 결정 + 시각 기입 → 예정항로 · 침로 · 거리 · 변침점 계산 → 항적 기록 → 항행통보로 소개정','적용 결과와 해도 상태 확인 · 일시 · 예비 항행통보도 검토','수로통보 구성: 텍스트 · 트레이싱 · 블록 · 노트 — 텍스트가 주요 자료','트레이싱: 해도 번호 · 신판 날짜 · 개정 위치 표시 → 빠르고 정확한 반영','변동 잦은 임시 정보는 연필 · 영구 개정은 잉크','새 개정 전에 이전 개정이 반영됐는지 확인','2항사 = 해도 정리 · 수로통보 개정 (3항사 = 안전장비)','개정 기록은 PSC 검사 대상 · 사고 때 증거'],
+ pts:['종이해도 시절 업무: 방위 · 거리로 선위 결정 + 시각 기입 → 예정항로 · 침로 · 거리 · 변침점 계산 → 항적 기록 → 항행통보로 소개정','적용 결과와 해도 상태 확인 · 일시 · 예비 항행통보도 검토','(강의) 수로통보 구성: 텍스트 · 트레이싱 · 블록 · 노트 — 텍스트가 주요 자료','(강의) 트레이싱: 해도 번호 · 신판 날짜 · 개정 위치 표시 → 빠르고 정확한 반영','(강의) 변동 잦은 임시 정보는 연필 · 영구 개정은 잉크','(강의) 새 개정 전에 이전 개정이 반영됐는지 확인','(강의) 2항사 = 해도 정리 · 수로통보 개정 (3항사 = 안전장비)','(강의) 개정 기록은 PSC 검사 대상 · 사고 때 증거'],
  tr:[['ENC는 종이해도처럼 항행통보를 보고 손으로 수정한다','ENC는 공식 업데이트를 적용'],['해도 정리와 수로통보 개정은 주로 3항사가 담당한다','2항사 담당 (3항사는 안전장비)']],
  sq:[['15주 S74','방위 · 거리로 선위 결정 · 예정항로 · 변침점 계산 · 항적 기록 · 항행통보로 소개정'],['15주 S75','종이해도는 항행통보로 수정 · ENC는 공식 업데이트 · 일시 · 예비 항행통보 검토']],
  lq:[['11/30 15:40','2항사 해도 정리 · 수로통보 개정 · PSC가 확인 · 사고 때 증거'],['11/30 18:35','트레이싱 · 텍스트 수로통보가 주요 자료'],['11/30 19:30','새 갱신 전에 이전 갱신 반영 확인']]},
@@ -634,9 +665,9 @@ const C=[
  tr:[['해도 수심은 평균해면에서 해저까지의 깊이이다','해도 수심은 기본수준면(낮은 기준면)부터 해저까지'],['MLLW는 하루 두 번의 고조 중 더 높은 고조의 평균이다','MLLW = 두 저조 중 더 낮은 저조의 평균']],
  sq:[['15주 S80','해도 수심은 기본수준면에서 해저까지 · 현재 깊이 = 해도 수심 + 조고 · MSL · MLW · MLLW']],
  lq:[]},
-{id:'E-05',g:'gE',t:'등심선 · 수심 색 · 위험물 · 조사 품질',en:'Depth contour · Depth area · CATZOC',src:'15주 S81–84',tags:[],
+{id:'E-05',lo:[0],g:'gE',t:'등심선 · 수심 색 · 위험물 · 조사 품질',en:'Depth contour · Depth area · CATZOC',src:'15주 S81–84',tags:[],
  one:'등심선 = 같은 수심을 잇는 선. 색으로 대략 깊이 → 숫자 · 설정 확인. 조사 품질만큼 여유.',
- pts:['등심선 사이 영역 = 일정한 수심 범위','색 (강의): 흰색이 가장 깊고 안전 → 옅은 파랑 → 진한 파랑으로 갈수록 얕아 주의 · 노란색은 진입 금지','주변 수심이 충분해도 고립된 위험물(암초 · 침선) 가능','등대 · 부표는 모양 · 색뿐 아니라 이름 · 등질 등 속성 확인 · 모르는 기호는 범례 · 객체 조회','항로 · 준설수로 · 통항분리수역: 통항 조건 · 방향 / 정박지 · 금지 · 제한구역: 해역 사용 방법','해저는 장소 · 시기마다 조사 방법이 다름 → 측량 오차 · 미확인 부분 존재','CATZOC 등 품질정보 확인 → 신뢰도 낮은 해역일수록 수심 · 항로 여유'],
+ pts:['등심선 사이 영역 = 일정한 수심 범위','(강의) 색: 흰색이 가장 깊고 안전 → 옅은 파랑 → 진한 파랑으로 갈수록 얕아 주의 · 노란색은 진입 금지','주변 수심이 충분해도 고립된 위험물(암초 · 침선) 가능','등대 · 부표는 모양 · 색뿐 아니라 이름 · 등질 등 속성 확인 · 모르는 기호는 범례 · 객체 조회','항로 · 준설수로 · 통항분리수역: 통항 조건 · 방향 / 정박지 · 금지 · 제한구역: 해역 사용 방법','해저는 장소 · 시기마다 조사 방법이 다름 → 측량 오차 · 미확인 부분 존재','CATZOC 등 품질정보 확인 → 신뢰도 낮은 해역일수록 수심 · 항로 여유'],
  tr:[['ECDIS에서 진한 파란색 해역이 가장 깊고 안전하다','흰색이 가장 안전 · 파랑이 진할수록 얕아 주의'],['주변 수심이 충분하면 고립된 위험물은 없다','주변이 깊어도 고립 위험물(암초 · 침선) 가능'],['해도의 수심과 위험물 위치에는 오차가 없다','측량 오차 · 미확인 부분 존재 → CATZOC 확인 후 여유']],
  sq:[['15주 S81','등심선 = 같은 수심을 잇는 선 · 색으로 대략 → 숫자와 표시 설정 확인'],['15주 S82','고립된 위험물 · 이름 · 등질 등 속성 · 범례 · 객체 조회'],['15주 S83','항로 · 준설수로 · 통항분리수역 · 정박지 · 금지 · 제한구역'],['15주 S84','측량 오차와 미확인 부분 · CATZOC 품질정보 확인 후 여유']],
  lq:[['11/30 23:15','흰색이 가장 안전 · 옅은 파랑 → 진한 파랑 주의 · 노란색 진입 금지'],['11/30 35:13','별표 표시 해역은 자료 신뢰도가 낮으니 주의']]},
@@ -644,7 +675,7 @@ const C=[
  one:'안전수심 = 설정값 이하 수심 숫자 강조 · 안전등심선 = 안전 조건에 따른 수심 경계선. 요청한 등심선이 없으면 더 깊은 다음 등심선.',
  big:[['요청 7 m · 있는 등심선 5 · 10 m','10','m 사용']],
  tbl:{h:['구분','안전수심 Safety Depth','안전등심선 Safety Contour'],r:[['형태','수심 숫자(점)','경계선(선)'],['하는 일','설정값 이하 숫자 강조','안전 · 위험 수역 경계 강조'],['요청값이 없으면','—','더 깊은 다음 등심선']]},
- pts:['두 개념은 혼동하기 쉬움 → 구분 (강의 강조)','항로 설정 전 안전 파라미터(Shallow · Safety · Deep contour, Safety depth) 먼저 설정 — 가장 중요한 단계','적재로 흘수가 바뀌면 미리 만든 항로를 그대로 못 쓰는 경우 많음'],
+ pts:['(강의) 두 개념은 혼동하기 쉬움 → 구분','(강의) 항로 설정 전 안전 파라미터(Shallow · Safety · Deep contour, Safety depth) 먼저 설정 — 가장 중요한 단계','(강의) 적재로 흘수가 바뀌면 미리 만든 항로를 그대로 못 쓰는 경우 많음'],
  cos:[['u','<b>함정.</b> 요청 7 m → 5 m 사용? 아님. <b>더 깊은</b> 10 m (안전 쪽).']],
  tr:[['요청한 안전등심선이 해도에 없으면 더 얕은 등심선을 사용한다','요청한 등심선이 없으면 더 깊은 다음 등심선 사용 (안전 쪽)'],['안전수심은 안전 · 위험 수역의 경계선을 강조하는 설정이다','경계선은 안전등심선 — 안전수심은 숫자 강조']],
  sq:[['15주 S92','안전수심: 설정값 이하 수심 숫자 강조 · 안전등심선: 안전 조건에 따른 경계 · 7 m 요청 → 10 m 표시']],
@@ -673,13 +704,13 @@ const C=[
  lq:[['10/19 중간 힌트 S13','HDG · COG · STW · SOG는 서로 다름 · 벡터 · CPA 계산이 입력 신뢰성 영향']]},
 {id:'E-10',g:'gE',t:'항해계획',en:'Passage planning · Waypoint',src:'15주 S93–95',tags:[],
  one:'선석에서 선석까지 전체 항해 검토. 변침점(WP)에서는 선회 성능 · 여유를 보고 선회 시작 시점 판단.',
- pts:['해도 · 조석 · 기상 · 통항 조건 + 선박 흘수 · 성능 함께 확인','계획항로 · 속력 · 위치확인 방법 · 문제 때 대안 준비','WP = 항로 구성 기준점 · 구간별 계획 침로 확인','실제 선박은 꺾인 선대로 순간 변침 불가 → 속력 · 선회성능 · 해역 여유로 선회 시작 시점 판단','위험 확인: 본선 · 위험물 위치 오차를 고려한 안전 여유 · 허용 이탈 범위 · 선회 공간 · 위험물 속성','ECDIS 자동 검사 후에도 상세 해도 · 속성을 직접 살펴 누락 위험 검토','계획 단계 경고를 모두 해결해야 계획 저장 (강의)'],
+ pts:['해도 · 조석 · 기상 · 통항 조건 + 선박 흘수 · 성능 함께 확인','계획항로 · 속력 · 위치확인 방법 · 문제 때 대안 준비','WP = 항로 구성 기준점 · 구간별 계획 침로 확인','실제 선박은 꺾인 선대로 순간 변침 불가 → 속력 · 선회성능 · 해역 여유로 선회 시작 시점 판단','위험 확인: 본선 · 위험물 위치 오차를 고려한 안전 여유 · 허용 이탈 범위 · 선회 공간 · 위험물 속성','ECDIS 자동 검사 후에도 상세 해도 · 속성을 직접 살펴 누락 위험 검토','(강의) 계획 단계 경고를 모두 해결해야 계획 저장'],
  tr:[['ECDIS 자동 검사를 통과하면 항로의 위험을 따로 확인할 필요가 없다','자동 검사 후에도 상세 해도 · 속성을 직접 검토'],['선박은 변침점에 도착한 순간 바로 다음 침로로 바꿀 수 있다','선박은 순간 변침 불가 — 선회 시작 시점을 미리 판단'],['항해계획은 출항 후 첫 변침점부터 세운다','항해계획은 출발 선석부터 도착 선석까지 전체']],
  sq:[['15주 S93','출발 선석부터 도착 선석까지 · 해도 · 조석 · 기상 · 흘수 · 성능 · 대안'],['15주 S94','WP · 순간 변침 불가 · 선회 시작 시점 판단'],['15주 S95','위치 오차를 고려한 안전 여유 · 자동 검사 후에도 상세 해도 검토']],
  lq:[['11/30 37:50','계획 단계 경고를 모두 해결해야 저장 · 계획항로와 실제 항적은 다를 수 있음']]},
 {id:'E-11',g:'gE',t:'항해 감시: 항적 · XTD · 경보',en:'Track monitoring · Cross Track Distance · Alarm',src:'15주 S96–97',tags:[],
  one:'계획항로 = 앞으로 갈 길 · 항적 = 지나온 길. XTD = 계획항로에서 옆으로 벗어난 거리.',
- pts:['현재 이탈량 · 다음 변침점을 보고 과도한 조타 없이 복귀 판단','경보 = 위험 접근 · 장비 이상 단서 → 종류 · 원인 확인 후 조치','경보 유무와 별개로 육안 · 레이더 등 독립 정보와 대조','예측 위치(Predictor): 현재 침로 · 속력 유지 때 일정 시간 뒤 본선 · 타선 위치 — 선회율(ROT)을 반영 안 하면 결과가 크게 달라짐 (강의)','시뮬레이션 평가에도 평균 XTD 사용 — 일정 범위 이탈은 허용'],
+ pts:['현재 이탈량 · 다음 변침점을 보고 과도한 조타 없이 복귀 판단','경보 = 위험 접근 · 장비 이상 단서 → 종류 · 원인 확인 후 조치','경보 유무와 별개로 육안 · 레이더 등 독립 정보와 대조','(강의) 예측 위치(Predictor): 현재 침로 · 속력 유지 때 일정 시간 뒤 본선 · 타선 위치 — 선회율(ROT)을 반영 안 하면 결과가 크게 달라짐 (강의)','(강의) 시뮬레이션 평가에도 평균 XTD 사용 — 일정 범위 이탈은 허용'],
  tr:[['XTD는 다음 변침점까지 남은 거리이다','XTD = 계획항로에서 옆(수직)으로 벗어난 거리'],['ECDIS 경보가 울리지 않으면 위치를 따로 확인할 필요가 없다','ECDIS 경보와 별개로 육안 · 레이더와 대조']],
  sq:[['15주 S96','계획항로는 갈 길 · 항적은 지나온 길 · XTD는 옆으로 벗어난 거리'],['15주 S97','경보는 단서 · 원인 확인 · 경보와 별개로 독립 정보와 대조']],
  lq:[['11/30 48:43','예측 위치(Predictor) 기능'],['11/30 76:38','선회율을 반영하지 않으면 결과가 크게 달라짐'],['11/23 18:01','평균 XTD — 항로에서 떨어진 수직 거리 평균']]},
@@ -920,6 +951,55 @@ const C=[
  lq:[['12/4 ③ 08:32','조치 결과는 주변 선박을 포함한 전체 변화로 평가 → R-09'],['10/19 16:49','마주치는 상황에서 좌선회 금지 · 001은 우선회로 크게'],['10/19 17:45','감속도 중요한 충돌 회피 수단'],['10/19 14:50','한 척 피한 뒤 다른 선박이 새로 위험해질 수 있음']]}
 ];
 
+/* ===== 시험 범위 · PPT 볼드 힌트 (15주 기말대비자료 100장) ===== */
+const OUT_G=['gR','gM'],OUT_C=['E-02','E-13'];
+const inRange=c=>!OUT_G.includes(c.g)&&!OUT_C.includes(c.id);
+/* s 슬라이드 · c 카드 · h 슬라이드 제목 · l 줄 (**굵게**) */
+const BOLD=[
+ {s:6,c:'D-02',h:'납추에 묻은 바닥 재료는 또 다른 정보였다',l:['**모래·진흙 등 해저의 성질을 확인한다**']},
+ {s:7,c:'D-03',h:'초음파는 물속으로 내려갔다가 되돌아온다',l:['**송신~수신까지의 시간을 측정한다**']},
+ {s:8,c:'D-03',h:'에코사운더가 실제로 재는 값',l:['**깊이를 알려주는 진짜 정보는 왕복시간이다**']},
+ {s:9,c:'D-03',h:'계산 예시 (음속 1,500 m/s)',l:['**수심 20m: 초음파 왕복에는 약 0.027초가 걸린다**']},
+ {s:11,c:'D-04',h:'표시 기준: 송수파기 아래',l:['**TRANSDUCER**는 송수파기 아래를 기준으로 한다']},
+ {s:12,c:'D-04',h:'표시 기준: 선저 아래',l:['**KEEL**은 선저 아래의 깊이를 보여준다']},
+ {s:13,c:'D-04',h:'표시 기준: 수면부터',l:['**SURFACE**는 수면부터 해저까지의 깊이를 보여준다']},
+ {s:15,c:'D-05',h:'해도 수심과 계기 수심을 바로 비교하면 안 된다',l:['**조위·오프셋·흘수 정보를 함께 쓴다**']},
+ {s:16,c:'D-06',h:'주엽과 측엽은 서로 다른 곳에서 반사를 받는다',l:['**측엽(Side Lobe): 다른 방향의 약한 빔**']},
+ {s:17,c:'D-06',h:'경사진 바닥에서는 먼저 돌아오는 반사가 다를 수 있다',l:['**가장 가까운 반사면이 바로 배 밑은 아닐 수 있다**']},
+ {s:18,c:'D-07',h:'수심계는 여러 초음파 주파수를 사용한다',l:['**낮은 주파수: 상대적으로 깊은 수심에 유리한 경우**']},
+ {s:19,c:'D-07',h:'깊은 바닥의 반사는 더 늦게 돌아온다',l:['**다음 신호를 보내는 시간 간격을 충분히 둬야 한다**']},
+ {s:20,c:'D-08',h:'음속은 언제나 정확히 1,500m/s일까',l:['**수온·염분·수압이** 음속에 영향을 준다']},
+ {s:23,c:'D-09',h:'바닥이 아닌 물체에서도 에코가 돌아올 수 있다',l:['**수중 물체·어군·기포에서 반사될 수 있다**']},
+ {s:27,c:'D-01',h:'수심계 숫자 12m만으로 안전을 판단할 수 있을까',l:['**기동 중 스쿼트·동요 등 여유 감소 가능성**']},
+ {s:33,c:'S-02',h:'얼마나 빠른가? 라는 질문에는 두 답이 있다',l:['**물을 기준으로 한 속도는 STW**','**땅을 기준으로 한 속도는 SOG**']},
+ {s:37,c:'S-02',h:'역조류에서는 SOG가 작아질 수 있다',l:['**수업용 단순 1차원 상황: STW 10 kn**','**역조류가 반대 방향으로 3 kn**','**이때 SOG = 7 kn**']},
+ {s:39,c:'S-03',h:'노트의 정의',l:['**1 kn = 1 NM/h**']},
+ {s:40,c:'S-01',h:'선속을 알면 ETA를 다시 계산할 수 있다',l:['**거리가 같아도 SOG가 바뀌면 ETA가 바뀐다**']},
+ {s:43,c:'S-04',h:'칩로그와 kn 단위',l:['**매듭을 세던** 방법이 kn이라는 단위로 이어졌다','**정해진 시간 동안 통과한 매듭을 센다**']},
+ {s:45,c:'S-05',h:'유압식 선속계',l:['**선박 이동으로 생기는 수압의 차이를 사용한다**']},
+ {s:48,c:'S-06',h:'전자기식 선속계',l:['**센서 전극에 생기는 작은 전압 변화를 읽는다**']},
+ {s:51,c:'S-07',h:'도플러식 선속계',l:['**송신음과 수신음의 주파수 차이를 읽는다**']},
+ {s:54,c:'S-07',h:'두 빔과 여러 소자는 측정 오차를 줄이기 위한 설계다',l:['**야누스 구조: 서로 반대 방향의 빔**']},
+ {s:55,c:'S-07',h:'같은 도플러 장비에도 수중 환경의 약점은 남는다',l:['**기포는 초음파를 산란·감쇠시킨다**']},
+ {s:58,c:'S-07',h:'도플러 로그의 반사 대상이 바뀌면 측정 기준도 달라진다',l:['**물속 산란체를 기준으로 하면 STW 측정**','**해저를 기준으로 하면 SOG 측정 가능한 방식도 존재**']},
+ {s:59,c:'S-08',h:'상관식 선속계',l:['**시간차와 센서 사이 거리가 선속의 단서다**']},
+ {s:66,c:'S-09',h:'상황 2: 접안 직전 0.5 kn을 어떻게 해석할까',l:['**이 값은 종방향인가 횡방향인가?**','**SOG인가 STW인가?**']},
+ {s:68,c:'S-09',h:'항해사는 계기의 작동 원리만큼 한계도 알아야 한다',l:['**전자기식: 해수 전도도·센서 주변 유동**']},
+ {s:75,c:'E-03',h:'해도 소개정',l:['종이해도는 항행통보를 보고 수정','**ENC는 공식 업데이트를 적용**']},
+ {s:76,c:'E-01',h:'ENC와 ECDIS',l:['**ENC: 공인 기관이 제작하는 전자항해해도 데이터**']},
+ {s:80,c:'E-04',h:'수심 숫자의 기준',l:['해도 수심은 **기본수준면**에서 해저까지의 깊이','**MSL** 평균해면','**MLW** 평균저조면','**MLLW** 평균저저조면']},
+ {s:84,c:'E-05',h:'해도의 정확도와 조사 시기',l:['**수심과 위험물 위치에는 측량의 오차와 미확인 부분이 존재**','CATZOC 등 **품질**정보를 확인하고 수심과 항로에 여유를 둠']},
+ {s:85,c:'E-07',h:'축척과 과확대',l:['**과확대는 원자료의 상세도와 정확도를 높여 주지 않음**']},
+ {s:86,c:'E-07',h:'표시정보 선택과 객체 조회',l:['**Base는 제거할 수 없는 최소 정보**','그 자체로 안전항해에 충분하지 않음']},
+ {s:91,c:'D-01',h:'흘수와 선저여유수심',l:['해도 수심 8.0 m + 조고 2.0 m − 흘수 6.0 m','**정적인 UKC** = **4.0 m**']},
+ {s:92,c:'E-06',h:'안전수심의 뜻',l:['**안전수심: 설정값 이하의 수심 숫자를 강조하는 기준**']},
+ {s:94,c:'E-10',h:'변침점과 선회',l:['**실제 선박은 꺾인 선을 따라 순간적으로 방향을 바꾸지 못함**','**속력·선회성능·해역의 여유를 보고 선회 시작 시점을 판단**']},
+ {s:95,c:'E-10',h:'항로의 위험 확인',l:['**항로 선뿐 아니라 허용 이탈 범위·선회 공간·위험물 속성을 확인**']},
+ {s:96,c:'E-11',h:'XTD의 뜻',l:['**XTD는 계획항로에서 옆으로 벗어난 거리**']},
+ {s:99,c:'E-12',h:'고장과 백업',l:['**고장 시 항해를 이어갈 적절하고 독립적인 백업을 준비**']}
+];
+const boldOf=id=>BOLD.filter(b=>b.c===id);
+
 /* ===== DATA: 퀴즈 ===== */
 /* 짝 구분: o 보기, i [설명, 정답 번호] */
 const PAIRS=[
@@ -979,7 +1059,7 @@ const MCQ=[
  {c:'E-11',q:'XTD(Cross Track Distance)의 뜻으로 옳은 것은?',o:['다음 변침점까지 남은 거리','계획항로에서 옆으로 벗어난 거리','타선과의 예상 최근접거리','선저와 해저 사이의 여유','출발지부터 항주한 거리'],a:1,x:'XTD = 계획항로에서 옆(수직)으로 벗어난 거리.'},
  {c:'E-12',q:'ECDIS 백업에 대한 설명으로 옳지 않은 것은?',o:['화면 · 위치 센서 · 전원 고장 가능성을 전제한다','독립된 두 번째 ECDIS나 종이해도 등으로 백업한다','백업 해도와 항해계획도 최신으로 유지한다','같은 전원과 센서를 공유하는 화면 두 대면 충분히 독립적이다','고장 직후에는 현재 위치와 주변 위험 관리를 우선한다'],a:3,x:'같은 전원 · 센서 오류를 공유하면 독립 확인이 안 됨.'},
  {c:'E-13',q:'조선권(Conning)이 선장에게 넘어가는 시점으로 옳은 것은?',o:['선장이 브리지에 올라온 순간','당직사관이 선장을 호출한 순간','선장이 내가 조선하겠다고 말한 순간','항만에 입항한 순간','당직이 교대되는 순간'],a:2,x:'인수 선언 전까지 조선권 · 책임은 당직사관.'},
- {c:'E-03',q:'해도 소개정에 대한 설명으로 옳지 않은 것은?',o:['새 항해정보를 반영해 해도를 최신으로 유지하는 업무이다','종이해도는 항행통보를 보고 수정한다','ENC는 공식 업데이트를 적용한다','일시 · 예비 항행통보도 함께 검토한다','해도 정리와 수로통보 개정은 주로 3항사가 담당한다'],a:4,x:'해도 · 수로통보 개정은 2항사.'},
+ {c:'E-03',lo:1,q:'해도 소개정에 대한 설명으로 옳지 않은 것은?',o:['새 항해정보를 반영해 해도를 최신으로 유지하는 업무이다','종이해도는 항행통보를 보고 수정한다','ENC는 공식 업데이트를 적용한다','일시 · 예비 항행통보도 함께 검토한다','해도 정리와 수로통보 개정은 주로 3항사가 담당한다'],a:4,x:'해도 · 수로통보 개정은 2항사.'},
  {c:'E-04',q:'다음 ( 가 )에 들어갈 말로 옳은 것은?',b:['MLLW = Mean Lower Low ( 가 ) : 하루 두 번의 저조 중 더 낮은 저조 높이의 평균'],o:['Level','Tide','Water','Sea','Datum'],a:2,x:'Mean Lower Low Water = 평균저저조면.'},
  {c:'E-05',q:'ECDIS 해도 읽기에 대한 설명으로 옳지 않은 것은?',o:['등심선은 같은 수심을 잇는 선이다','주변 수심이 충분해도 고립된 위험물이 있을 수 있다','모르는 기호는 범례 · 객체 조회로 확인한다','해도의 수심과 위험물 위치에는 측량 오차가 없다','CATZOC 등 품질정보를 확인하고 여유를 둔다'],a:3,x:'측량 오차 · 미확인 부분이 존재함.'},
  {c:'M-02',q:'항해계기 중 유일하게 전기를 사용하지 않는 계기는?',o:['자이로컴퍼스','레이더','자기컴퍼스','도플러 로그','ECDIS'],a:2,x:'중간 출제 — 자기컴퍼스 = 무전원 최후의 보루.'},
@@ -1022,8 +1102,8 @@ const CALC=[
  {c:'S-02',q:'STW 12 kn, 반대 방향 역조류 4 kn일 때 SOG는? (1차원)',o:['16 kn','8 kn','12 kn','3 kn','4 kn'],a:1,x:'12 − 4 = 8 kn.'},
  {c:'S-01',q:'SOG 10 kn로 30분 항해하면 이동 거리는?',o:['3 NM','5 NM','10 NM','15 NM','20 NM'],a:1,x:'10 × '+FR('30','60')+' = 5 NM.'},
  {c:'S-01',q:'목적지까지 남은 거리 30 NM, SOG 12 kn일 때 걸리는 시간은?',o:['2시간','2시간 30분','3시간','3시간 30분','4시간'],a:1,x:FR('30','12')+' = 2.5시간 = 2시간 30분.'},
- {c:'S-04',q:'칩로그로 28초 동안 매듭 7개가 풀렸다. 선속은?',o:['3.5 kn','7 kn','14 kn','28 kn','4 kn'],a:1,x:'매듭 수 = 노트 수 → 7 kn.'},
- {c:'S-03',q:'3 케이블은 약 몇 m인가?',o:['약 185 m','약 300 m','약 556 m','약 1,852 m','약 5,556 m'],a:2,x:'1 케이블 ≈ 185.2 m → × 3 ≈ 556 m.'},
+ {c:'S-04',lo:1,q:'칩로그로 28초 동안 매듭 7개가 풀렸다. 선속은?',o:['3.5 kn','7 kn','14 kn','28 kn','4 kn'],a:1,x:'매듭 수 = 노트 수 → 7 kn.'},
+ {c:'S-03',lo:1,q:'3 케이블은 약 몇 m인가?',o:['약 185 m','약 300 m','약 556 m','약 1,852 m','약 5,556 m'],a:2,x:'1 케이블 ≈ 185.2 m → × 3 ≈ 556 m.'},
  {c:'D-03',q:'음속 1,500 m/s, 왕복시간 0.02초일 때 수심은?',o:['7.5 m','15 m','30 m','60 m','300 m'],a:1,x:FR('1,500 × 0.02','2')+' = 15 m.'},
  {c:'D-03',q:'수심 30 m에서 초음파 왕복시간은? (음속 1,500 m/s)',o:['0.01초','0.02초','0.04초','0.4초','2초'],a:2,x:FR('60 m','1,500 m/s')+' = 0.04초.'},
  {c:'D-04',q:'수면~해저 25 m, 수면~송수파기 3 m, 수면~선저 7 m일 때 TRANSDUCER · KEEL 표시는?',o:['22 m · 18 m','25 m · 18 m','22 m · 25 m','28 m · 32 m','18 m · 22 m'],a:0,x:'25 − 3 = 22 · 25 − 7 = 18.'},
@@ -1348,7 +1428,7 @@ const IC={
  flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'
 };
 const ic=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
-const TAB=[{k:'c',t:'개념서',i:'book'},{k:'a',t:'애니메이션',i:'play'},{k:'q',t:'퀴즈',i:'quiz'},{k:'w',t:'오답노트',i:'note'},{k:'m',t:'목차맵',i:'map'}];
+const TAB=[{k:'c',t:'개념서',i:'book'},{k:'f',t:'시험 직전',i:'flag'},{k:'a',t:'애니메이션',i:'play'},{k:'q',t:'퀴즈',i:'quiz'},{k:'w',t:'오답노트',i:'note'},{k:'m',t:'목차맵',i:'map'}];
 const byId=Object.fromEntries(C.map(c=>[c.id,c]));
 const gOf=k=>GROUPS.find(g=>g.k===k);
 const GORD=GROUPS.map(g=>g.k);
@@ -1382,8 +1462,10 @@ window.addEventListener('hashchange',()=>{parse();render()});
 function renderChrome(){
  const nb=noteItems().length;
  const cur=ST.tab==='r'?'c':ST.tab;const nav=TAB.map(t=>`<button data-tab="${t.k}" ${cur===t.k?'aria-current="page"':''}>${ic(t.i)}${t.t}${t.k==='w'&&nb?`<span class="badge">${nb}</span>`:''}</button>`).join('');
- const toc=GROUPS.map(g=>`<div class="gh"><i class="gd gd-${g.c}"></i>${esc(g.t)}</div>`+C.filter(c=>c.g===g.k).map(c=>`<button data-go="${c.id}" ${ST.id===c.id?'aria-current="true"':''}><span class="tid">${c.id}</span><span class="tn">${esc(c.t)}</span>${CS[c.id]?`<i class="csd cs-${CS[c.id]}" aria-label="${CSW[CS[c.id]][0]}"></i>`:''}</button>`).join('')).join('');
- $('#side').innerHTML=`<div class="brand"><div class="logo">${ic('ship')}</div><div><b>항해계기학 기말</b><span>중간 이후 + 레이더 판독 + 중간 압축 · ver4</span></div></div>
+ const tb=c=>`<button data-go="${c.id}" ${ST.id===c.id?'aria-current="true"':''}><span class="tid">${c.id}</span><span class="tn">${esc(c.t)}</span>${boldOf(c.id).length?'<i class="bdot" aria-label="PPT 볼드 있음"></i>':''}${CS[c.id]?`<i class="csd cs-${CS[c.id]}" aria-label="${CSW[CS[c.id]][0]}"></i>`:''}</button>`;
+ const outs=C.filter(c=>!inRange(c));
+ const toc=GROUPS.map(g=>{const cs=C.filter(c=>c.g===g.k&&inRange(c));return cs.length?`<div class="gh"><i class="gd gd-${g.c}"></i>${esc(g.t)}</div>`+cs.map(tb).join(''):''}).join('')+`<details class="outd" ${outs.some(c=>c.id===ST.id)?'open':''}><summary>범위 밖 참고 ${outs.length}장</summary>${outs.map(tb).join('')}</details>`;
+ $('#side').innerHTML=`<div class="brand"><div class="logo">${ic('ship')}</div><div><b>항해계기학 기말</b><span>시험범위 100장 PPT · ver5</span></div></div>
   <nav class="nav" aria-label="주 메뉴">${nav}</nav><div class="sec">개념 목차</div><div class="toc">${toc}</div><div class="grow"></div>${themeSeg()}`;
  $('#top').innerHTML=`<div class="brand"><div class="logo">${ic('ship')}</div></div><div class="seg" role="tablist">${TAB.map(t=>`<button data-tab="${t.k}" aria-pressed="${cur===t.k}">${t.t}</button>`).join('')}</div><button class="themebtn" id="tcyc" aria-label="테마 바꾸기">${ic('sys')}</button>`;
  $('#bottom').innerHTML=TAB.map(t=>`<button data-tab="${t.k}" ${cur===t.k?'aria-current="page"':''}>${ic(t.i)}${t.t}</button>`).join('');
@@ -1392,28 +1474,31 @@ function renderChrome(){
 }
 
 /* 학습 경로 */
-const nextCard=()=>C.find(c=>CS[c.id]==='x')||C.find(c=>!CS[c.id])||C.find(c=>CS[c.id]==='h')||null;
+const RC=()=>C.filter(inRange);
+const nextCard=()=>RC().find(c=>CS[c.id]==='x')||RC().find(c=>!CS[c.id])||RC().find(c=>CS[c.id]==='h')||null;
 
 /* concept list */
-const FILTERS=[['all','전체'],['gS','선속'],['gD','수심'],['gE','전자해도'],['gR','레이더 판독'],['gM','중간 압축'],['em','강조'],['weak','모름 · 헷갈림']];
-function passF(c){const f=ST.filter;if(f==='all')return true;if(f==='em')return c.tags.includes('강조');if(f==='weak')return CS[c.id]==='x'||CS[c.id]==='h';return c.g===f}
-function rowHtml(c){return `<button class="row" data-go="${c.id}"><span class="rid">${c.id}</span><span class="rb"><span class="rn">${esc(c.t)}${c.tags.includes('강조')?`<span class="tag t-em">${ic('mic')}강조</span>`:''}</span><span class="rm">${esc(c.en)} · ${esc(c.src)}</span></span>${csTag(c.id)}<span class="chev">${ic('chev')}</span></button>`}
+const FILTERS=[['range','시험범위'],['bold','PPT 볼드'],['gS','선속'],['gD','수심'],['gE','전자해도'],['weak','모름 · 헷갈림'],['out','범위 밖']];
+function passF(c){const f=ST.filter;if(f==='out')return !inRange(c);if(!inRange(c))return false;if(f==='range')return true;if(f==='bold')return boldOf(c.id).length>0;if(f==='weak')return CS[c.id]==='x'||CS[c.id]==='h';return c.g===f}
+const boldTag=id=>{const n=boldOf(id).length;return n?`<span class="tag t-bd">${ic('flag')}볼드 ${n}</span>`:''};
+const outTag=c=>inRange(c)?'':`<span class="tag t-out">범위 밖</span>`;
+function rowHtml(c){return `<button class="row" data-go="${c.id}"><span class="rid">${c.id}</span><span class="rb"><span class="rn">${esc(c.t)}${boldTag(c.id)}${outTag(c)}</span><span class="rm">${esc(c.en)} · ${esc(c.src)}</span></span>${csTag(c.id)}<span class="chev">${ic('chev')}</span></button>`}
 function groupsHtml(){return GROUPS.map(g=>{const cs=C.filter(c=>c.g===g.k&&passF(c));if(!cs.length)return '';
  return `<section class="card"><div class="chead"><h3>${unitTag(g.k)} <span style="margin-left:4px">${cs.length}개</span></h3><span class="meta hm">${esc(g.s)} · 강의 ${esc(g.lec)}</span></div><div class="rows">${cs.map(rowHtml).join('')}</div></section>`}).join('')}
 function listView(){
- const n=C.length,cnt=k=>C.filter(c=>CS[c.id]===k).length,ok=cnt('ok'),h=cnt('h'),x=cnt('x'),no=n-ok-h-x,nx=nextCard();
- const rrows=GROUPS.map(g=>{const cs=C.filter(c=>c.g===g.k),o=cs.filter(c=>CS[c.id]==='ok').length;
+ const n=RC().length,cnt=k=>RC().filter(c=>CS[c.id]===k).length,ok=cnt('ok'),h=cnt('h'),x=cnt('x'),no=n-ok-h-x,nx=nextCard();
+ const rrows=GROUPS.filter(g=>!OUT_G.includes(g.k)).map(g=>{const cs=C.filter(c=>c.g===g.k&&inRange(c)),o=cs.filter(c=>CS[c.id]==='ok').length;
   return `<div class="rrow"><div class="rrt">${unitTag(g.k)}<span class="meta">${esc(g.s)}</span></div><div class="rrb"><div class="bar thin"><i style="flex:${o||0.0001};background:var(--ok)"></i><i style="flex:${cs.length-o};background:var(--line)"></i></div><span class="rrn">${o} / ${cs.length}</span></div></div>`}).join('');
- return `<div class="phead"><div class="eyebrow">개념서 · 15주 기말대비자료 + 녹음 기준</div><h1>개념 ${n}개</h1><p>시험은 기본 내용 위주로 쉽게 나옴 → 빠른 복습(한 줄 + 큰 숫자)으로 한 바퀴 → 4지 기본 퀴즈. 레이더 판독 15장(영상 강의 ①~④).</p></div>
+ return `<div class="phead"><div class="eyebrow">개념서 · 시험범위 = 15주 기말대비자료 100장</div><h1>시험범위 개념 ${n}개</h1><p>PPT 볼드 41곳이 시험 힌트. 카드마다 맨 위에 볼드 문장을 그대로 실음.<br>레이더 영상 강의와 중간 범위는 범위 밖(참고용으로만 남김).</p></div>
  <div class="grid two">
-  <section class="card full"><div class="chead"><h3>학습 경로</h3><div class="arow" style="margin:0"><button class="btn pri sm" data-tab="r">${ic('play','s')}빠른 복습</button>${nx?`<button class="btn sec sm" data-go="${nx.id}">이어서 · ${nx.id} ${esc(nx.t)}${ic('chev','s')}</button>`:`<span class="tag t-ok">${ic('check')}전부 앎</span>`}</div></div>
+  <section class="card full"><div class="chead"><h3>학습 경로</h3><div class="arow" style="margin:0"><button class="btn pri sm" data-tab="f">${ic('flag','s')}시험 직전 1장</button><button class="btn sec sm" data-tab="r">${ic('play','s')}빠른 복습</button>${nx?`<button class="btn sec sm" data-go="${nx.id}">이어서 · ${nx.id} ${esc(nx.t)}${ic('chev','s')}</button>`:`<span class="tag t-ok">${ic('check')}전부 앎</span>`}</div></div>
    <div class="rrows">${rrows}</div><p class="meta" style="margin-top:10px">다음 카드는 단원 순서에서 모름 → 미학습 → 헷갈림 순으로 고름.</p></section>
   <section class="card"><div class="chead"><h3>학습 현황</h3><span class="meta">카드 상태 기준</span></div>
    <div class="stat"><b>${ok}</b><span>/ ${n} 앎</span></div>
    <div class="bar" role="img" aria-label="앎 ${ok}, 헷갈림 ${h}, 모름 ${x}, 미학습 ${no}"><i style="flex:${ok||0.0001};background:var(--ok)"></i><i style="flex:${h};background:var(--m)"></i><i style="flex:${x};background:var(--u)"></i><i style="flex:${no};background:var(--line)"></i></div>
    <div class="legend"><span><i style="background:var(--ok)"></i>앎 ${ok}</span><span><i style="background:var(--m)"></i>헷갈림 ${h}</span><span><i style="background:var(--u)"></i>모름 ${x}</span><span><i style="background:var(--line)"></i>미학습 ${no}</span></div></section>
   <section class="card"><div class="chead"><h3>기말 정보</h3><span class="tag t-ck">${ic('info')}녹음 기준</span></div>
-   <dl class="kv"><dt>형식</dt><dd>객관식 · 기본 내용 위주 · 쉽게 출제</dd><dt>범위</dt><dd>중간 이후 3단원 + 레이더 판독(영상 강의) + 중간 핵심</dd><dt>일정</dt><dd>수 2교시 · 날짜 미정</dd><dt>평가</dt><dd>절대평가 · 시뮬레이션 비중 시험만큼</dd></dl></section>
+   <dl class="kv"><dt>형식</dt><dd>객관식, 기본 내용 위주로 쉽게</dd><dt>범위</dt><dd>15주 기말대비자료 100장만</dd><dt>힌트</dt><dd>PPT 볼드 41곳</dd><dt>일정</dt><dd>12/16(수) 10:00, 6204</dd></dl></section>
  </div>
  <div class="chips" role="group" aria-label="필터" style="margin-top:20px">${FILTERS.map(([k,t])=>`<button class="chip" data-filter="${k}" aria-pressed="${ST.filter===k}">${t}</button>`).join('')}</div>
  <div id="glist">${groupsHtml()||emptyList()}</div>`;
@@ -1425,9 +1510,11 @@ function csSeg(id){return `<div class="csbox"><span class="meta">이 카드 학�
 const COI={m:['tip','bulb'],u:['trap','info'],pf:['hi','bulb']};
 function coreBody(c){
  let h='';
+ if(!inRange(c))h+=`<div class="co gray" style="margin-bottom:14px">${ic('info')}<div><b>시험범위 밖.</b> 100장 PPT에 없는 내용. 참고용.</div></div>`;
+ const bl=boldOf(c.id);if(bl.length)h+=`<div class="hintbox"><div class="hbh">${ic('flag')}<b>PPT 볼드 힌트</b><span class="meta">15주 자료 원문 그대로</span></div>${bl.map(b=>`<div class="hrow"><span class="hs">S${b.s}</span><div class="hbd">${b.l.map(x=>`<p>${hb(x)}</p>`).join('')}</div></div>`).join('')}</div>`;
  if(c.big)h+=`<div class="bigs">${c.big.map(([l,n,u])=>`<div class="bigb"><span class="meta">${l}</span><div class="stat"><b>${n}</b><span>${u}</span></div></div>`).join('')}</div>`;
  if(c.tbl)h+=`<div class="tbl" style="margin-bottom:16px"><table><thead><tr>${c.tbl.h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${c.tbl.r.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
- h+=`<ul class="pts" style="margin-top:0">${c.pts.map(p=>`<li><span>${p}</span></li>`).join('')}</ul>`;
+ h+=`<ul class="pts" style="margin-top:0">${c.pts.map(p=>p.startsWith('(강의) ')?`<li class="lo"><span><span class="tag t-lo">강의만</span> ${p.slice(5)}</span></li>`:`<li><span>${p}</span></li>`).join('')}</ul>`;
  if(c.cos&&c.cos.length)h+=`<div class="cos">${c.cos.map(([k,t])=>`<div class="co ${COI[k][0]}">${ic(COI[k][1])}<div>${t}</div></div>`).join('')}</div>`;
  const SCX={'R-05':'cpa','R-07':'cpa','R-08':'cpa','R-09':'cpa','R-06':'cpa','M-12':'cpa'};const sc=SCENES.find(s=>s.c===c.id)||SCENES.find(s=>s.k===SCX[c.id]);if(sc)h+=`<button class="btn ghost sm" data-scene="${sc.k}" style="margin-top:12px">${ic('play','s')}애니메이션 · ${esc(sc.t)}</button>`;
  return h+csSeg(c.id)+`<div class="basis">근거: ${esc(c.src)}${c.lq.length?' · 강의 '+[...new Set(c.lq.map(l=>l[0].split(' ')[0]))].join(' · '):''}</div>`;
@@ -1449,7 +1536,7 @@ function cardView(){
  return `<button class="back" data-tab="c">${ic('left','s')}개념 목록</button>
  <article class="card">
   <div class="eyebrow">${c.id} · ${esc(gOf(c.g).t)} · ${esc(c.src)}</div>
-  <div class="ctitle"><h2>${esc(c.t)}</h2>${unitTag(c.g)}${emTag(c)}<span id="cstag">${csTag(c.id)}</span></div>
+  <div class="ctitle"><h2>${esc(c.t)}</h2>${unitTag(c.g)}${boldTag(c.id)}${outTag(c)}${emTag(c)}<span id="cstag">${csTag(c.id)}</span></div>
   <div class="cen">${esc(c.en)}</div>
   <div class="one" style="margin-top:12px">${esc(c.one)}</div>
   <div class="utabs" role="tablist">${[['core','핵심'],['trap','보기 함정'],['src','원문'],['lec','강의']].map(([k,t])=>`<button role="tab" data-sub="${k}" aria-selected="${ST.sub===k}">${t}${k==='trap'?` <span class="cnt">${c.tr.length}</span>`:''}</button>`).join('')}</div>
@@ -1458,11 +1545,45 @@ function cardView(){
  <div class="pnav"><button class="btn sec sm" ${pv?`data-go="${pv.id}"`:'disabled'}>${ic('left','s')}${pv?esc(pv.id):'처음'}</button><span class="meta">${ix+1} / ${C.length}</span><button class="btn sec sm" ${nx?`data-go="${nx.id}"`:'disabled'}>${nx?esc(nx.id):'끝'}${ic('chev','s')}</button></div>`;
 }
 
+/* 볼드 표시 */
+const hb=(x,hide)=>esc(x).replace(/\*\*(.+?)\*\*/g,(m,t)=>hide?`<button class="blank" data-rev aria-label="가린 말 보기">${t}</button>`:`<b class="bd">${t}</b>`);
+const hbH=(x,hide)=>x.replace(/\*\*(.+?)\*\*/g,(m,t)=>hide?`<button class="blank" data-rev aria-label="가린 말 보기">${t}</button>`:`<b class="bd">${t}</b>`);
+/* 시험 직전 1장 */
+const EXAM_UNITS=[['gD','수심측정계','S1–27'],['gS','선속측정계','S28–70'],['gE','전자해도','S71–100']];
+const EXAM_NUM=[
+ ['속력 단위','1 kn = **1 NM/h**<br>1 NM = **1,852 m**','S-03'],
+ ['거리','10 kn로 30분 = **5 NM**','S-01'],
+ ['ETA',FR('남은 20 NM','10 kn')+' = 약 **2시간**<br>거리가 같아도 SOG가 바뀌면 ETA가 바뀜','S-01'],
+ ['SOG','STW 10, 순조 2 → **12 kn**<br>STW 10, 역조 3 → **7 kn**','S-02'],
+ ['수심','수심 = '+FR('음속 × 왕복시간','2')+'<br>20 m → '+FR('40 m','1,500 m/s')+' ≈ **0.027초**','D-03'],
+ ['표시 기준','수면부터 SURFACE **20 m**<br>센서(수면 아래 2 m)부터 TRANSDUCER **18 m**<br>선저(수면 아래 5 m)부터 KEEL **15 m**','D-04'],
+ ['UKC','해도 수심 8 + 조고 2 − 흘수 6 = **4 m**','D-01'],
+ ['안전등심선','7 m 요청, 5 m와 10 m만 있음<br>→ 더 깊은 **10 m** 사용','E-06'],
+ ['상관식','같은 무늬의 **시간차**와 **센서 사이 거리**가 선속의 단서','S-08']];
+const EXAM_LIM=[['유압식','관과 압력 신호','관 막힘, 오염, 공기 유입'],['전자기식','해수 전도 → 전압','해수 전도도, 센서 주변 유동, 기포'],['초음파식','도플러: 주파수 차이<br>상관식: 무늬 시간차','기포, 반사, 깊이, 빔']];
+function examView(){
+ const hide=store.get('fmode','show')==='hide';
+ const units=EXAM_UNITS.map(([g,t,r])=>{const bs=BOLD.filter(b=>byId[b.c].g===g);
+  return `<section class="card full"><div class="chead"><h3>${unitTag(g)} <span style="margin-left:4px">볼드 ${bs.length}곳</span></h3><span class="meta">${r}</span></div>
+   <div class="hlist">${bs.map(b=>`<div class="hrow"><span class="hs">S${b.s}</span><div class="hbd"><div class="hst">${esc(b.h)}</div>${b.l.map(x=>`<p>${hb(x,hide)}</p>`).join('')}</div><button class="hgo" data-go="${b.c}" aria-label="${b.c} 카드 열기">${b.c}${ic('chev','s')}</button></div>`).join('')}</div></section>`}).join('');
+ const pr=PAIRS.filter(p=>inRange(byId[p.c]));
+ const pairs=`<div class="tbl"><table><thead><tr><th>헷갈리는 짝</th><th>구분</th></tr></thead><tbody>${pr.map(p=>`<tr class="click" data-go="${p.c}" tabindex="0"><td><b>${p.o.map(esc).join('<br>')}</b></td><td>${p.o.map((o,oi)=>{const it=p.i.find(x=>x[1]===oi);return it?esc(it[0]):''}).join('<br>')}</td></tr>`).join('')}</tbody></table></div>`;
+ return `<div class="phead"><div class="eyebrow">시험 직전 · 12/16(수) 10:00 · 6204</div><h1>시험 직전 1장</h1><p>범위는 15주 기말대비자료 100장뿐.<br>볼드 41곳을 먼저 보고, 숫자와 짝으로 마무리.</p></div>
+ <div class="arow" style="margin-bottom:16px"><div class="seg" role="group" aria-label="보기 방식" style="max-width:300px"><button data-fmode="show" aria-pressed="${!hide}">전부 보기</button><button data-fmode="hide" aria-pressed="${hide}">볼드 가리기</button></div>${hide?`<button class="btn sec sm" data-revall>모두 펼치기</button><span class="meta">빈칸을 누르면 보임</span>`:''}</div>
+ <div class="grid two">${units}
+  <section class="card full"><div class="chead"><h3>숫자와 계산</h3><span class="meta">PPT에 나온 예시 그대로</span></div>
+   <div class="forms">${EXAM_NUM.map(([k,v,id])=>`<div class="fm"><span class="meta">${k}</span><div class="fmv">${hbH(v,hide)}</div></div>`).join('')}</div></section>
+  <section class="card full"><div class="chead"><h3>헷갈리는 짝 ${pr.length}개</h3><span class="meta">오답 보기는 대개 짝을 바꿔 냄</span></div>${pairs}</section>
+  <section class="card full"><div class="chead"><h3>선속계 방식별 한계</h3><span class="meta">S68</span></div>
+   <div class="tbl"><table><thead><tr><th>방식</th><th>원리</th><th>한계</th></tr></thead><tbody>${EXAM_LIM.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div></section>
+ </div>`;
+}
+
 /* animation */
 let sceneCleanup=null;
 function animView(){const i=ST.scene,s=SCENES[i];
  return `<div class="phead"><div class="eyebrow">애니메이션 · 장면 ${SCENES.length}개</div><h1>${esc(s.t)}</h1><p>${esc(s.s)}</p></div>
- <div class="chips" role="group" aria-label="장면 선택">${SCENES.map((x,j)=>`<button class="chip" data-scene="${x.k}" aria-pressed="${j===i}">${j+1} ${esc(x.t)}</button>`).join('')}</div>
+ <div class="chips" role="group" aria-label="장면 선택">${SCENES.map((x,j)=>`<button class="chip" data-scene="${x.k}" aria-pressed="${j===i}">${j+1} ${esc(x.t)}${inRange(byId[x.c])?'':' (범위 밖)'}</button>`).join('')}</div>
  <section class="card"><div class="scn"><span class="eyebrow">${i+1} / ${SCENES.length} · ${s.c} ${esc(byId[s.c].t)}</span><button class="btn ghost sm" data-go="${s.c}">카드 보기${ic('chev','s')}</button></div>
   <div class="pbar"><i style="width:${(i+1)/SCENES.length*100}%"></i></div><div id="scene"></div>
   <ul class="pts">${s.pts.map(p=>`<li><span>${esc(p)}</span></li>`).join('')}</ul></section>
@@ -1472,21 +1593,20 @@ function animView(){const i=ST.scene,s=SCENES[i];
 const FORM=[
  ['SOG','STW ± 조류 (순 + · 역 −)','S-02'],['거리','속력 × 시간','S-01'],['시간 (ETA)',FR('남은 거리','SOG'),'S-01'],
  ['수심',FR('음속 × 왕복시간','2'),'D-03'],['UKC','해도 수심 + 조고 − 흘수','D-01'],['상관식 속도',FR('센서 사이 거리','무늬 시간차'),'S-08'],
- ['C → T','C ± D = M · M ± V = T (E + · W −)','M-04'],['세차 각속도','P = '+FR('T','H'),'M-06'],['지구 자전',FR('360°','24시간')+' = 15°/h','M-06'],
- ['단위','1 NM = 1,852 m · 1 케이블 ≈ 185.2 m · 1 패덤 ≈ 1.83 m · 1 kn = 1 NM/h','S-03']];
+ ['단위','1 NM = 1,852 m, 1 kn = 1 NM/h','S-03']];
 function mapView(){
- const tl=LECTURES.map(l=>`<div class="ti"><div class="td">${l.d}</div><div class="tr"><i></i></div><div class="tb"><div class="tt">${esc(l.t)}</div>${l.jump?`<div class="jump">${ic('jump','s')}${esc(l.jump)}</div>`:''}<div class="minis">${[...new Set(l.ids)].map(id=>`<button class="mini" data-go="${id}"><span class="mid">${id}</span>${esc(byId[id].t)}</button>`).join('')}</div></div></div>`).join('');
- const pairs=`<div class="tbl"><table><thead><tr><th>헷갈리는 짝</th><th class="hm">구분 포인트 (예)</th><th>카드</th></tr></thead><tbody>${PAIRS.map(p=>`<tr class="click" data-go="${p.c}" tabindex="0"><td>${p.o.map(esc).join(' · ')}</td><td class="hm">${p.o.map((o,oi)=>{const it=p.i.find(x=>x[1]===oi);return it?`<span class="meta">${esc(o.split(' ')[0])}</span> ${esc(it[0])}`:''}).filter(Boolean).join('<br>')}</td><td><span class="meta">${p.c}</span></td></tr>`).join('')}</tbody></table></div>`;
+ const tl=LECTURES.map(l=>`<div class="ti"><div class="td">${l.d}</div><div class="tr"><i></i></div><div class="tb"><div class="tt">${esc(l.t)}${l.ids.every(id=>!inRange(byId[id]))?' <span class="tag t-out">범위 밖</span>':''}</div>${l.jump?`<div class="jump">${ic('jump','s')}${esc(l.jump)}</div>`:''}<div class="minis">${[...new Set(l.ids)].map(id=>`<button class="mini" data-go="${id}"><span class="mid">${id}</span>${esc(byId[id].t)}</button>`).join('')}</div></div></div>`).join('');
+ const pairs=`<div class="tbl"><table><thead><tr><th>헷갈리는 짝</th><th class="hm">구분 포인트 (예)</th><th>카드</th></tr></thead><tbody>${PAIRS.filter(p=>inRange(byId[p.c])).map(p=>`<tr class="click" data-go="${p.c}" tabindex="0"><td>${p.o.map(esc).join(' · ')}</td><td class="hm">${p.o.map((o,oi)=>{const it=p.i.find(x=>x[1]===oi);return it?`<span class="meta">${esc(o.split(' ')[0])}</span> ${esc(it[0])}`:''}).filter(Boolean).join('<br>')}</td><td><span class="meta">${p.c}</span></td></tr>`).join('')}</tbody></table></div>`;
  return `<div class="phead"><div class="eyebrow">목차맵</div><h1>한눈에 보기</h1><p>시험 정보 · 공식 · 헷갈리는 짝 · 강의 진도 · 시뮬레이터 점검표.</p></div>
  <div class="grid two">
   <section class="card"><div class="chead"><h3>추천 공부 순서</h3><span class="meta">객관식 맞춤</span></div>
-   <div class="frame">${[['1','빠른 복습','46장 한 바퀴 — 한 줄 요약 + 큰 숫자 + 외우기'],['2','퀴즈 사다리','OX → 짝 구분 → 4지 기본 → 계산 → 상황'],['3','오답노트','2번 이상 틀린 문항만 다시'],['4','막힌 카드만','핵심 탭 · 보기 함정 탭 열기'],['5','시험 전날','공식 모음 + 헷갈리는 짝 표 · 여유 있으면 심화']].map(([n,t,d])=>`<div class="fs"><span class="ty ty-s">${n}</span><p><b>${t}</b><span class="meta">${d}</span></p></div>`).join('')}</div></section>
+   <div class="frame">${[['1','시험 직전 1장','볼드 41곳을 가리기 모드로 떠올리기'],['2','빠른 복습','시험범위 29장, 볼드 힌트와 한 줄 요약'],['3','퀴즈 사다리','범위 시험범위로 OX부터 상황까지'],['4','오답노트','2번 이상 틀린 문항만 다시'],['5','막힌 카드만','핵심 탭과 보기 함정 탭 열기']].map(([n,t,d])=>`<div class="fs"><span class="ty ty-s">${n}</span><p><b>${t}</b><span class="meta">${d}</span></p></div>`).join('')}</div></section>
   <section class="card"><div class="chead"><h3>시험 정보</h3><span class="tag t-ck">${ic('mic')}녹음 기준</span></div>
-   <dl class="kv"><dt>형식</dt><dd>객관식 · 다른 과목보다 단순하고 쉽게 출제</dd><dt>출제</dt><dd>교수가 표시하고 읽어 준 슬라이드 · 강조 내용</dd><dt>계산</dt><dd>방위(CDMVT) · 자이로 오차 계산 예고 = 변별력</dd><dt>범위</dt><dd>선속 · 수심 · 전자해도 + 레이더 판독 + 중간 핵심</dd><dt>보강</dt><dd>레이더 영상 강의 4편(①~④) — 기말 직전 다시 다룸 (출제 언급은 없음)</dd><dt>시뮬</dt><dd>실습 점수 비중 = 시험만큼 · 반복 가산</dd></dl>
-   <div class="co tip" style="margin-top:14px">${ic('bulb')}<div><b>공부 비중.</b> 기본 사실(무전원 자기컴퍼스 · STW/SOG · 안전등심선 등)을 빠르게 많이. 조합형 · 빈칸은 심화로만.</div></div></section>
+   <dl class="kv"><dt>형식</dt><dd>객관식 · 다른 과목보다 단순하고 쉽게 출제</dd><dt>출제</dt><dd>교수가 표시하고 읽어 준 슬라이드 · 강조 내용</dd><dt>계산</dt><dd>SOG, 수심 왕복시간, UKC 수준</dd><dt>범위</dt><dd>15주 기말대비자료 100장만 (수심 S1–27, 선속 S28–70, 전자해도 S71–100)</dd><dt>힌트</dt><dd>PPT 볼드 41곳</dd><dt>제외</dt><dd>레이더 영상 강의, 중간 범위, 강의에서만 나온 내용</dd><dt>시뮬</dt><dd>실습 점수 비중 = 시험만큼 · 반복 가산</dd></dl>
+   <div class="co tip" style="margin-top:14px">${ic('bulb')}<div><b>공부 비중.</b> 볼드 문장과 그 주변 슬라이드 내용 위주. 조합형과 빈칸은 심화로만.</div></div></section>
   <section class="card full"><div class="chead"><h3>공식 · 단위 모음</h3><span class="meta">나누기는 분수로</span></div>
    <div class="forms">${FORM.map(([k,v,id])=>`<button class="fm" data-go="${id}"><span class="meta">${k}</span><b>${v}</b></button>`).join('')}</div></section>
-  <section class="card full"><div class="chead"><h3>헷갈리는 짝 ${PAIRS.length}개</h3><span class="meta">오답 보기는 대개 이 짝을 바꿔 냄</span></div>${pairs}</section>
+  <section class="card full"><div class="chead"><h3>헷갈리는 짝 ${PAIRS.filter(p=>inRange(byId[p.c])).length}개</h3><span class="meta">오답 보기는 대개 이 짝을 바꿔 냄</span></div>${pairs}</section>
   <section class="card"><div class="chead"><h3>강의 진도</h3><span class="meta">녹음 12회 · 15주 자료</span></div><div class="tl">${tl}</div></section>
   <section class="card"><div class="chead"><h3>시뮬레이터 점검표</h3><span class="meta">11/16 · 11/23 · 11/30</span></div>
    <div class="frame">${SIM.map(([k,v])=>`<div class="fs"><span class="ty ty-m">${esc(k)}</span><p>${esc(v)}</p></div>`).join('')}</div>
@@ -1498,7 +1618,7 @@ function mapView(){
 const QT={1:'OX',2:'짝 구분',3:'4지 기본',4:'계산',5:'상황 판단',6:'심화'};
 const QTD={1:'보기 문장이 맞는지 틀린지',2:'설명을 보고 어느 쪽 개념인지',3:'기본 객관식 — 보기 4개',4:'SOG · 수심 · UKC · CDMVT 등 쉬운 숫자 (4지)',5:'화면 · 상황을 보고 다음 행동 (4지)',6:'조합형(ㄱㄴㄷ) · (가)(나) 빈칸 · 5지 — 여유 있을 때만'};
 const ITEMS={};
-C.forEach(c=>c.tr.forEach(([w,r],j)=>{ITEMS[`x:${c.id}:${j}`]={id:`x:${c.id}:${j}`,ty:1,c:c.id,q:w,a:'X',x:r};ITEMS[`o:${c.id}:${j}`]={id:`o:${c.id}:${j}`,ty:1,c:c.id,q:r,a:'O',x:'맞는 문장. 같은 개념의 틀린 보기: '+w}}));
+C.forEach(c=>c.tr.forEach(([w,r],j)=>{const lo=(c.lo||[]).includes(j)?1:0;ITEMS[`x:${c.id}:${j}`]={id:`x:${c.id}:${j}`,ty:1,c:c.id,q:w,a:'X',x:r,lo};ITEMS[`o:${c.id}:${j}`]={id:`o:${c.id}:${j}`,ty:1,c:c.id,q:r,a:'O',x:'맞는 문장. 같은 개념의 틀린 보기: '+w,lo}}));
 PAIRS.forEach((p,pi)=>p.i.forEach(([d,a],j)=>{ITEMS[`p:${pi}:${j}`]={id:`p:${pi}:${j}`,ty:2,c:p.c,q:d,o:p.o,a,t:p.t}}));
 MCQ.forEach((m,i)=>ITEMS['q:'+i]=Object.assign({id:'q:'+i,ty:(m.b||/모두 고른/.test(m.q))?6:3},m));
 CALC.forEach((m,i)=>ITEMS['n:'+i]=Object.assign({id:'n:'+i,ty:4},m));
@@ -1508,12 +1628,12 @@ const answerText=(it,ord)=>it.ty===1?(it.a==='O'?'O (맞음)':'X (틀림)'):(it.
 const promptHtml=it=>esc(strip(it.q));
 function noteItems(){return Object.entries(REC).filter(([id,r])=>ITEMS[id]&&r.w>=2&&r.last==='x').map(([id])=>ITEMS[id])}
 const onceWrong=()=>Object.entries(REC).filter(([id,r])=>ITEMS[id]&&r.w===1&&r.last==='x').length;
-let QCFG=Object.assign({scope:'post',type:'ladder',n:10},store.get('qcfg',{}));
+let QCFG=Object.assign({scope:'post',type:'ladder',n:10},store.get('qcfg',{}));if(['all','gR','gM'].includes(QCFG.scope))QCFG.scope='post';
 let QS=null;
-const SCOPES=[['all','전체'],['post','기말 범위'],['gS','선속'],['gD','수심'],['gE','전자해도'],['gR','레이더 판독'],['gM','중간 압축'],['wrong','오답만']];
+const SCOPES=[['post','시험범위'],['bold','PPT 볼드 카드'],['gS','선속'],['gD','수심'],['gE','전자해도'],['out','범위 밖 참고'],['wrong','오답만']];
 function pool(){
  if(QCFG.scope==='wrong')return Object.entries(REC).filter(([id,r])=>ITEMS[id]&&r.last==='x').sort((a,b)=>b[1].w-a[1].w).map(([id])=>ITEMS[id]);
- const ok=it=>QCFG.scope==='all'||(QCFG.scope==='post'?byId[it.c].g!=='gM':byId[it.c].g===QCFG.scope);
+ const ok=it=>{const c=byId[it.c],inr=inRange(c)&&!it.lo;if(QCFG.scope==='out')return !inr;if(!inr)return false;if(QCFG.scope==='post')return true;if(QCFG.scope==='bold')return boldOf(c.id).length>0;return c.g===QCFG.scope};
  return Object.values(ITEMS).filter(it=>ok(it)&&(QCFG.type==='ladder'||it.ty===+QCFG.type));
 }
 const qN=()=>QCFG.n==='all'?Infinity:QCFG.n;
@@ -1610,12 +1730,12 @@ function noteView(){
 
 
 /* 빠른 복습 */
-const QR={i:store.get('qri',0),f:store.get('qrf','all')};
-const QRF=[['all','전체'],['todo','미학습'],['weak','모름 · 헷갈림'],['gS','선속'],['gD','수심'],['gE','전자해도'],['gR','레이더 판독'],['gM','중간 압축']];
-const qrList=()=>C.filter(c=>QR.f==='all'?true:QR.f==='todo'?!CS[c.id]:QR.f==='weak'?(CS[c.id]==='x'||CS[c.id]==='h'):c.g===QR.f);
+const QRF=[['range','시험범위'],['bold','PPT 볼드'],['todo','미학습'],['weak','모름 · 헷갈림'],['gS','선속'],['gD','수심'],['gE','전자해도'],['out','범위 밖']];
+const QR={i:store.get('qri',0),f:store.get('qrf','range')};if(!QRF.some(x=>x[0]===QR.f)){QR.f='range';QR.i=0}
+const qrList=()=>C.filter(c=>QR.f==='out'?!inRange(c):inRange(c)&&(QR.f==='range'?true:QR.f==='bold'?boldOf(c.id).length>0:QR.f==='todo'?!CS[c.id]:QR.f==='weak'?(CS[c.id]==='x'||CS[c.id]==='h'):c.g===QR.f));
 function quickView(){
  const L=qrList();QR.i=Math.max(0,Math.min(QR.i,L.length-1));
- const chips=`<div class="chips" role="group" aria-label="복습 범위">${QRF.map(([k,t])=>`<button class="chip" data-qrf="${k}" aria-pressed="${QR.f===k}">${t}${k==='todo'||k==='weak'?' '+C.filter(c=>k==='todo'?!CS[c.id]:(CS[c.id]==='x'||CS[c.id]==='h')).length:''}</button>`).join('')}</div>`;
+ const chips=`<div class="chips" role="group" aria-label="복습 범위">${QRF.map(([k,t])=>`<button class="chip" data-qrf="${k}" aria-pressed="${QR.f===k}">${t}${k==='todo'||k==='weak'?' '+RC().filter(c=>k==='todo'?!CS[c.id]:(CS[c.id]==='x'||CS[c.id]==='h')).length:''}</button>`).join('')}</div>`;
  const head=`<button class="back" data-tab="c">${ic('left','s')}개념 목록</button><div class="phead"><div class="eyebrow">빠른 복습 · 한 줄 + 큰 숫자</div><h1>빠른 복습</h1><p>읽고 바로 앎 · 헷갈림 · 모름 → 다음 카드로 넘어감. 방향키로도 이동.</p></div>${chips}`;
  if(!L.length)return head+`<section class="card"><div class="empty">${ic('check')}<b>해당 카드 없음</b>범위를 바꿔 보세요</div></section>`;
  const c=L[QR.i],m=(c.cos||[]).find(x=>x[0]==='m'),u=(c.cos||[]).find(x=>x[0]==='u');
@@ -1623,6 +1743,7 @@ function quickView(){
   <div class="pbar"><i style="width:${(QR.i+1)/L.length*100}%"></i></div>
   <h2>${esc(c.t)}</h2><div class="cen">${esc(c.en)}</div>
   <div class="one" style="margin-top:12px">${esc(c.one)}</div>
+  ${boldOf(c.id).length?`<div class="hintbox"><div class="hbh">${ic('flag')}<b>PPT 볼드 힌트</b></div>${boldOf(c.id).map(b=>`<div class="hrow"><span class="hs">S${b.s}</span><div class="hbd">${b.l.map(x=>`<p>${hb(x)}</p>`).join('')}</div></div>`).join('')}</div>`:''}
   ${c.big?`<div class="bigs">${c.big.map(([l,n,uu])=>`<div class="bigb"><span class="meta">${l}</span><div class="stat"><b>${n}</b><span>${uu}</span></div></div>`).join('')}</div>`:''}
   <div class="cos">${m?`<div class="co tip">${ic('bulb')}<div>${m[1]}</div></div>`:''}${u?`<div class="co trap">${ic('info')}<div>${u[1]}</div></div>`:''}</div>
   <div class="csbox"><span class="meta">읽고 바로 체크</span><div class="seg" role="group" aria-label="학습 상태">${[['ok','앎','check'],['h','헷갈림','q'],['x','모름','x']].map(([k,t,i])=>`<button data-qrcs="${k}" aria-pressed="${CS[c.id]===k}" class="cs-${k}">${ic(i,'s')}${t}</button>`).join('')}</div></div>
@@ -1638,7 +1759,7 @@ function render(){
  renderChrome();
  const key=ST.tab+'|'+(ST.id||'')+'|'+(ST.tab==='a'?ST.scene:'');
  let h='';
- if(ST.tab==='r')h=quickView();else if(ST.tab==='c')h=ST.id?cardView():listView();else if(ST.tab==='m')h=mapView();else if(ST.tab==='a')h=animView();else if(ST.tab==='q')h=quizView();else h=noteView();
+ if(ST.tab==='r')h=quickView();else if(ST.tab==='f')h=examView();else if(ST.tab==='c')h=ST.id?cardView():listView();else if(ST.tab==='m')h=mapView();else if(ST.tab==='a')h=animView();else if(ST.tab==='q')h=quizView();else h=noteView();
  const m=$('#main');m.innerHTML=h;
  if(ST.tab==='a'){sceneCleanup=SCENES[ST.scene].f($('#scene'))||null}
  if(key!==lastKey){m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter');window.scrollTo(0,0);lastKey=key}
@@ -1649,8 +1770,11 @@ function setCS(id,k){if(CS[id]===k)delete CS[id];else CS[id]=k;saveCS()}
 function qAnswer(fn){const it=ITEMS[QS.ids[QS.i]];fn(it);$('#qbody').innerHTML=qBody(it);const nb=document.querySelector('[data-qnav="1"]');if(nb){nb.classList.remove('sec');nb.classList.add('pri')}renderChrome()}
 
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-go],[data-tab],[data-sub],[data-filter],[data-theme-btn],[data-scene],[data-cs],[data-qcfg],[data-qstart],[data-qpick],[data-qmis],[data-qnav],[data-qquit],[data-qretry],[data-qnew],[data-qone],[data-qnote],[data-qcard],[data-qrf],[data-qr],[data-qrcs],#tcyc');if(!t)return;
+ const t=e.target.closest('[data-go],[data-tab],[data-sub],[data-filter],[data-theme-btn],[data-scene],[data-cs],[data-qcfg],[data-qstart],[data-qpick],[data-qmis],[data-qnav],[data-qquit],[data-qretry],[data-qnew],[data-qone],[data-qnote],[data-qcard],[data-qrf],[data-qr],[data-qrcs],[data-rev],[data-revall],[data-fmode],#tcyc');if(!t)return;
  const d=t.dataset;
+ if(t.hasAttribute('data-rev')){t.classList.toggle('on');return}
+ if(t.hasAttribute('data-revall')){document.querySelectorAll('[data-rev]').forEach(b=>b.classList.add('on'));return}
+ if(d.fmode){store.set('fmode',d.fmode);$('#main').innerHTML=examView();return}
  if(d.qrf){QR.f=d.qrf;QR.i=0;rerenderQuick();return}
  if(d.qr){QR.i+= +d.qr;rerenderQuick();window.scrollTo(0,0);return}
  if(d.qrcs){const L=qrList(),c=L[QR.i];setCS(c.id,d.qrcs);if(CS[c.id]!==d.qrcs)CS[c.id]=d.qrcs,saveCS();const L2=qrList();if(L2[QR.i]&&L2[QR.i].id===c.id)QR.i++;QR.i=Math.min(QR.i,Math.max(0,L2.length-1));rerenderQuick();window.scrollTo(0,0);return}
@@ -1690,7 +1814,7 @@ document.addEventListener('keydown',e=>{
 });
 (()=>{const q=store.get('qs',null);if(q&&Array.isArray(q.ids)&&q.ids.length&&q.ids.every(id=>ITEMS[id])){q.ord=q.ord||{};q.res=q.res||{};QS=q}})();
 ST.sub='core';ST.wantSub=store.get('sub','core');if(!['core','trap','src','lec'].includes(ST.wantSub))ST.wantSub='core';
-ST.filter=store.get('filter','all');if(!FILTERS.some(f=>f[0]===ST.filter))ST.filter='all';
+ST.filter=store.get('filter','range');if(!FILTERS.some(f=>f[0]===ST.filter))ST.filter='range';
 parse();render();
 })();
 
